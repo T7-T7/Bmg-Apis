@@ -25,10 +25,7 @@ type ChatResult = {
 };
 
 const MODELS: Record<string, string> = {
-  default: "auto",
-  auto: "auto",
-  "gpt-4": "gpt-4",
-  "gpt-3.5": "text-davinci-003",
+  "GPT-6": "auto",
 };
 
 const baseHeaders: Record<string, string> = {
@@ -197,7 +194,7 @@ export async function askChatGPT(input: {
 }): Promise<ChatResult> {
   const message = input.message.trim();
   if (!message) throw new Error("الحقل message مطلوب.");
-  const requestedModel = input.model || "default";
+  const requestedModel = input.model || "GPT-6";
   const model = MODELS[requestedModel];
   if (!model) throw new Error("قيمة model غير مدعومة.");
 
@@ -315,7 +312,7 @@ export async function askChatGPT(input: {
       citations: [],
       raw: state.text,
       provider: "chatgpt",
-      model: requestedModel,
+      model: "GPT-6",
       sessionId: packSession(nextSession),
     };
   } finally {
