@@ -87,7 +87,7 @@ async function handlePost(request: NextRequest, context: ExecutionContext) {
   const data = body as Record<string, unknown>;
   if (typeof data.message !== "string" || !data.message.trim()) return jsonError("الحقل message مطلوب.", 400);
   if (data.message.length > MAX_MESSAGE_CHARS) return jsonError("تجاوز message الحد الأقصى البالغ 30000 حرف.", 413);
-  if (data.model !== undefined && (typeof data.model !== "string" || !["default", "auto", "gpt-4", "gpt-3.5"].includes(data.model))) {
+  if (data.model !== undefined && (typeof data.model !== "string" || !["GPT-6"].includes(data.model))) {
     return jsonError("قيمة model غير مدعومة.", 400);
   }
   if (data.sessionId !== undefined && (typeof data.sessionId !== "string" || data.sessionId.length > MAX_SESSION_CHARS)) {
@@ -110,7 +110,7 @@ async function handlePost(request: NextRequest, context: ExecutionContext) {
 
     const result = await askChatGPT({
       message: data.message,
-      model: typeof data.model === "string" ? data.model : "default",
+      model: typeof data.model === "string" ? data.model : "GPT-6",
       sessionId: typeof data.sessionId === "string" ? data.sessionId : undefined,
     });
     await finishUsage(200);
