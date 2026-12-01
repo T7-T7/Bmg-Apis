@@ -65,8 +65,8 @@ const specification = {
       post: {
         tags: ["AI"],
         operationId: "generateChatGPTResponse",
-        summary: "إنشاء رد باستخدام ChatGPT",
-        description: "واجهة محادثة نصية تديرها Nox مع متابعة الجلسات عبر sessionId مشفر. يعتمد التنفيذ على واجهة ChatGPT Web داخلية غير رسمية وليست OpenAI API الرسمية؛ قد تتغير أو تتوقف دون إشعار. الخدمة منشورة ومتاحة عبر إصدار Vercel الإنتاجي الحالي. الحد الأقصى للرسالة 30000 حرف وجسم الطلب 1 MB. مدة تشغيل مسار Vercel محددة بـ 300 ثانية؛ ومهلة تدفق ChatGPT مضبوطة على 260 ثانية لترك وقت للمصادقة وتهيئة الجلسة وتسجيل الاستخدام.",
+        summary: "إنشاء رد باستخدام GPT-6",
+        description: "واجهة محادثة نصية تديرها Nox مع متابعة الجلسات عبر sessionId مشفر. يعتمد التنفيذ على واجهة ChatGPT Web داخلية غير رسمية وليست OpenAI API الرسمية؛ قد تتغير أو تتوقف دون إشعار. الخدمة منشورة ومتاحة عبر إصدار Vercel الإنتاجي الحالي. الحد الأقصى للرسالة 30000 حرف وجسم الطلب 1 MB. مدة تشغيل مسار Vercel محددة بـ 300 ثانية؛ ومهلة تدفق GPT-6 مضبوطة على 260 ثانية لترك وقت للمصادقة وتهيئة الجلسة وتسجيل الاستخدام.",
         security: [{ NoxApiKey: [] }],
         requestBody: {
           required: true,
@@ -78,11 +78,11 @@ const specification = {
                 required: ["message"],
                 properties: {
                   message: { type: "string", minLength: 1, maxLength: 30000, description: "الرسالة النصية المراد إرسالها." },
-                  model: { type: "string", enum: ["default", "auto", "gpt-4", "gpt-3.5"], default: "default" },
+                  model: { type: "string", enum: ["GPT-6"], default: "GPT-6" },
                   sessionId: { type: "string", maxLength: 12000, description: "معرّف جلسة مشفر من استجابة سابقة لمتابعة المحادثة." }
                 }
               },
-              example: { message: "اشرح الفرق بين let و const", model: "default" }
+              example: { message: "اشرح الفرق بين let و const", model: "GPT-6" }
             }
           }
         },
@@ -117,8 +117,8 @@ const specification = {
           "403": { description: "الحساب موقوف أو المفتاح لا يملك صلاحية الخدمة." },
           "413": { description: "تجاوز message الحد الأقصى البالغ 30000 حرف أو جسم الطلب 1 MB." },
           "429": { description: "تجاوز حد الطلبات أو الحصة." },
-          "502": { description: "تعذر الحصول على رد من ChatGPT." },
-          "504": { description: "انتهت مهلة انتظار ChatGPT بعد 260 ثانية." },
+          "502": { description: "تعذر الحصول على رد من GPT-6." },
+          "504": { description: "انتهت مهلة انتظار GPT-6 بعد 260 ثانية." },
           "503": { description: "الخدمة أو التحقق من المفتاح غير متاح مؤقتًا." }
         }
       }
