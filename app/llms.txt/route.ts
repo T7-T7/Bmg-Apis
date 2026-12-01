@@ -41,15 +41,15 @@ const content = `# NOX APIS
 - Maximum HTTP body: 1 MB.
 - Success: JSON with success, response, provider, and access.
 
-### ChatGPT
+### GPT-6
 - Endpoint: /api/v1/ai/chatgpt
 - Required: message, string, 1–30000 characters.
-- Optional: model, one of default, auto, gpt-4, gpt-3.5; default is default.
+- Optional: model; the only supported value is GPT-6, which is also the default.
 - Optional: sessionId, encrypted value returned by a previous response to continue the same conversation.
 - Maximum HTTP body: 1 MB.
 - Success: JSON with result.message, sessionId, provider, model, and access.
 - Provider transport: unofficial internal ChatGPT Web endpoint; not the official OpenAI API and may change without notice.\n- Status: active on the current Vercel production deployment.
-- Vercel route limit: 300 seconds. ChatGPT stream timeout: 260 seconds, reserving time for authorization, session bootstrap, and usage completion.
+- Vercel route limit: 300 seconds. GPT-6 stream timeout: 260 seconds, reserving time for authorization, session bootstrap, and usage completion.
 
 ### Star X
 - Endpoint: /api/v1/ai/star-x
