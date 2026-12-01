@@ -114,7 +114,7 @@ curl -X POST "https://nox.bmg-inc.web.id/api/v1/ai/gemini" \
 curl -X POST "https://nox.bmg-inc.web.id/api/v1/ai/chatgpt" \\
   -H "Authorization: Bearer YOUR_NOX_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -d '{"message":"اشرح async/await","model":"default"}'
+  -d '{"message":"اشرح async/await","model":"GPT-6"}'
 \x60\x60\x60
 
 ### Success response
