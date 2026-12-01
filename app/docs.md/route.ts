@@ -104,7 +104,7 @@ curl -X POST "https://nox.bmg-inc.web.id/api/v1/ai/gemini" \
 \x60\x60\x60json
 {
   "message": "اشرح async/await",
-  "model": "default"
+  "model": "GPT-6"
 }
 \x60\x60\x60
 
@@ -125,7 +125,7 @@ curl -X POST "https://nox.bmg-inc.web.id/api/v1/ai/chatgpt" \\
   "result": { "think": "", "message": "النص الناتج من GPT-6" },
   "sessionId": "ENCRYPTED_SESSION_VALUE",
   "provider": "chatgpt",
-  "model": "default",
+  "model": "GPT-6",
   "access": "api_key"
 }
 \x60\x60\x60
