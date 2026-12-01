@@ -89,14 +89,14 @@ curl -X POST "https://nox.bmg-inc.web.id/api/v1/ai/gemini" \
 }
 \x60\x60\x60
 
-## 4. ChatGPT — المحادثة النصية ومتابعة الجلسات
+## 4. GPT-6 — المحادثة النصية ومتابعة الجلسات
 
 - Endpoint: \x60POST /api/v1/ai/chatgpt\x60
 - Required: \x60message\x60 — نص من 1 إلى 30,000 حرف.
 - Optional: \x60model\x60 — إحدى القيم \x60default\x60 أو \x60auto\x60 أو \x60gpt-4\x60 أو \x60gpt-3.5\x60؛ الافتراضي \x60default\x60.
 - Optional: \x60sessionId\x60 — قيمة مشفرة من الاستجابة السابقة لاستكمال المحادثة نفسها.
 - Maximum HTTP body: 1 MB.
-- مدة تشغيل مسار Vercel محددة بـ 300 ثانية؛ ومهلة تدفق ChatGPT مضبوطة على 260 ثانية لترك وقت للمصادقة وتهيئة الجلسة وتسجيل الاستخدام.
+- مدة تشغيل مسار Vercel محددة بـ 300 ثانية؛ ومهلة تدفق GPT-6 مضبوطة على 260 ثانية لترك وقت للمصادقة وتهيئة الجلسة وتسجيل الاستخدام.
 - يعتمد التنفيذ على واجهة ChatGPT Web داخلية غير رسمية، وليس OpenAI API الرسمية؛ وقد تتغير أو تتوقف دون إشعار.\n- الحالة الحالية: نشطة ومتاحة عبر إصدار Vercel الإنتاجي الحالي.
 
 ### Request
@@ -122,7 +122,7 @@ curl -X POST "https://nox.bmg-inc.web.id/api/v1/ai/chatgpt" \\
 \x60\x60\x60json
 {
   "success": true,
-  "result": { "think": "", "message": "النص الناتج من ChatGPT" },
+  "result": { "think": "", "message": "النص الناتج من GPT-6" },
   "sessionId": "ENCRYPTED_SESSION_VALUE",
   "provider": "chatgpt",
   "model": "default",
