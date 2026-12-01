@@ -64,7 +64,7 @@ const specification = {
     "/api/v1/ai/chatgpt": {
       post: {
         tags: ["AI"],
-        operationId: "generateChatGPTResponse",
+        operationId: "generateGPT6Response",
         summary: "إنشاء رد باستخدام GPT-6",
         description: "واجهة محادثة نصية تديرها Nox مع متابعة الجلسات عبر sessionId مشفر. يعتمد التنفيذ على واجهة ChatGPT Web داخلية غير رسمية وليست OpenAI API الرسمية؛ قد تتغير أو تتوقف دون إشعار. الخدمة منشورة ومتاحة عبر إصدار Vercel الإنتاجي الحالي. الحد الأقصى للرسالة 30000 حرف وجسم الطلب 1 MB. مدة تشغيل مسار Vercel محددة بـ 300 ثانية؛ ومهلة تدفق GPT-6 مضبوطة على 260 ثانية لترك وقت للمصادقة وتهيئة الجلسة وتسجيل الاستخدام.",
         security: [{ NoxApiKey: [] }],
@@ -105,7 +105,7 @@ const specification = {
                     citations: { type: "array", items: {} },
                     raw: { type: "string" },
                     provider: { type: "string", const: "chatgpt" },
-                    model: { type: "string" },
+                    model: { type: "string", const: "GPT-6" },
                     access: { type: "string", enum: ["api_key", "demo"] }
                   }
                 }
