@@ -70,8 +70,6 @@ npm run dev
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | رابط مشروع Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | مفتاح Supabase العام |
-| `NEXT_PUBLIC_SUPABASE_URL` | رابط مشروع Supabase |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | مفتاح Supabase العام |
 | `GEMINI_SESSION_SECRET` | سر خادمي لتشفير جلسات Gemini وبصمة تجربة بعض الخدمات؛ إلزامي |
 | `BMG_DEMO_RPC_SECRET` | السر الخادمي المطابق لإعداد RPC؛ إلزامي لمسار التجربة |
 | `GPTFREE_FIREBASE_API_KEY` | مفتاح Firebase Web API المستخدم للحصول على جلسة upstream لـ GPTFree؛ إلزامي للخدمة |
