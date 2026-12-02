@@ -324,6 +324,7 @@ async function runAiTool(toolId, toolVersion, inputs, timeoutMs = 150000) {
         'Content-Type': `multipart/form-data; boundary=${boundary}`
       },
       body,
+      cache: 'no-store',
       signal: controller.signal
     });
 
