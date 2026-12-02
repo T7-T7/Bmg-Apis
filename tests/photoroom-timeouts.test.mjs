@@ -23,3 +23,14 @@ test("Star X image segmentation has a bounded timeout and disables caching", () 
   assert.match(implementation, /signal:\s*AbortSignal\.timeout\(45_000\)/);
   assert.match(implementation, /cache:\s*'no-store'/);
 });
+
+test("Star X AI stream requests disable caching and retain an abort timeout", () => {
+  const start = source.indexOf("async function runAiTool(");
+  const end = source.indexOf("\n// ============ باقي الدوال", start);
+  assert.notEqual(start, -1);
+  assert.notEqual(end, -1);
+  const implementation = source.slice(start, end);
+  assert.match(implementation, /cache:\s*'no-store'/);
+  assert.match(implementation, /signal:\s*controller\.signal/);
+  assert.match(implementation, /setTimeout\(\(\) => controller\.abort\(\), timeoutMs\)/);
+});
