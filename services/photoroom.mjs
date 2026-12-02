@@ -171,7 +171,9 @@ async function getFirebaseToken() {
       'X-Android-Package': ANDROID_PACKAGE,
       'X-Android-Cert': ANDROID_CERT
     },
-    body: JSON.stringify({ returnSecureToken: true })
+    body: JSON.stringify({ returnSecureToken: true }),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(10_000)
   });
 
   if (!res.ok) {
@@ -413,7 +415,9 @@ export async function removeBg(input, options = {}) {
       Authorization: idToken,
       'Content-Type': `multipart/form-data; boundary=${boundary}`
     },
-    body
+    body,
+    cache: 'no-store',
+    signal: AbortSignal.timeout(45_000)
   });
 
   if (!res.ok) {
