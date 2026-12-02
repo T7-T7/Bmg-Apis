@@ -9,6 +9,36 @@ const CONFIG = {
 
 const REQUEST_BUDGET_MS = 50_000; // Keep 10 seconds for authorization, response serialization, and usage completion.
 
+
+const MAX_UPSTREAM_RESPONSE_BYTES = 4 * 1024 * 1024;
+
+async function readBoundedUpstreamResponse(response: Response) {
+  const declaredLength = Number(response.headers.get("content-length") || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_UPSTREAM_RESPONSE_BYTES) {
+    await response.body?.cancel();
+    throw new RangeError("Gemini upstream response exceeded the 4 MB limit.");
+  }
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const chunks: Buffer[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_UPSTREAM_RESPONSE_BYTES) {
+        await reader.cancel();
+        throw new RangeError("Gemini upstream response exceeded the 4 MB limit.");
+      }
+      chunks.push(Buffer.from(value));
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks, totalBytes).toString("utf8");
+}
+
 function timeoutFor(deadline: number) {
   const remaining = deadline - Date.now();
   if (remaining <= 0) throw new Error("Gemini request time budget exhausted.");
@@ -162,7 +192,7 @@ async function askGeminiMethod2(message: string, instruction: string, previous: 
       cache: "no-store",
     }
   );
-  const raw = await response.text();
+  const raw = await readBoundedUpstreamResponse(response);
   if (!response.ok) throw new Error(`Gemini fallback returned HTTP ${response.status}.`);
   const result = parseMethod2(raw);
   if (!result) throw new Error("Gemini fallback could not parse the response.");
@@ -187,7 +217,7 @@ async function bootstrap(deadline: number) {
   });
   if (!response.ok) throw new Error("تعذر تهيئة اتصال Gemini.");
   const cookies = response.headers.getSetCookie?.() ?? [];
-  const html = await response.text();
+  const html = await readBoundedUpstreamResponse(response);
   const value = {
     cookie: cookies.map((cookie) => cookie.split(";")[0]).join("; "),
     bl: (html.match(/"cfb2h":"(.*?)"/) ?? [])[1] ?? "",
@@ -237,7 +267,7 @@ export async function askGemini(input: { prompt: string; instruction?: string; s
       signal: AbortSignal.timeout(timeoutFor(deadline)),
       cache: "no-store",
     });
-    const raw = await response.text();
+    const raw = await readBoundedUpstreamResponse(response);
     if (!response.ok) throw new Error(`Gemini primary returned HTTP ${response.status}.`);
     const result = parseReply(raw);
     if (!result.text) throw new Error("Gemini primary returned an empty response.");
