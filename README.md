@@ -70,12 +70,19 @@ npm run dev
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | رابط مشروع Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | مفتاح Supabase العام |
-| `GEMINI_SESSION_SECRET` | سر خادمي لتشفير جلسات Gemini |
-| `BMG_DEMO_RPC_SECRET` | السر الخادمي المطابق لإعداد RPC |
-| `GEMINI_TIMEOUT_MS` | مهلة Gemini؛ اختياري |
-| `CHATGPT_SESSION_SECRET` | سر خادمي مستقل وإلزامي لتشفير جلسات ChatGPT وبصمة تجربة الخدمة (32 حرفًا على الأقل) |
+| `NEXT_PUBLIC_SUPABASE_URL` | رابط مشروع Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | مفتاح Supabase العام |
+| `GEMINI_SESSION_SECRET` | سر خادمي لتشفير جلسات Gemini وبصمة تجربة بعض الخدمات؛ إلزامي |
+| `BMG_DEMO_RPC_SECRET` | السر الخادمي المطابق لإعداد RPC؛ إلزامي لمسار التجربة |
+| `GPTFREE_FIREBASE_API_KEY` | مفتاح Firebase Web API المستخدم للحصول على جلسة upstream لـ GPTFree؛ إلزامي للخدمة |
+| `CHATGPT_SESSION_SECRET` | سر خادمي مستقل وإلزامي لتشفير جلسات ChatGPT (32 حرفًا على الأقل) |
+| `GEMINI_TIMEOUT_MS` | مهلة Gemini بالمللي ثانية؛ اختياري |
+| `NOX_SITE_ORIGIN` | Origin الموقع المسموح له بطلب مسار التجربة دون API Key؛ اختياري، والافتراضي `https://nox.bmg-inc.web.id` |
 
 لا تستخدم `service_role` أو أي سر خادمي في متغير يبدأ بـ `NEXT_PUBLIC_`.
+
+
+**تنبيه أمني لمسار التجربة:** فحص `Origin` يحدد طلبات المتصفح القادمة من واجهة Nox، لكنه ليس إثبات هوية ولا بديلًا عن API Key؛ يمكن للعميل غير المتصفح تزوير الترويسة. يظل مسار التجربة محميًا أيضًا بسر RPC وحدود الاستخدام، ولا ينبغي استخدام Origin وحده لاتخاذ قرار تفويض أمني.
 
 ## فحوصات الجودة
 
