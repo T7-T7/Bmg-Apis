@@ -12,6 +12,7 @@ const AGENT_URL = "https://us-central1-gptfree-2.cloudfunctions.net/agent_stream
 const MAX_BODY = 1_048_576;
 const MAX_HISTORY = 20;
 const MAX_MESSAGE = 30_000;
+const MAX_UPSTREAM_RESPONSE_BYTES = 4 * 1024 * 1024;
 
 type AuthState = { idToken: string; refreshToken: string; expiresAt: number };
 let authState: AuthState | null = null;
@@ -106,6 +107,33 @@ async function getAuth(force = false): Promise<AuthState> {
   })().finally(() => { authPromise = null; });
   return authPromise;
 }
+async function readBoundedUpstreamResponse(response: Response) {
+  const declaredLength = Number(response.headers.get("content-length") || 0);
+  if (declaredLength > MAX_UPSTREAM_RESPONSE_BYTES) {
+    await response.body?.cancel().catch(() => undefined);
+    throw new Error("GPTFree upstream response exceeded the 4 MB limit.");
+  }
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_UPSTREAM_RESPONSE_BYTES) {
+        await reader.cancel().catch(() => undefined);
+        throw new Error("GPTFree upstream response exceeded the 4 MB limit.");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks.map((chunk) => Buffer.from(chunk)), totalBytes).toString("utf8");
+}
+
 async function requestAgent(payload: { message: string; images: string[]; history: unknown[] }, retry = true) {
   const auth = await getAuth();
   const response = await fetch(AGENT_URL, {
@@ -152,7 +180,7 @@ async function handlePost(request: NextRequest, context: ExecutionContext) {
     if (!access.ok) return access.response;
     finishUsage = (statusCode) => access.completeUsage({ statusCode, startedAt, onError: (cause) => console.error("[Nox usage completion]", { requestId: context.requestId, error: cause instanceof Error ? cause.message : cause }) });
     const upstream = await requestAgent({ message: data.message, images: [], history });
-    const raw = await upstream.text();
+    const raw = await readBoundedUpstreamResponse(upstream);
     let responseText = "";
     let upstreamError = "";
     for (const block of raw.split(/\r?\n\r?\n/)) {
