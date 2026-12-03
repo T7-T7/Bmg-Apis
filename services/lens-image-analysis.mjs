@@ -88,8 +88,7 @@ export async function analyzeLensImage(image) {
   formData.append("lang", "ar");
   formData.append("messages", JSON.stringify([{
     role: "user",
-    content: "المستخدم أرفق صورة وطلب: " + JSON.stringify(userPrompt) +
-      ".\nمهمتك: وصف الصورة بدقة مع التركيز على ما يخدم طلب المستخدم. أجب باللغة العربية فقط وبأسلوب واضح ومنظم."
+    content: "حلل الصورة المرفقة بالتفصيل. صف محتواها والعناصر والمشاهد والتفاصيل المرئية بدقة. أجب باللغة العربية فقط وبأسلوب واضح ومنظم، ولا تخمّن تفاصيل غير ظاهرة."
   }]));
 
   const timeoutMs = Number(process.env.LENS_TIMEOUT_MS || 30_000);
