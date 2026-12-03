@@ -77,7 +77,7 @@ async function readBoundedJson(response) {
   return JSON.parse(Buffer.concat(chunks, total).toString("utf8"));
 }
 
-export async function analyzeLensImage(image, userPrompt = "حلل هذه الصورة بالتفصيل") {
+export async function analyzeLensImage(image) {
   const secret = process.env.LENS_SECRET;
   if (!secret) throw new Error("LENS_SECRET is not configured.");
   const time = Math.floor(Date.now() / 1000).toString();
