@@ -75,13 +75,6 @@ async function handlePost(request: NextRequest, context: ExecutionContext) {
   const prompt = typeof data.prompt === "string" && data.prompt.trim() ? data.prompt.trim() : "حلل هذه الصورة بالتفصيل واذكر كل ما تراه";
   if (prompt.length > MAX_PROMPT_CHARS) return error("تجاوز prompt الحد الأقصى البالغ 4000 حرف.", 413);
 
-  let image: { buffer: Buffer; contentType: string; extension: string };
-  try {
-    image = decodeLensImage(data.image);
-  } catch (cause) {
-    return error(cause instanceof Error ? cause.message : "بيانات الصورة غير صالحة.", 400);
-  }
-
   const startedAt = Date.now();
   let finishUsage: ((statusCode: number) => Promise<void>) | null = null;
   let usageFinished = false;
@@ -100,6 +93,18 @@ async function handlePost(request: NextRequest, context: ExecutionContext) {
         requestId: context.requestId, error: cause instanceof Error ? cause.message : cause
       })
     });
+
+    let image: { buffer: Buffer; contentType: string; extension: string };
+    try {
+      image = decodeLensImage(data.image);
+    } catch (cause) {
+      await complete(400);
+      return error(cause instanceof Error ? cause.message : "بيانات الصورة غير صالحة.", 400);
+    }
+    if (!process.env.LENS_SECRET) {
+      await complete(503);
+      return error("خدمة تحليل الصور غير مهيأة: يلزم ضبط LENS_SECRET في إعدادات الخادم.", 503);
+    }
 
     const reply = await analyzeLensImage(image, prompt);
     if (!reply) {
