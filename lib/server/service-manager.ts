@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { executeRequestPipeline } from "@/lib/core/engine/executor";
 import type { ExecutionContext } from "@/lib/core/engine/executor";
 
-export type ManagedServiceSlug = "aql-gemini" | "gptfree" | "star-x" | "chatgpt";
+export type ManagedServiceSlug = "aql-gemini" | "gptfree" | "star-x" | "image-analysis-tool" | "chatgpt";
 
 export type ManagedServiceDefinition = Readonly<{
   slug: ManagedServiceSlug;
@@ -56,6 +56,17 @@ export const SERVICE_REGISTRY: Readonly<Record<ManagedServiceSlug, ManagedServic
       authorization: "supabase-rpc",
       capabilities: Object.freeze(["api-key", "demo", "usage-tracking"] as const),
       upstream: "Star X (PhotoRoom AI tools)",
+    }),
+    "image-analysis-tool": Object.freeze({
+      slug: "image-analysis-tool",
+      category: "ai",
+      method: "POST",
+      runtime: "nodejs",
+      maxDuration: 60,
+      route: "/api/v1/ai/image-analysis-tool",
+      authorization: "supabase-rpc",
+      capabilities: Object.freeze(["api-key", "demo", "usage-tracking"] as const),
+      upstream: "Star X (Lens image analysis; unofficial)",
     }),
     chatgpt: Object.freeze({
       slug: "chatgpt",

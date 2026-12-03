@@ -23,7 +23,7 @@
 | عقل — Gemini | POST | `/api/v1/ai/gemini` | Gemini Web / مسار تشغيل غير رسمي | نشط |
 | GPTFree | POST | `/api/v1/ai/gptfree` | GPTFree agent endpoint / تكامل غير رسمي | نشط |
 | GPT-6 | POST | `/api/v1/ai/chatgpt` | ChatGPT Web الداخلي (غير رسمي) | نشط |
-| Star X | POST | `/api/v1/ai/star-x` | PhotoRoom AI tools الداخلية (غير رسمي) | نشط |
+| Star X | POST | `/api/v1/ai/star-x` | PhotoRoom AI tools الداخلية (غير رسمي) | نشط |\n| Image analysis tool (Star X) | POST | `/api/v1/ai/image-analysis-tool` | Lens appbackend (غير رسمي) | يتطلب `LENS_SECRET` |
 
 **ملاحظة حول مصادر التنفيذ:** قررت Nox الإبقاء على مصادر التنفيذ الحالية للخدمات الأربع. بعض هذه المصادر يعتمد واجهات Web أو نقاط اتصال غير رسمية وغير موثقة من مالكي النماذج؛ لذلك لا تمثل هذه الخدمات تكاملات API رسمية من Google أو OpenAI أو PhotoRoom أو أي طرف آخر. قد تتغير تلك الواجهات أو تتوقف أو تفرض قيودًا دون إشعار. هذا الإفصاح لا يعني إزالة الخدمات أو تغيير مصدرها.
 
@@ -75,7 +75,7 @@ npm run dev
 | `GPTFREE_FIREBASE_API_KEY` | مفتاح Firebase Web API المستخدم للحصول على جلسة upstream لـ GPTFree؛ إلزامي للخدمة |
 | `CHATGPT_SESSION_SECRET` | سر خادمي مستقل وإلزامي لتشفير جلسات ChatGPT (32 حرفًا على الأقل) |
 | `GEMINI_TIMEOUT_MS` | مهلة Gemini بالمللي ثانية؛ اختياري |
-| `NOX_SITE_ORIGIN` | Origin الموقع المسموح له بطلب مسار التجربة دون API Key؛ اختياري، والافتراضي `https://nox.bmg-inc.web.id` |
+| `NOX_SITE_ORIGIN` | Origin الموقع المسموح له بطلب مسار التجربة دون API Key؛ اختياري، والافتراضي `https://nox.bmg-inc.web.id` |\n| `LENS_SECRET` | سر HMAC خادمي لتوقيع طلبات Lens؛ إلزامي لخدمة Image analysis tool، ولا توجد قيمة افتراضية |\n| `LENS_BASE_URL` | عنوان Lens backend الأساسي؛ اختياري والافتراضي `https://lensapp.io/appbackend` |\n| `LENS_TIMEOUT_MS` | مهلة اتصال Lens بالمللي ثانية؛ اختياري والافتراضي `30000` |
 
 لا تستخدم `service_role` أو أي سر خادمي في متغير يبدأ بـ `NEXT_PUBLIC_`.
 

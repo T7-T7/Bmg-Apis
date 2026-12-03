@@ -61,6 +61,35 @@ const specification = {
         }
       }
     },
+    "/api/v1/ai/image-analysis-tool": {
+      post: {
+        tags: ["AI"], operationId: "analyzeImageWithStarX",
+        summary: "تحليل صورة باستخدام Star X Image analysis tool",
+        description: "أداة تحليل صور عبر Lens appbackend غير الرسمي الذي تتصل به Nox نيابة عن المطور. لا تتطلب تكاملًا منفصلًا مع Lens من جهة العميل. أرسل الصورة كـ Base64 في image، ويمكن تمرير prompt لتوجيه التحليل. الحد الأقصى لجسم الطلب 15 MB، وحجم الصورة بعد فك Base64 لا يتجاوز 10 MB. الاستجابة نص JSON. الطلبات الخارجية تتطلب API Key صالحًا؛ تجربة الموقع الرسمية لا تعرض حقل API Key. تعتمد الخدمة على LENS_SECRET الخادمي.",
+        security: [{ NoxApiKey: [] }],
+        requestBody: { required: true, content: { "application/json": { schema: {
+          type: "object", additionalProperties: false, required: ["image"],
+          properties: {
+            image: { type: "string", description: "Base64 image data or a data:image/jpeg|png|webp;base64 URI." },
+            prompt: { type: "string", maxLength: 4000, description: "Optional Arabic analysis instruction." }
+          }
+        }, example: { image: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ...", prompt: "حلل هذه الصورة بالتفصيل" } } } },
+        responses: {
+          "200": { description: "Image analysis result.", content: { "application/json": { schema: {
+            type: "object", required: ["success", "reply", "prompt"],
+            properties: { success: { type: "boolean", const: true }, reply: { type: "string" }, prompt: { type: "string" }, provider: { type: "string", const: "star-x" }, service: { type: "string", const: "image-analysis-tool" }, access: { type: "string", enum: ["api_key", "demo"] } }
+          } } } },
+          "400": { description: "Invalid image, prompt, or request body." },
+          "401": { description: "Invalid API key." },
+          "403": { description: "Account restriction or insufficient service scope." },
+          "413": { description: "Request or decoded image exceeds its size limit." },
+          "429": { description: "Usage limit exceeded." },
+          "502": { description: "Lens upstream request failed." },
+          "503": { description: "Service unavailable or LENS_SECRET is not configured." },
+          "504": { description: "Lens upstream request timed out." }
+        }
+      }
+    },
     "/api/v1/ai/chatgpt": {
       post: {
         tags: ["AI"],
