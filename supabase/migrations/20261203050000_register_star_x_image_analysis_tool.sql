@@ -12,7 +12,7 @@ with inserted as (
     'ai',
     '/api/v1/ai/image-analysis-tool',
     'POST',
-    E'# Image analysis tool — Star X\n\nPOST /api/v1/ai/image-analysis-tool\n\nProvider: Star X\n\nRequired JSON field: `image` (Base64 image data or data URI; JPEG, PNG, WebP; decoded size up to 10 MB). Optional: `prompt` (up to 4000 characters; defaults to an Arabic detailed image-analysis instruction). Maximum JSON request body: 15 MB. Success returns JSON with `success`, `reply`, `prompt`, `provider`, `service`, and `access`.\n\nThe upstream is the unofficial Lens appbackend endpoint, not a documented public Lens API. It may change or stop without notice. Configure the server-only `LENS_SECRET` environment variable before enabling requests. No secret is stored in this database record.',
+    E'# Image analysis tool — Star X\n\nPOST /api/v1/ai/image-analysis-tool\n\nProvider: Star X\n\nRequired JSON field: `image` (Base64 image data or data URI; JPEG, PNG, WebP; decoded size up to 10 MB). Maximum JSON request body: 15 MB. No custom prompt or instruction field is supported. Success returns JSON with `success`, `reply`, `provider`, `service`, and `access`.\n\nThe upstream is the unofficial Lens appbackend endpoint, not a documented public Lens API. It may change or stop without notice. Configure the server-only `LENS_SECRET` environment variable before enabling requests. No secret is stored in this database record.',
     'active',
     'community',
     1,
