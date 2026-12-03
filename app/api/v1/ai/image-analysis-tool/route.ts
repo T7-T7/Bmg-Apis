@@ -9,7 +9,6 @@ import { analyzeLensImage, decodeLensImage } from "@/services/lens-image-analysi
 export const runtime = "nodejs";
 export const maxDuration = 60;
 const MAX_BODY_BYTES = 15 * 1024 * 1024;
-const MAX_PROMPT_CHARS = 4000;
 
 function error(message: string, status: number) {
   const code = status === 400 ? "INVALID_REQUEST"
@@ -72,8 +71,6 @@ async function handlePost(request: NextRequest, context: ExecutionContext) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return error("جسم الطلب غير صالح.", 400);
   const data = body as Record<string, unknown>;
   if (typeof data.image !== "string" || !data.image) return error("الحقل image مطلوب بصيغة Base64.", 400);
-  const prompt = typeof data.prompt === "string" && data.prompt.trim() ? data.prompt.trim() : "حلل هذه الصورة بالتفصيل واذكر كل ما تراه";
-  if (prompt.length > MAX_PROMPT_CHARS) return error("تجاوز prompt الحد الأقصى البالغ 4000 حرف.", 413);
 
   const startedAt = Date.now();
   let finishUsage: ((statusCode: number) => Promise<void>) | null = null;
@@ -106,14 +103,14 @@ async function handlePost(request: NextRequest, context: ExecutionContext) {
       return error("خدمة تحليل الصور غير مهيأة: يلزم ضبط LENS_SECRET في إعدادات الخادم.", 503);
     }
 
-    const reply = await analyzeLensImage(image, prompt);
+    const reply = await analyzeLensImage(image);
     if (!reply) {
       await complete(502);
       return error("لم تُرجع أداة تحليل الصور محتوى صالحًا.", 502);
     }
     await complete(200);
     return NextResponse.json({
-      success: true, reply, prompt, provider: "star-x", service: "image-analysis-tool",
+      success: true, reply, provider: "star-x", service: "image-analysis-tool",
       access: apiKey.token ? "api_key" : "demo"
     }, { headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } });
   } catch (cause) {
