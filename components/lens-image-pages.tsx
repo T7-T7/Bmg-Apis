@@ -5,7 +5,6 @@ import Link from "next/link";
 
 const ENDPOINT = "/api/v1/ai/image-analysis-tool";
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
-const MAX_PROMPT_CHARS = 4000;
 
 function formatBytes(bytes: number) {
   return bytes < 1024 * 1024 ? Math.ceil(bytes / 1024) + " KB" : (bytes / 1024 / 1024).toFixed(2) + " MB";
@@ -20,10 +19,9 @@ export function LensImageDetails() {
     </header>
     <section className="ex-card" style={{ display: "grid", gap: 16 }}>
       <div className="ex-card-head"><div><h2 style={{ margin: 0 }}>Image analysis tool</h2><p className="ex-muted">مزود الخدمة: Star X</p></div><span className="ex-status">POST · Active</span></div>
-      <p>أرسل صورة واحدة مع تعليمات اختيارية. إذا لم ترسل prompt، ستستخدم الخدمة تعليمات افتراضية لتحليل الصورة بالتفصيل باللغة العربية.</p>
+      <p>أرسل صورة واحدة، وستحللها الخدمة تلقائيًا وتعرض وصفًا لمحتواها باللغة العربية.</p>
       <div className="ex-model-grid">
         <article className="ex-card"><h3>تحليل محتوى الصورة</h3><p>التعرف على العناصر والمشاهد والتفاصيل المرئية ووصفها.</p></article>
-        <article className="ex-card"><h3>أسئلة مخصصة</h3><p>وجّه التحليل إلى شيء محدد داخل الصورة باستخدام prompt.</p></article>
         <article className="ex-card"><h3>إجابة عربية</h3><p>صياغة النتيجة باللغة العربية وبأسلوب واضح ومنظم.</p></article>
       </div>
       <div className="ex-facts">
@@ -32,7 +30,6 @@ export function LensImageDetails() {
         <span>المدخل <b>Base64 / Data URI</b></span>
         <span>الصيغ <b>JPEG · PNG · WebP</b></span>
         <span>حجم الصورة <b>10 MB كحد أقصى</b></span>
-        <span>طول التعليمات <b>4,000 حرف</b></span>
         <span>الاستجابة <b>JSON · reply</b></span>
       </div>
       <div className="ex-notice" role="note">مصدر التنفيذ هو Lens appbackend غير الرسمي، وليس واجهة عامة موثقة من Lens. قد تتغير الواجهة أو تتوقف دون إشعار. تتولى Nox الاتصال بالمصدر؛ لا تحتاج إلى إعداد تكامل Lens منفصل.</div>
@@ -44,7 +41,6 @@ export function LensImageDetails() {
 
 export function LensImageTest() {
   const [file, setFile] = useState<File | null>(null);
-  const [prompt, setPrompt] = useState("");
   const [preview, setPreview] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -73,7 +69,6 @@ export function LensImageTest() {
 
   async function run() {
     if (busy || !file) return;
-    if (prompt.length > MAX_PROMPT_CHARS) { setError("التعليمات يجب ألا تتجاوز 4,000 حرف."); return; }
     setBusy(true); setError(""); setReply(""); setRaw("");
     const started = performance.now();
     try {
@@ -91,7 +86,7 @@ export function LensImageTest() {
       const response = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ image: base64, ...(prompt.trim() ? { prompt: prompt.trim() } : {}) })
+        body: JSON.stringify({ image: base64 })
       });
       const data = await response.json().catch(() => ({}));
       const serialized = JSON.stringify(data, null, 2);
@@ -123,10 +118,7 @@ export function LensImageTest() {
         </label>
         {file && <p className="ex-muted">{file.name} · {formatBytes(file.size)}</p>}
         {preview && <img src={preview} alt="معاينة الصورة المختارة" style={{ width: "100%", maxHeight: 320, objectFit: "contain", borderRadius: 12 }} />}
-        <label>تعليمات التحليل (اختياري)
-          <textarea rows={5} maxLength={MAX_PROMPT_CHARS} value={prompt} onChange={event => setPrompt(event.target.value)} placeholder="مثال: صف محتويات الصورة، وحدد الأشياء الظاهرة والألوان والتفاصيل المهمة." />
-        </label>
-        <p className="ex-muted">اترك التعليمات فارغة للحصول على تحليل عام. حد الصورة 10 MB، وحد التعليمات 4,000 حرف.</p>
+        <p className="ex-muted">يتم التحليل تلقائيًا دون الحاجة إلى كتابة تعليمات. الحد الأقصى لحجم الصورة 10 MB.</p>
         <p className="ex-muted">اختبار الموقع الرسمي لا يحتاج إلى إدخال API Key. الاستخدام من خارج الموقع يتطلب مفتاح Nox صالحًا.</p>
         {error && <p className="ex-error" role="alert">{error}</p>}
         <button className="ex-primary ex-run-test" disabled={busy || !file} onClick={run}>{busy ? "جارٍ تحليل الصورة…" : "حلّل الصورة"}</button>
