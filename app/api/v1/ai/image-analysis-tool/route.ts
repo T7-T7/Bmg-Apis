@@ -94,7 +94,7 @@ async function handlePost(request: NextRequest, context: ExecutionContext) {
       })
     });
 
-    let image: { buffer: Buffer; contentType: string; extension: string };
+    let image: ReturnType<typeof decodeLensImage>;
     try {
       image = decodeLensImage(data.image);
     } catch (cause) {
