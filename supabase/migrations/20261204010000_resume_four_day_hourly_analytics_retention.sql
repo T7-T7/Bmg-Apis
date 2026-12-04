@@ -14,9 +14,17 @@ $old$;
 $new$;
 begin
   v_definition:=pg_get_functiondef('private.bmg_cleanup_expired_platform_data()'::regprocedure);
+
+  -- Safe when the production function was updated directly before this migration
+  -- is recorded by the migration runner.
+  if position(v_new in v_definition)>0 then
+    return;
+  end if;
+
   if position(v_old in v_definition)=0 then
     raise exception 'Could not locate paused hourly history cleanup block';
   end if;
+
   v_definition:=replace(v_definition,v_old,v_new);
   execute v_definition;
 end;
