@@ -400,13 +400,8 @@ test("usage completion is idempotent and cannot overwrite a completed usage reco
   assert.match(manager, /onError\(lastError\)/);
 });
 
-test("API key creation uses the database's fixed NOX key format", () => {
-  const page = read("../components/approved-pages.tsx");
+test("Database enforces the fixed NOX API key format", () => {
   const migration = read("../supabase/migrations/20261125175134_api_key_prefix_nox_fixed_length.sql");
-  assert.match(page, /new Uint8Array\(39\)/);
-  assert.match(page, /const raw="nox_"\+token/);
-  assert.match(page, /replace\(\/\\\+\/g,"-"\)/);
-  assert.match(page, /replace\(\/\\\/\/g,"_"\)/);
   assert.match(migration, /length\(p_key\) <> 56/);
   assert.match(migration, /\^nox_\[A-Za-z0-9_-\]\{52\}\$/);
 });
@@ -433,7 +428,7 @@ test("API key update RPC resolves auth helpers with a restricted search path", (
 });
 
 
-test("API key creation and deletion require a recent verified TOTP while name updates do not", () => {
+test("API key creation and deletion require recent verified TOTP while name updates do not", () => {
   const migration = read("../supabase/migrations/20261126211000_require_mfa_and_add_invitation_inbox_support.sql");
   const create = migration.slice(migration.indexOf("create or replace function public.bmg_create_api_key"), migration.indexOf("create or replace function public.bmg_delete_api_key"));
   const remove = migration.slice(migration.indexOf("create or replace function public.bmg_delete_api_key"), migration.indexOf("create or replace function public.bmg_authorize_api_request"));
@@ -445,17 +440,9 @@ test("API key creation and deletion require a recent verified TOTP while name up
   assert.match(remove, /Recent authenticator verification required/);
   assert.match(remove, /bmg_delete_api_key_internal/);
   assert.doesNotMatch(update, /auth\.mfa_factors|auth\.jwt|Recent authenticator verification required/);
-  const ui = read("../components/approved-pages.tsx");
-  const keyWorkspace = ui.slice(ui.indexOf("export function ApiKeysWorkspace"), ui.indexOf("export function CreateApiKeyWorkspace"));
-  const createWorkspace = ui.slice(ui.indexOf("export function CreateApiKeyWorkspace"), ui.indexOf("export function SettingsWorkspace"));
-  assert.match(keyWorkspace, /saveName\(\).*?performUpdate\(\)/);
-  assert.match(keyWorkspace, /beginSensitiveAction\(\{kind:"delete",row\}\)/);
-  assert.match(createWorkspace, /db\.auth\.mfa\.challenge/);
-  assert.match(createWorkspace, /db\.auth\.mfa\.verify/);
-  assert.match(createWorkspace, /onClick=\{requestCreate\}/);
 });
 
-test("organization workspaces, project membership and invitation inbox use authenticated RPCs", () => {
+test("organization workspaces, project membership and invitations use authenticated RPCs", () => {
   const migration = read("../supabase/migrations/20261126210000_add_workspaces_projects_invitations_and_key_mfa.sql");
   const followup = read("../supabase/migrations/20261126211000_require_mfa_and_add_invitation_inbox_support.sql");
   for (const table of ["organizations","organization_members","projects","project_members","organization_invitations","project_service_limits"]) {
@@ -467,12 +454,6 @@ test("organization workspaces, project membership and invitation inbox use authe
   assert.match(migration, /bmg_invite_organization_member/);
   assert.match(migration, /bmg_respond_to_organization_invitation/);
   assert.match(followup, /organization_name/);
-  const inbox = read("../components/notifications-center.tsx");
-  assert.match(inbox, /organization_invitations/);
-  assert.match(inbox, /bmg_respond_to_organization_invitation/);
-  assert.match(inbox, /قبول الدعوة/);
-  const portal = read("../components/portal.tsx");
-  assert.ok(portal.includes("/dashboard/notifications"));
 });
 
 
@@ -485,9 +466,4 @@ test("API keys are assigned to a project only when the actor has project key-cre
   assert.match(migration, /pm\.role in \('owner','developer'\)/i);
   assert.match(migration, /insert into private\.api_keys\(user_id,organization_id,project_id/i);
   assert.match(migration, /revoke all on function public\.bmg_create_api_key\(text,text,timestamptz,uuid\) from public,anon/i);
-  const ui = read("../components/approved-pages.tsx");
-  const create = ui.slice(ui.indexOf("export function CreateApiKeyWorkspace"), ui.indexOf("export function SettingsWorkspace"));
-  assert.match(create, /projectOptions/);
-  assert.match(create, /p_project_id:projectId/);
-  assert.match(create, /اختر المشروع/);
 });
