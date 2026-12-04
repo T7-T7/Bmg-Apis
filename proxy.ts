@@ -5,7 +5,8 @@ export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const path = request.nextUrl.pathname;
-  const protectedRoute = path === "/playground" || path === "/dashboard" || path.startsWith("/dashboard/");
+  const protectedRoutes = ["/keys", "/playground", "/usage", "/upgrade", "/settings", "/chat", "/dashboard"];
+  const protectedRoute = protectedRoutes.some(route => path === route || path.startsWith(`${route}/`));
   const authRoute = path === "/login" || path === "/signup";
 
   if (!url || !key) {
@@ -56,7 +57,12 @@ function copyCookies(source: NextResponse, destination: NextResponse) {
 
 export const config = {
   matcher: [
+    "/keys",
     "/playground",
+    "/usage",
+    "/upgrade",
+    "/settings",
+    "/chat",
     "/dashboard/:path*",
     "/login",
     "/signup",
