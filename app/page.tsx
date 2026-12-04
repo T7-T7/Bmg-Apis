@@ -1,210 +1,212 @@
-const services = [
+const capabilities = [
   {
     number: "01",
-    name: "ChatGPT",
-    category: "CONVERSATIONAL AI",
-    description: "Build conversational experiences through a single, consistent API request.",
-    symbol: "✳",
+    label: "TEXT & CONVERSATION",
+    title: "AI conversations",
+    description:
+      "Connect your application to conversational AI through the NOX API layer.",
+    services: ["GPT-6", "Gemini", "GPTFree"],
+    mark: "Aa",
   },
   {
     number: "02",
-    name: "Gemini",
-    category: "MULTIMODAL AI",
-    description: "Connect your applications to capable AI workflows through the NOX gateway.",
-    symbol: "◈",
+    label: "IMAGE UNDERSTANDING",
+    title: "Image analysis",
+    description:
+      "Send an image for analysis and receive a structured response through one endpoint.",
+    services: ["Vision"],
+    mark: "◫",
   },
   {
     number: "03",
-    name: "Star X",
-    category: "IMAGE INTELLIGENCE",
-    description: "Create and transform visual content with image-focused capabilities.",
-    symbol: "✧",
+    label: "IMAGE CREATION",
+    title: "Image tools",
+    description:
+      "Generate images or transform scenes, backgrounds and lighting with Star X.",
+    services: ["Star X"],
+    mark: "✳",
   },
 ];
 
-const capabilities = [
-  ["One integration", "A unified gateway that keeps the integration surface clear."],
-  ["Managed access", "API keys, authorization and service scopes in one place."],
-  ["Usage visibility", "Understand request activity and monitor your consumption."],
+const steps = [
+  ["Connect", "Use the documented NOX endpoint from your server."],
+  ["Authenticate", "Send your NOX API key with each external request."],
+  ["Build", "Handle the response and keep creating your product."],
 ];
 
-function Mark() {
+function NoxMark() {
   return (
-    <span className="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 40 40" fill="none">
-        <path d="M20 3.5 36 12.7v14.6L20 36.5 4 27.3V12.7L20 3.5Z" />
-        <path d="m4.8 12.9 15.2 8.8 15.2-8.8M20 21.7v14" />
-        <path d="m12.2 8 15.6 9v9.1l-7.8 4.5-7.8-4.5v-9.1L27.8 8" />
-        <circle cx="20" cy="21.7" r="2.2" />
+    <span className="nox-mark" aria-hidden="true">
+      <svg viewBox="0 0 36 36" fill="none">
+        <path d="M18 2.8 33 11.4v13.2L18 33.2 3 24.6V11.4L18 2.8Z" />
+        <path d="M10 15.8v8.4l8 4.6 8-4.6v-8.4l-8-4.6-8 4.6Z" />
+        <path d="m3.5 11.7 14.5 8.4 14.5-8.4M18 20.1v12.5" />
       </svg>
     </span>
   );
 }
 
-function ArrowUpRight() {
-  return <span aria-hidden="true" className="arrow-up">↗</span>;
+function Arrow() {
+  return <span className="arrow" aria-hidden="true">↗</span>;
 }
 
 export default function HomePage() {
   return (
     <main>
-      <div className="announcement">
-        <span className="announcement-dot" />
-        <span>THE DEVELOPER GATEWAY</span>
-        <span className="announcement-divider">/</span>
-        <span className="announcement-muted">Built for products that move forward</span>
+      <div className="topline">
+        <span className="topline-mark">N / X</span>
+        <span>API INFRASTRUCTURE FOR BUILDERS</span>
+        <span className="topline-right">NEXUS OF XPERIENCE <i /></span>
       </div>
 
-      <header className="site-header">
-        <a className="brand" href="#" aria-label="NOX APIS home">
-          <Mark />
-          <span className="brand-word">NOX<span>APIS</span></span>
+      <header className="header">
+        <a className="brand" href="/" aria-label="NOX APIS home">
+          <NoxMark />
+          <span>NOX<span className="brand-small">APIS</span></span>
         </a>
-        <nav className="main-nav" aria-label="Main navigation">
-          <a href="#platform">Platform</a>
+        <nav className="nav" aria-label="Main navigation">
           <a href="#services">Services</a>
-          <a href="#developers">Developers</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="/docs.md">Documentation</a>
         </nav>
-        <div className="header-actions">
-          <a className="header-docs" href="/docs.md">Documentation <ArrowUpRight /></a>
-          <a className="button button-small button-light" href="/api/openapi.json">Explore API <ArrowUpRight /></a>
-        </div>
+        <a className="header-cta" href="/api/openapi.json">Explore API <Arrow /></a>
       </header>
 
       <section className="hero">
-        <div className="hero-copy">
-          <div className="eyebrow"><span /> NEXUS OF XPERIENCE</div>
-          <h1>One gateway.<br /><span>More possibilities.</span></h1>
-          <p className="hero-description">
-            The API gateway built to simplify how your product connects to AI.
-            One integration layer for access, requests and usage — without
-            adding provider complexity to your application.
+        <div className="hero-left">
+          <div className="kicker"><span className="kicker-line" /> A SINGLE API LAYER</div>
+          <h1>Build beyond<br />the <em>integration.</em></h1>
+          <p className="hero-lead">
+            Your product should move fast. NOX gives developers one managed
+            gateway for AI services, with access and usage handled in one place.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="/docs.md">Start building <ArrowUpRight /></a>
-            <a className="button button-quiet" href="#platform">Explore the platform <span>↓</span></a>
+            <a className="button button-main" href="/docs.md">Read the docs <Arrow /></a>
+            <a className="button button-secondary" href="#services">Discover services <span>↓</span></a>
           </div>
-          <div className="hero-footnote">
-            <span className="live-dot" /> A clearer way to build with APIs
+          <div className="hero-meta">
+            <span><i /> BUILT FOR DEVELOPERS</span>
+            <span>NOX / 001</span>
           </div>
         </div>
 
-        <div className="hero-visual" aria-label="Abstract NOX network illustration">
-          <div className="visual-topline"><span>NOX / NETWORK</span><span>01 — 03</span></div>
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="orbit orbit-three" />
-          <div className="orbit-core">
-            <Mark />
-            <span>NOX</span>
-            <small>GATEWAY</small>
+        <div className="product-stage">
+          <div className="stage-heading">
+            <span>THE NOX GATEWAY</span>
+            <span className="stage-version">PLATFORM OVERVIEW / 01</span>
           </div>
-          <div className="orbit-node node-top"><i />AI SERVICES</div>
-          <div className="orbit-node node-right"><i />API ACCESS</div>
-          <div className="orbit-node node-bottom"><i />YOUR PRODUCT</div>
-          <div className="visual-coordinate">52° 31' N<br />13° 24' E</div>
-          <div className="visual-index">NX—001</div>
+          <div className="gateway-window">
+            <div className="window-bar">
+              <div className="window-dots"><i /><i /><i /></div>
+              <span>api.nox.bmg-inc.web.id</span>
+              <span className="window-lock">TLS / HTTPS</span>
+            </div>
+            <div className="window-content">
+              <div className="console-label">REQUEST FLOW <span>ILLUSTRATIVE</span></div>
+              <div className="request-box">
+                <div className="request-method">POST</div>
+                <div className="request-path">/api/v1/ai/chatgpt</div>
+                <div className="request-arrow">↗</div>
+              </div>
+              <div className="flow-connector"><span /></div>
+              <div className="gateway-box">
+                <div className="gateway-icon"><NoxMark /></div>
+                <div><strong>NOX Gateway</strong><small>AUTHENTICATE · ROUTE · TRACK</small></div>
+                <span className="gateway-chip">CORE</span>
+              </div>
+              <div className="flow-connector"><span /></div>
+              <div className="response-grid">
+                <div><small>ACCESS</small><strong>Managed</strong></div>
+                <div><small>USAGE</small><strong>Tracked</strong></div>
+                <div><small>RESPONSE</small><strong>Returned</strong></div>
+              </div>
+              <div className="window-bottom"><span><i /> REQUEST LIFECYCLE</span><span>CLIENT → NOX → SERVICE</span></div>
+            </div>
+          </div>
+          <div className="stage-foot"><span>ONE GATEWAY</span><span>DIFFERENT CAPABILITIES</span><span>YOUR PRODUCT</span></div>
+          <div className="stage-index">NX—2026</div>
         </div>
-        <div className="hero-scroll"><span /> SCROLL TO EXPLORE</div>
       </section>
 
-      <section className="trust-strip" aria-label="Platform principles">
-        <span>DESIGNED FOR DEVELOPERS</span>
-        <div><i /> UNIFIED ACCESS</div>
-        <div><i /> CONTROLLED USAGE</div>
-        <div><i /> CLEAR INTEGRATION</div>
-      </section>
+      <div className="ticker" aria-label="Platform features">
+        <span>ONE GATEWAY</span><b>✳</b><span>MANAGED ACCESS</span><b>✳</b><span>USAGE VISIBILITY</span><b>✳</b><span>BUILT FOR DEVELOPERS</span><b>✳</b><span>ONE GATEWAY</span>
+      </div>
 
-      <section className="section platform-section" id="platform">
-        <div className="section-heading">
+      <section className="services section" id="services">
+        <div className="section-top">
           <div>
-            <div className="eyebrow">01 / THE PLATFORM</div>
-            <h2>Complexity out.<br /><span>Momentum in.</span></h2>
+            <div className="section-label">01 / WHAT YOU CAN BUILD WITH</div>
+            <h2>One platform.<br /><span>Useful capabilities.</span></h2>
           </div>
-          <p>NOX brings the essential parts of API access into one managed layer, so your team can focus on the product instead of maintaining provider-by-provider plumbing.</p>
+          <p>Access the services exposed by NOX through documented endpoints. Your application integrates with NOX — not with each underlying provider.</p>
         </div>
-        <div className="capability-grid">
-          {capabilities.map(([title, description], index) => (
-            <article className="capability" key={title}>
-              <span className="card-index">0{index + 1}</span>
-              <div className="capability-icon">{["⌘", "⌑", "↗"][index]}</div>
+        <div className="capability-list">
+          {capabilities.map((item) => (
+            <article className="capability-card" key={item.number}>
+              <div className="capability-top"><span>{item.number} / {item.label}</span><span className="capability-mark">{item.mark}</span></div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <div className="service-tags">
+                {item.services.map((service) => <span key={service}>{service}</span>)}
+              </div>
+              <div className="capability-bottom"><span>NOX API</span><span>↗</span></div>
+            </article>
+          ))}
+        </div>
+        <p className="section-footnote">Exact request fields, limits and response formats are defined in the API documentation.</p>
+      </section>
+
+      <section className="how section" id="how-it-works">
+        <div className="how-heading">
+          <div className="section-label">02 / THE WORKFLOW</div>
+          <h2>From request<br />to <span>result.</span></h2>
+        </div>
+        <div className="steps">
+          {steps.map(([title, description], index) => (
+            <article className="step" key={title}>
+              <span className="step-number">0{index + 1}</span>
+              <div className="step-rule" />
               <h3>{title}</h3>
               <p>{description}</p>
-              <span className="card-rule" />
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section services-section" id="services">
-        <div className="section-heading services-heading">
-          <div>
-            <div className="eyebrow">02 / AVAILABLE SERVICES</div>
-            <h2>One entry point.<br /><span>Different capabilities.</span></h2>
-          </div>
-          <a className="text-link" href="/api/openapi.json">View API specification <ArrowUpRight /></a>
-        </div>
-        <div className="service-list">
-          {services.map((service) => (
-            <article className="service-row" key={service.name}>
-              <span className="service-number">{service.number}</span>
-              <span className="service-symbol">{service.symbol}</span>
-              <div className="service-main">
-                <span className="service-category">{service.category}</span>
-                <h3>{service.name}</h3>
-                <p>{service.description}</p>
-              </div>
-              <span className="service-arrow"><ArrowUpRight /></span>
-            </article>
-          ))}
-        </div>
-        <p className="service-note">Service availability and capabilities are subject to the current API documentation.</p>
-      </section>
-
-      <section className="developer-section" id="developers">
+      <section className="developer section">
         <div className="developer-copy">
-          <div className="eyebrow">03 / FOR DEVELOPERS</div>
-          <h2>Less setup.<br /><span>More shipping.</span></h2>
-          <p>Start with the API reference, create your integration, and manage access through NOX. Keep your application focused on what it does best.</p>
-          <a className="button button-primary" href="/docs.md">Read the documentation <ArrowUpRight /></a>
+          <div className="section-label">03 / START BUILDING</div>
+          <h2>Your next<br />integration starts <span>here.</span></h2>
+          <p>Explore the API reference for supported endpoints, request formats, authentication and response details.</p>
+          <a className="button button-main" href="/docs.md">Open documentation <Arrow /></a>
         </div>
-        <div className="code-panel">
-          <div className="code-topbar">
-            <div><span className="code-dot" /><span>REQUEST / EXAMPLE</span></div>
-            <span>HTTP</span>
+        <div className="code-card">
+          <div className="code-header"><span>REQUEST EXAMPLE</span><span>JSON / HTTP</span></div>
+          <div className="code-content">
+            <div><i>01</i><b className="method">POST</b> <span>/api/v1/ai/chatgpt</span></div>
+            <div><i>02</i><b className="muted">Authorization:</b> Bearer <b className="secret">YOUR_NOX_API_KEY</b></div>
+            <div><i>03</i></div>
+            <div><i>04</i><span className="brace">{'{'}</span></div>
+            <div><i>05</i><span className="indent"><b className="property">"message"</b>: <b className="string">"Hello, NOX."</b>,</span></div>
+            <div><i>06</i><span className="indent"><b className="property">"model"</b>: <b className="string">"GPT-6"</b></span></div>
+            <div><i>07</i><span className="brace">{'}'}</span></div>
           </div>
-          <div className="code-body">
-            <div className="code-line"><span className="line-no">01</span><span className="code-method">POST</span> <span>/api/v1/ai/chatgpt</span></div>
-            <div className="code-line"><span className="line-no">02</span><span className="code-muted">Authorization:</span> Bearer <span className="code-key">YOUR_NOX_KEY</span></div>
-            <div className="code-line"><span className="line-no">03</span></div>
-            <div className="code-line"><span className="line-no">04</span><span className="code-brace">{'{'}</span></div>
-            <div className="code-line indent"><span className="line-no">05</span><span className="code-property">"message"</span>: <span className="code-string">"Hello, NOX."</span>,</div>
-            <div className="code-line indent"><span className="line-no">06</span><span className="code-property">"model"</span>: <span className="code-string">"auto"</span></div>
-            <div className="code-line"><span className="line-no">07</span><span className="code-brace">{'}'}</span></div>
-          </div>
-          <div className="code-footer"><span><i /> EXAMPLE REQUEST</span><a href="/api/openapi.json">OPENAPI SPEC <ArrowUpRight /></a></div>
+          <div className="code-footer"><span>EXAMPLE ONLY — USE YOUR SERVER-SIDE KEY</span><a href="/api/openapi.json">OPENAPI <Arrow /></a></div>
         </div>
       </section>
 
-      <section className="closing-section">
-        <div className="closing-mark"><Mark /></div>
-        <div className="eyebrow">READY WHEN YOU ARE</div>
-        <h2>Build what comes next.</h2>
-        <p>Start with the documentation. Let NOX handle the gateway.</p>
-        <a className="button button-primary" href="/docs.md">Explore the documentation <ArrowUpRight /></a>
+      <section className="closing">
+        <div className="closing-rule" />
+        <div className="closing-label">NEXUS OF XPERIENCE / NOX APIS</div>
+        <h2>Make the next thing<br /><span>happen.</span></h2>
+        <a className="button button-main" href="/docs.md">Start with the documentation <Arrow /></a>
       </section>
 
-      <footer className="site-footer">
-        <a className="brand footer-brand" href="#">
-          <Mark />
-          <span className="brand-word">NOX<span>APIS</span></span>
-        </a>
-        <span className="footer-copy">© 2026 Bmg, Inc.</span>
-        <div className="footer-links">
-          <a href="/docs.md">Documentation</a>
-          <a href="/api/openapi.json">API specification</a>
-        </div>
-        <span className="footer-tag">NEXUS OF XPERIENCE</span>
+      <footer className="footer">
+        <a className="brand" href="/"><NoxMark /><span>NOX<span className="brand-small">APIS</span></span></a>
+        <span className="copyright">© 2026 Bmg, Inc.</span>
+        <div className="footer-links"><a href="/docs.md">Documentation</a><a href="/api/openapi.json">API specification</a></div>
+        <span className="footer-end">NEXUS OF XPERIENCE</span>
       </footer>
     </main>
   );
