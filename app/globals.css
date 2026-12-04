@@ -1049,3 +1049,105 @@ a:focus-visible,.nav-link:focus-visible,.service-open:focus-visible,.card-action
  .nx-account-bottom p{min-height:0}
 }
 @media(max-width:390px){.nx-wrap{width:calc(100% - 24px)}.nx-btn{padding:0 12px;font-size:10px}.nx-account-grid>a{padding:12px;gap:10px}}
+
+/* Nox Obsidian system — replaces the previous blue/olive visual drift */
+:root{
+ --bg:#111315;--sidebar:#15191b;--panel:#191d20;--panel2:#22272a;
+ --line:#303638;--line-soft:#272d2f;--text:#e8eceb;--muted:#aab2ae;
+ --muted2:#818b86;--blue:#a3e635;--blue2:#b6ed61;--cyan:#8ec7a8;--green:#36c98a;
+ color-scheme:dark;
+}
+html,body{background:#111315;color:#e8eceb}
+.nox-shell{background:#111315}
+.sidebar{background:#15191b;border-color:#292f31}
+.topbar{background:#15191b;border-color:#292f31}
+.nav-link{color:#aab2ae}
+.nav-link:hover{background:#22272a;color:#f1f4f2}
+.nav-link.active{color:#e8eceb;background:#252d27;box-shadow:inset -2px 0 #a3e635}
+.nav-link.active>svg,.active-dot{color:#a3e635;background:#a3e635;box-shadow:none}
+.help-card,.workspace-switch{border-color:#303638;background:#191d20}
+.help-art{background:#22272a}
+.help-art:after{display:none}
+.orb-a{background:radial-gradient(circle at 35% 35%,#a3e635,#526d27 68%,transparent 70%)}
+.orb-b{background:radial-gradient(circle,#788a5b,#303b2a 70%,transparent 72%)}
+.help-symbol{border-color:#647c3b;background:#2c3824}
+.help-card a{border-color:#647c3b;background:#252e20;color:#d8efb5}
+.primary-button,.portal-primary-link{background:#a3e635;color:#17200c;border-color:#a3e635;box-shadow:none}
+.primary-button:hover{background:#b6ed61}
+.page-content{color:#e8eceb}
+.welcome-subtitle,.portal-model-card p,.portal-resource-card p,.portal-note p{color:#aab2ae}
+.portal-resource-card,.portal-note,.portal-status-panel,.portal-empty-state,.service-card{border:1px solid #303638;border-radius:14px;background:#191d20;box-shadow:none}
+.portal-resource-card:hover{border-color:#687d45;transform:translateY(-1px)}
+.portal-resource-icon,.portal-empty-icon{border-color:#46543a;background:#242b21;color:#b6ed61}
+.portal-resource-card h2,.portal-status-top h2,.portal-empty-state h2{color:#e8eceb}
+.portal-resource-card strong,.service-open{color:#b6ed61}
+.portal-status-indicator{background:#36c98a;box-shadow:none}
+.portal-status-grid>div{background:#22272a;border-color:#303638}
+.portal-status-grid strong{color:#e8eceb}
+.portal-footer{border-color:#303638}
+.portal-page-mark{color:#818b86}
+.portal-nav-symbol{color:#aab2ae}
+.portal-sidebar .brand-name{color:#e8eceb}
+.portal-sidebar .sidebar-close{color:#aab2ae}
+.portal-sidebar .nav-link.active .portal-nav-symbol{color:#b6ed61}
+.nx-public,.nx-account{background:#111315;color:#e8eceb}
+.nx-header,.nx-account-header{border-color:#303638}
+.nx-brand{color:#e8eceb}
+.nx-brand small,.nx-footer>span{color:#929c96}
+.nx-header nav a,.nx-login,.nx-footer a{color:#aab2ae}
+.nx-btn{border-color:#a3e635;background:#a3e635;color:#17200c}
+.nx-btn:hover{background:#b6ed61}
+.nx-btn-quiet{border-color:#3a4240;background:#22272a;color:#e8eceb}
+.nx-btn-quiet:hover{border-color:#687d45;background:#272e29}
+.nx-kicker{color:#b6d78a}
+.nx-kicker i{background:#a3e635;box-shadow:none}
+.nx-hero h1 em{color:#b6ed61}
+.nx-hero-copy>p,.nx-muted{color:#aab2ae}
+.nx-proof{border-color:#303638}
+.nx-proof span{color:#aab2ae}
+.nx-proof svg{color:#b6ed61}
+.nx-code-card{border-color:#303638;background:#191d20;box-shadow:none}
+.nx-code-head,.nx-code-foot{color:#aab2ae}
+.nx-code-head,.nx-code-foot{border-color:#303638}
+.nx-code-head small,.nx-code-foot a,.nx-inline-link{color:#b6ed61}
+.nx-code-card pre{color:#e0e8e2}
+.nx-value-grid article,.nx-services a,.nx-account-grid>a,.nx-account-bottom article{border-color:#303638;background:#191d20}
+.nx-value-grid article>svg,.nx-account-grid>a>span{border-color:#46543a;background:#242b21;color:#b6ed61}
+.nx-value-grid p,.nx-services a small,.nx-account-grid small,.nx-account-bottom p{color:#aab2ae}
+.nx-services a>b{color:#b6d78a}
+.nx-services a>svg,.nx-account-grid>a>svg,.nx-account-bottom article>div a{color:#b6ed61}
+.nx-cta{border-color:#3b4435;background:#191d20}
+.nx-cta p{color:#aab2ae}
+.nx-session{color:#aab2ae}
+.nx-session i,.nx-account-state>small i{background:#36c98a}
+.nx-session b{border-color:#46543a;background:#242b21;color:#b6ed61}
+.nx-account-state{border-color:#303638;background:#191d20}
+.nx-account-state>span{background:#242b21;color:#b6ed61}
+.nx-account-state p{color:#aab2ae}
+.nx-account-state>small{color:#7bd8a9}
+.nx-account-grid>a:hover{border-color:#687d45;background:#22272a}
+.nx-account-bottom article>div a{color:#b6ed61}
+.nx-footer{border-color:#303638}
+.obs-status{padding:clamp(18px,3vw,30px);border:1px solid #303638;border-radius:16px;background:#191d20}
+.obs-status-heading{display:flex;align-items:center;gap:16px;padding-bottom:23px;border-bottom:1px solid #303638}
+.obs-status-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:12px;background:#252d27;color:#b6ed61;font-size:26px}
+.obs-eyebrow{color:#a9c77d;font-size:10px;font-weight:700;letter-spacing:.12em}
+.obs-status-heading h2{margin:7px 0;color:#e8eceb;font-size:clamp(19px,2.4vw,25px)}
+.obs-status-heading p{max-width:650px;margin:0;color:#aab2ae;font-size:12px;line-height:1.9}
+.obs-state{display:inline-flex;align-items:center;gap:8px;margin-right:auto;padding:8px 12px;border:1px solid #3a4840;border-radius:999px;font-size:10px;white-space:nowrap}
+.obs-state i{width:7px;height:7px;border-radius:50%;background:#36c98a}
+.obs-state-ok{color:#8fe0b3}.obs-state-warn{color:#e5c17c}.obs-state-warn i{background:#e5b85c}
+.obs-status-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:22px 0}
+.obs-status-metrics article{min-width:0;padding:16px;border-radius:11px;background:#22272a}
+.obs-status-metrics small,.obs-status-metrics span{display:block;color:#929c96;font-size:10px}
+.obs-status-metrics strong{display:block;overflow-wrap:anywhere;margin:13px 0 7px;color:#e8eceb;font-size:15px}
+.obs-status-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid #303638;color:#929c96;font-size:10px}
+.obs-status-foot a{color:#b6ed61}
+@media(max-width:650px){
+ .obs-status-heading{align-items:flex-start;flex-wrap:wrap}
+ .obs-status-heading>div{flex:1;min-width:calc(100% - 65px)}
+ .obs-state{margin-right:62px}
+ .obs-status-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .obs-status-metrics article{padding:13px}
+ .obs-status-foot{align-items:flex-start;flex-direction:column}
+}
