@@ -55,10 +55,7 @@ function ServiceLogo({ type }: { type: string }) {
 
 function PublicHome({ online }: { online: boolean }) {
   return <main className="nox-public-home" dir="rtl">\n    <NoxSidebar />
-    <header className="public-header">
-      <Link href="/" className="public-brand"><Image src={noxLogo} alt="Nox" width={52} height={42} priority/><span><b>Nox</b><small>منصة API</small></span></Link>
-
-    </header>
+    <NoxHeader title="اكتشف منصة Nox" breadcrumb="الرئيسية العامة" />
     <section className="public-hero">
       <div className="public-hero-copy"><span className="public-kicker"><i/> بوابة API موحّدة للمطورين</span><h1>كل خدماتك البرمجية،<br/><em>من نقطة اتصال واحدة.</em></h1>
         <p>Nox هي طبقة API تدير استقبال طلباتك، والتحقق من مفاتيح الوصول، وتوجيهها إلى الخدمات المناسبة، ثم تنظيم الاستجابة والاستخدام من مكان واحد.</p>
