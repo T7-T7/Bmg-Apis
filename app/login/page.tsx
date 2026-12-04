@@ -47,14 +47,14 @@ export default function LoginPage() {
 
   return (
     <main className="login-page" dir="rtl">\n      <PublicSidebar />
-      <div className="login-glow login-glow-a" />
+      <PublicSidebar />\n      <div className="login-glow login-glow-a" />
       <div className="login-glow login-glow-b" />
       <header className="login-header">
         <Link href="/" className="login-brand">
           <Image src={noxLogo} alt="Nox" width={54} height={54} priority />
           <span><strong>Nox</strong><small>نيكسس أوف إكسبيرينس</small></span>
         </Link>
-        <Link href="/" className="login-back">العودة إلى الرئيسية <span>→</span></Link>
+
       </header>
 
       <section className="login-layout">
