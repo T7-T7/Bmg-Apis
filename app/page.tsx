@@ -74,6 +74,7 @@ export default function HomePage() {
           <Link className="nav-link" href="/documentation"><Icon name="book" /><span>Documentation</span></Link>
           <Link className="nav-link" href="/status"><Icon name="check" /><span>System status</span></Link>
           <Link className="nav-link" href="/settings"><Icon name="lock" /><span>Settings</span></Link>
+          <Link className="nav-link" href="/chat"><Icon name="message" /><span>Nox chat</span></Link>
         </nav>
         <div className="sidebar-bottom">
           <div className="help-card">
