@@ -2,15 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import noxLogo from "../../logo_nox.jpg";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState<"google" | "github" | null>(null);
   const [error, setError] = useState("");
-  const searchParams = useSearchParams();
+  const [callbackError, setCallbackError] = useState(false);
+  useEffect(() => { setCallbackError(new URLSearchParams(window.location.search).has("error")); }, []);
 
   async function signIn(provider: "google" | "github") {
     setLoading(provider);
@@ -31,7 +31,7 @@ export default function LoginPage() {
     }
   }
 
-  const callbackError = searchParams.get("error");
+
 
   return (
     <main className="login-page" dir="rtl">
@@ -64,7 +64,7 @@ export default function LoginPage() {
           <h2>تسجيل الدخول</h2>
           <p className="login-card-description">اختر طريقة تسجيل الدخول للمتابعة إلى مساحة عملك.</p>
 
-          {(error || callbackError) && <div className="login-error" role="alert">{error || "تعذر إكمال تسجيل الدخول. حاول مرة أخرى."}</div>}
+          {(error || callbackError) && <div className="login-error" role="alert">{error || "تعذر إكمال تسجيل الدخول. تحقق من إعدادات مزوّد الدخول وحاول مرة أخرى."}</div>}
 
           <button className="oauth-button" type="button" onClick={() => signIn("google")} disabled={loading !== null}>
             <span className="oauth-google" aria-hidden="true">G</span>
