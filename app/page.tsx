@@ -73,7 +73,7 @@ function PublicHome() {
               '  -H "Authorization: Bearer nox_YOUR_API_KEY" \\',
               '  -H "Content-Type: application/json" \\',
               '  -d \'{"message":"Hello, Nox!"}\'',
-            ].join("\\n")}</code></pre>>
+            ].join("\\n")}</code></pre>
             <div className="public-code-bottom"><span><i/> يتطلب مفتاح API صالحًا</span><Link href="/documentation">تفاصيل الطلب <Icon name="arrow" size={13}/></Link></div>
           </div>
           <div className="public-code-note"><span><Icon name="lock" size={16}/></span><div><b>مفتاح واحد لإدارة الوصول</b><small>أنشئ مفتاحك من حسابك واستخدمه في طلباتك الخارجية.</small></div></div>
