@@ -63,15 +63,17 @@ export default function HomePage() {
         </Link>
         <div className="workspace-label">WORKSPACE</div>
         <div className="workspace-switch"><span className="workspace-avatar">N</span><span className="workspace-copy"><strong>Nox Console</strong><small>Developer workspace</small></span><span className="workspace-chevron">⌄</span></div>
-        <nav className="side-nav" aria-label="Main navigation">
-          <span className="nav-caption">MAIN MENU</span>
+        <nav className="side-nav" aria-label="Page navigation">
+          <span className="nav-caption">PAGES</span>
           <Link className="nav-link active" href="/"><Icon name="grid" /><span>Dashboard</span><span className="active-dot" /></Link>
-          <a className="nav-link" href="#services"><Icon name="layers" /><span>Services</span></a>
-          <a className="nav-link" href="#request-flow"><Icon name="route" /><span>Request lifecycle</span></a>
-          <span className="nav-caption nav-caption-spaced">DEVELOPER</span>
-          <Link className="nav-link" href="/docs.md"><Icon name="book" /><span>API documentation</span><Icon name="external" size={13} /></Link>
-          <Link className="nav-link" href="/api/openapi.json"><Icon name="code" /><span>OpenAPI schema</span><Icon name="external" size={13} /></Link>
-          <Link className="nav-link" href="/api/health"><Icon name="activity" /><span>System health</span></Link>
+          <Link className="nav-link" href="/keys"><Icon name="shield" /><span>API keys</span></Link>
+          <Link className="nav-link" href="/models"><Icon name="layers" /><span>Models &amp; services</span></Link>
+          <Link className="nav-link" href="/playground"><Icon name="terminal" /><span>Playground</span></Link>
+          <Link className="nav-link" href="/usage"><Icon name="activity" /><span>Usage &amp; limits</span></Link>
+          <Link className="nav-link" href="/upgrade"><Icon name="zap" /><span>Plans &amp; upgrade</span></Link>
+          <Link className="nav-link" href="/documentation"><Icon name="book" /><span>Documentation</span></Link>
+          <Link className="nav-link" href="/status"><Icon name="check" /><span>System status</span></Link>
+          <Link className="nav-link" href="/settings"><Icon name="lock" /><span>Settings</span></Link>
         </nav>
         <div className="sidebar-bottom">
           <div className="help-card">
