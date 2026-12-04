@@ -80,14 +80,14 @@ export default function HomePage() {
         <header className="topbar">
           <div className="topbar-leading">
             <label className="sidebar-open" htmlFor="mobile-sidebar-toggle" aria-label="Open navigation"><span /><span /><span /></label>
-            <div className="breadcrumbs"><span>مساحة العمل</span><b>/</b><strong>الرئيسية overview</strong></div>
+            <div className="breadcrumbs"><span>مساحة العمل</span><b>/</b><strong>نظرة عامة</strong></div>
           </div>
           <div className="topbar-actions"><span className="environment"><i /> الإنتاج</span><span className="topbar-divider" /><span className="topbar-label">منصة Nox API</span><Link href="/login" className="user-avatar" aria-label="تسجيل الدخول">د</Link></div>
         </header>
 
         <div className="page-content">
           <section className="welcome-row">
-            <div><div className="eyebrow"><span className="eyebrow-line" /> نيكسس أوف إكسبيرينس</div><h1>مساحة العمل overview</h1><p className="welcome-subtitle">نظرة موحّدة على خدمات API ومسار الطلبات وحالة المنصة.</p></div>
+            <div><div className="eyebrow"><span className="eyebrow-line" /> نيكسس أوف إكسبيرينس</div><h1>نظرة عامة على مساحة العمل</h1><p className="welcome-subtitle">نظرة موحّدة على خدمات API ومسار الطلبات وحالة المنصة.</p></div>
             <div className="welcome-meta"><span className="meta-live"><i /> البوابة مباشرة</span><span>إصدار API <b>v1</b></span></div>
           </section>
 
@@ -95,14 +95,14 @@ export default function HomePage() {
             <article className="metric-card metric-status"><div className="metric-top"><span>حالة البوابة</span><span className="metric-icon"><Icon name="activity" /></span></div><div className="metric-main">{online ? "تعمل" : "غير مؤكدة"}<span className={online ? "metric-indicator" : "metric-indicator offline"} /></div><div className="metric-foot">{online ? "نقطة فحص الحالة تستجيب" : "لم تؤكد نقطة فحص الحالة أنها تعمل"}</div></article>
             <article className="metric-card"><div className="metric-top"><span>الخدمات المتاحة</span><span className="metric-icon"><Icon name="layers" /></span></div><div className="metric-main">05</div><div className="metric-foot">واجهات الخدمات المنشورة</div></article>
             <article className="metric-card"><div className="metric-top"><span>نطاق API</span><span className="metric-icon"><Icon name="code" /></span></div><div className="metric-main">v1</div><div className="metric-foot">نطاق موحّد لنقاط النهاية</div></article>
-            <article className="metric-card"><div className="metric-top"><span>مصادقة الطلب</span><span className="metric-icon"><Icon name="lock" /></span></div><div className="metric-main metric-auth">Bearer <span>API Key</span></div><div className="metric-foot">للطلبات الخارجية عبر API</div></article>
+            <article className="metric-card"><div className="metric-top"><span>مصادقة الطلب</span><span className="metric-icon"><Icon name="lock" /></span></div><div className="metric-main metric-auth">Bearer <span>مفتاح API</span></div><div className="metric-foot">للطلبات الخارجية عبر API</div></article>
           </section>
 
           <section className="feature-grid">
             <article className="feature-card welcome-feature">
               <div className="feature-copy"><div className="feature-kicker"><span /> بوابة واحدة · إمكانات متعددة</div><h2>خدماتك.<br /><em>عبر بوابة Nox واحدة.</em></h2><p>اربط تطبيقك بطبقة Nox API. تتم إدارة المصادقة والتحكم في الوصول وحدود الاستخدام وتنسيق الطلبات من خلال واجهة موحّدة.</p><div className="hero-points"><span><Icon name="shield" size={14} /> مصادقة مُدارة</span><span><Icon name="zap" size={14} /> طلبات موحّدة</span></div><Link href="/documentation" className="feature-link">استكشف توثيق API <Icon name="arrow" size={15} /></Link></div>
-              <div className="nox-visual" aria-hidden="true"><div className="visual-ring ring-one" /><div className="visual-ring ring-two" /><div className="visual-ring ring-three" /><div className="visual-core"><span className="core-mark"><i /><i /><i /><i /></span><b>NOX</b><small>API البوابة</small></div><span className="visual-node visual-node-a"><Icon name="message" size={16} /></span><span className="visual-node visual-node-b"><Icon name="image" size={16} /></span><span className="visual-node visual-node-c"><Icon name="eye" size={16} /></span><span className="visual-node visual-node-d"><Icon name="layers" size={16} /></span><span className="visual-caption">منصة مترابطة واحدة</span></div>
-              <span className="feature-watermark">NOX / 01</span>
+              <div className="nox-visual" aria-hidden="true"><div className="visual-ring ring-one" /><div className="visual-ring ring-two" /><div className="visual-ring ring-three" /><div className="visual-core"><span className="core-mark"><i /><i /><i /><i /></span><b>Nox</b><small>بوابة API</small></div><span className="visual-node visual-node-a"><Icon name="message" size={16} /></span><span className="visual-node visual-node-b"><Icon name="image" size={16} /></span><span className="visual-node visual-node-c"><Icon name="eye" size={16} /></span><span className="visual-node visual-node-d"><Icon name="layers" size={16} /></span><span className="visual-caption">منصة مترابطة واحدة</span></div>
+              <span className="feature-watermark">Nox / 01</span>
             </article>
             <article className="distribution-card">
               <div className="card-heading"><div><span className="eyebrow">دليل الخدمات</span><h3>توزيع الخدمات</h3></div><span className="heading-icon"><Icon name="layers" /></span></div>
@@ -134,7 +134,7 @@ export default function HomePage() {
             <span className="flow-connector"><i /></span>
             <div className="flow-step flow-step-active"><span className="flow-icon"><Icon name="route" size={20} /></span><small>02 · البوابة</small><strong>طبقة Nox API</strong><p>تستقبل الطلب الوارد وتوجّهه.</p></div>
             <span className="flow-connector"><i /></span>
-            <div className="flow-step"><span className="flow-icon"><Icon name="shield" size={20} /></span><small>03 · التحكم</small><strong>Access &amp; usage</strong><p>تطبّق قواعد المصادقة والتحكم في الاستخدام.</p></div>
+            <div className="flow-step"><span className="flow-icon"><Icon name="shield" size={20} /></span><small>03 · التحكم</small><strong>الوصول والاستخدام</strong><p>تطبّق قواعد المصادقة والتحكم في الاستخدام.</p></div>
             <span className="flow-connector"><i /></span>
             <div className="flow-step"><span className="flow-icon"><Icon name="cpu" size={20} /></span><small>04 · التنفيذ</small><strong>بيئة تشغيل الخدمة</strong><p>تنسّق التنفيذ وتعيد النتيجة.</p></div>
           </section>
@@ -155,7 +155,7 @@ export default function HomePage() {
             <div className="footer-column"><h4>المنصة</h4><a href="#">الرئيسية</a><a href="/models">دليل الخدمات</a><a href="/documentation">دورة معالجة الطلب</a><a href="/api/health">حالة النظام</a></div>
             <div className="footer-column"><h4>المطوّرون</h4><a href="/documentation">توثيق API</a><a href="/api/openapi.json">مخطط OpenAPI</a><a href="/models">نقاط النهاية المتاحة</a></div>
             <div className="footer-column"><h4>ملاحظات</h4><span>تتطلب الطلبات الخارجية مفتاح Nox API صالحًا.</span><span>قد يعتمد توفر الخدمات على المزوّدين الخارجيين.</span><span>تحقق من نقطة الحالة لمعرفة وضع البوابة الحالي.</span></div>
-            <div className="footer-bottom"><span>© 2026 Bmg, Inc. جميع الحقوق محفوظة.</span><span>نيكسس أوف إكسبيرينس <i /> NOX API المنصة</span></div>
+            <div className="footer-bottom"><span>© 2026 Bmg, Inc. جميع الحقوق محفوظة.</span><span>نيكسس أوف إكسبيرينس <i /> Nox API المنصة</span></div>
           </footer>
         </div>
       </main>
