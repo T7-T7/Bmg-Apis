@@ -1,0 +1,158 @@
+# NOX Service Request Lifecycle and Verification Report
+
+**Review date:** 2026-12-04  
+**Repository:** `T7-T7/Bmg-Apis`  
+**Branch:** `main`  
+**Production project:** `bmg-apis`  
+**Scope:** Five managed AI services, Nox Core request pipeline, Supabase RPC authorization and usage completion.
+
+> This report separates source-level verification, live database verification, and live provider integration tests. A code inspection is not represented as a successful external provider call.
+
+## Executive status
+
+- Five service routes are registered and delegate through the Nox Core compatibility adapter.
+- All five route files declare `maxDuration = 300`.
+- During this review, the registry metadata was found to be stale for Gemini, GPTFree, Star X, and Image analysis. It is being aligned to 300 seconds.
+- The Supabase RPC transport uses the server-only `SUPABASE_SECRET_KEY`, not the public anon key.
+- Live Supabase ACL verification confirms that the three internal authorization/completion RPCs are executable by `service_role` only. `bmg_get_public_status()` remains intentionally public.
+- The available Vercel log window contained only OpenAPI GET requests; it did not contain evidence of POST requests to the five AI routes.
+- No live provider POST request was executed in this review. Therefore, external provider success, real quota debit, and end-to-end response correctness remain **not yet verified**.
+
+## 1. Service inventory
+
+| Service | Internal slug | Public route | Upstream |
+| --- | --- | --- | --- |
+| Gemini | `aql-gemini` | `/api/v1/ai/gemini` | Gemini adapter |
+| GPTFree | `gptfree` | `/api/v1/ai/gptfree` | GPTFree agent stream |
+| GPT-6 | `chatgpt` | `/api/v1/ai/chatgpt` | ChatGPT Web adapter (unofficial) |
+| Star X | `star-x` | `/api/v1/ai/star-x` | PhotoRoom AI tools |
+| Image analysis tool | `image-analysis-tool` | `/api/v1/ai/image-analysis-tool` | Lens appbackend (unofficial) |
+
+All five are POST services with a shared OPTIONS preflight handler. The route-level function maximum is 300 seconds.
+
+## 2. Request lifecycle
+
+The source review confirms this shared sequence:
+
+1. **Method gate and request context** — Nox Core creates a request ID, rejects unsupported methods, and passes a request-scoped execution context to the service route.
+2. **Request parsing** — each route validates JSON shape and service-specific required fields; bounded body readers enforce route byte limits.
+3. **Authorization header parsing** — the shared auth manager parses supported API-key bearer formats. Malformed authorization is rejected before upstream execution.
+4. **Access boundary** — external requests without a key are rejected. The no-key website demo path is allowed only when the request Origin exactly matches the configured NOX website origin. Origin is a browser boundary, not cryptographic proof; demo access must still pass server-side demo authorization, fingerprinting, quotas, and rate limits.
+5. **Supabase authorization** — the managed access manager creates a request-scoped Supabase transport and calls the API-key or demo authorization RPC with the server-side RPC secret. Supabase remains authoritative for service availability, maintenance, key status, scopes, account status, quotas, and usage authorization.
+6. **Provider execution** — only after authorization succeeds does the route call its existing provider adapter. This review does not replace any upstream provider.
+7. **Usage completion** — the managed usage manager calls the completion RPC with usage ID, HTTP status, elapsed milliseconds, and the server secret. Routes pass completion failures to structured server logging. The Image analysis route guards completion against duplicate invocation.
+8. **Response boundary** — Nox Core adds request ID, service slug, manager identity, server timing, no-store, and nosniff headers. Route-specific response bodies and status mappings remain in the route implementation.
+
+## 3. Per-service source review
+
+### Gemini
+- Route: `app/api/v1/ai/gemini/route.ts`
+- Required input: non-empty `prompt`; optional `instruction` and `sessionId`.
+- Prompt limit: 30,000 characters.
+- JSON body limit: 1 MiB.
+- Requires API key for external requests; website demo requests use the demo authorization path.
+- Uses the shared API authorization and usage-completion managers.
+- Function ceiling: 300 seconds.
+- **Not verified in this review:** live Gemini upstream response and actual usage completion after a real provider response.
+
+### GPTFree
+- Route: `app/api/v1/ai/gptfree/route.ts`
+- Required input: non-empty `message`; history is bounded to the latest 20 items; message limit is 30,000 characters.
+- JSON body limit: 1 MiB; upstream response is bounded to 4 MiB.
+- Firebase authentication calls use a 10-second timeout; GPTFree agent request uses a 90-second timeout and retries once after an upstream 401/403 with refreshed authentication.
+- Uses shared Nox authorization and usage completion.
+- Function ceiling: 300 seconds.
+- **Not verified in this review:** Firebase token acquisition, live GPTFree stream parsing, and real usage completion.
+
+### GPT-6
+- Route: `app/api/v1/ai/chatgpt/route.ts`
+- Required input: non-empty `message`; session ID is bounded to 12,000 characters.
+- JSON body limit: 1 MiB; message limit: 30,000 characters.
+- Uses shared Nox authorization and usage completion.
+- Existing provider stream wait is 260 seconds; this is separate from the 300-second function ceiling.
+- **Not verified in this review:** live ChatGPT Web response/session behavior and real usage completion.
+
+### Star X
+- Route: `app/api/v1/ai/star-x/route.ts`
+- Provider: existing PhotoRoom-based implementation.
+- Uses shared Nox authorization and usage completion.
+- Existing provider timeout is 150 seconds; this is separate from the 300-second function ceiling.
+- **Not verified in this review:** live image-provider result, image output validation, and real usage completion.
+
+### Image analysis tool
+- Route: `app/api/v1/ai/image-analysis-tool/route.ts`
+- Required input: `image` as Base64; accepted image formats and decoded-size limit are enforced by the route decoder.
+- JSON body limit: 15 MiB; decoded image limit: 10 MiB.
+- Uses `LENS_SECRET` server-side and a fixed Lens endpoint; no user-supplied upstream URL is accepted.
+- Lens timeout defaults to 30 seconds and is configurable from 1,000 to 60,000 milliseconds.
+- Uses shared Nox authorization and an idempotent completion guard.
+- Empty provider reply is treated as an upstream failure.
+- **Not verified in this review:** live Lens response, image interpretation quality, and real usage completion.
+
+## 4. Live Supabase permission verification
+
+Read-only catalog query executed against production on 2026-12-04:
+
+| RPC | anon | authenticated | service_role |
+| --- | --- | --- | --- |
+| `bmg_authorize_api_request` | denied | denied | allowed |
+| `bmg_authorize_demo_request` | denied | denied | allowed |
+| `bmg_complete_api_request` | denied | denied | allowed |
+| `bmg_get_public_status` | allowed | allowed | allowed |
+
+The first three functions are backend-only. Public status remains public by design. This confirms the live ACL state at review time; it does not prove that the configured production secret key has been rotated after the earlier chat exposure.
+
+The completion RPC accepts latency up to 300,000 milliseconds. The three internal RPCs must continue to be called only by Nox Core using the server-only Supabase secret key and the separate server RPC secret.
+
+## 5. Automated tests and their limits
+
+The repository test command is:
+
+```bash
+npm run test:security
+```
+
+It runs Node's built-in test runner over `tests/*.test.mjs`.
+
+The existing service-manager tests are source-contract tests. They inspect service registration, route delegation, method/response headers, CORS policy, API-key parsing, authorization manager usage, request body limits, and usage completion delegation. They do **not** make HTTP requests to provider endpoints or prove real provider availability.
+
+This review updates the expected registry timeout metadata and adds source checks for all five route timeout declarations, server-only Supabase key selection, and shared authorization/completion delegation.
+
+**Execution status:** the test files were reviewed and updated, but this environment did not provide a local checkout/runtime to execute `npm run test:security`. Do not treat the source assertions as executed tests.
+
+## 6. Production runtime log evidence
+
+The available Vercel runtime log query covered the latest 30 minutes on the Hobby retention window. It returned two successful GET requests to `/api/openapi.json` on production deployments. It returned no AI route POST requests in that window.
+
+A prior attempt to query 24 hours was rejected because the Hobby plan does not retain runtime logs for that duration. Absence of POST records in the returned 30-minute sample is not proof that the routes are broken or that no requests occurred outside the sample.
+
+## 7. Verification matrix
+
+| Layer | Result | Evidence |
+| --- | --- | --- |
+| Five route files and registered slugs | Source verified | Route and registry inspection |
+| 300-second route exports | Source verified | All five route files |
+| Registry timeout metadata | Mismatch found; correction included with this report | Registry source and tests |
+| Server-only Supabase RPC transport | Source verified | `supabase-rpc-manager.ts` |
+| Production RPC grants | Live verified | Read-only PostgreSQL ACL query |
+| 300-second completion ceiling | Previously verified; retained | Production RPC definition |
+| Usage completion logic | Source reviewed | Managed access and usage managers |
+| Automated Node test execution | Not run | No local project runtime in this session |
+| POST authorization rejection tests | Not run | No POST-capable deployment request tool available |
+| Successful provider calls (five services) | Not run | Would invoke external providers and potentially consume provider quota |
+| Real usage record lifecycle | Not run | Requires a successful authorized provider request |
+| Production runtime logs | Partial | Two OpenAPI GET records in latest 30-minute sample |
+
+## 8. Required next validation
+
+To complete true end-to-end testing, run one controlled POST per service with a valid test API key and a minimal valid payload, then correlate each response's `X-Request-Id` with Vercel logs and the corresponding usage row. Include negative cases for missing/malformed key, revoked/expired key, insufficient scope, maintenance, rate limit, invalid body, oversized body, upstream timeout, and provider error.
+
+Use a controlled test key and a low-cost/minimal prompt or image. Do not send secrets into logs or this report. A separate empty database or Supabase branch is not required for these HTTP tests and must not be created without explicit approval.
+
+## 9. Change log
+
+- 2026-12-04: backend-only RPC grants verified in production.
+- 2026-12-04: all five route-level execution limits verified at 300 seconds.
+- 2026-12-04: stale service registry timeout metadata identified and aligned to the route limit.
+- 2026-12-04: automated source-contract coverage extended to all five routes and the server-only Supabase RPC key.
+- 2026-12-04: provider POST tests remain pending; no claim of external provider success is made.

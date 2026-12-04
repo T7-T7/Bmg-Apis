@@ -20,9 +20,8 @@ test("registered services have unique routes and bounded runtime metadata", () =
   const routes = [...manager.matchAll(/route: "(\/api\/v1\/ai\/[^"]+)"/g)].map((match) => match[1]);
   assert.equal(routes.length, 5);
   assert.equal(new Set(routes).size, routes.length);
-  for (const duration of ["maxDuration: 60", "maxDuration: 120", "maxDuration: 180", "maxDuration: 300"]) {
-    assert.ok(manager.includes(duration));
-  }
+  assert.equal((manager.match(/maxDuration: 300/g) || []).length, 5);
+  assert.doesNotMatch(manager, /maxDuration: (?:60|120|180),/);
 });
 
 test("all registered API routes delegate through the compatibility adapter", () => {
@@ -196,5 +195,46 @@ test("usage completion failures carry the originating Nox request id", () => {
     assert.match(route, /requestId:\s*context\.requestId/);
     assert.match(route, /error:\s*cause instanceof Error\s*\?\s*cause\.message\s*:\s*cause/);
     assert.ok(route.includes("context.requestId"), path);
+  }
+});
+
+
+test("all five production route declarations match the 300-second registry ceiling", () => {
+  const routes = [
+    "../app/api/v1/ai/gemini/route.ts",
+    "../app/api/v1/ai/gptfree/route.ts",
+    "../app/api/v1/ai/chatgpt/route.ts",
+    "../app/api/v1/ai/star-x/route.ts",
+    "../app/api/v1/ai/image-analysis-tool/route.ts",
+  ];
+  for (const path of routes) {
+    const source = read(path);
+    assert.match(source, /export const maxDuration = 300;/, path);
+    assert.match(source, /executeManagedService\(/, path);
+  }
+});
+
+test("internal Supabase RPC transport requires the server-only secret key", () => {
+  const transport = read("../lib/core/managers/supabase-rpc-manager.ts");
+  assert.ok(transport.includes('process.env.SUPABASE_SECRET_KEY'));
+  assert.ok(transport.includes('key.startsWith("sb_secret_")'));
+  assert.ok(!transport.includes("NEXT_PUBLIC_SUPABASE_ANON_KEY"));
+  assert.ok(!transport.includes("NEXT_PUBLIC_SUPABASE_SECRET_KEY"));
+});
+
+test("every registered route uses the shared authorization and usage lifecycle", () => {
+  const routes = [
+    "../app/api/v1/ai/gemini/route.ts",
+    "../app/api/v1/ai/gptfree/route.ts",
+    "../app/api/v1/ai/chatgpt/route.ts",
+    "../app/api/v1/ai/star-x/route.ts",
+    "../app/api/v1/ai/image-analysis-tool/route.ts",
+  ];
+  for (const path of routes) {
+    const source = read(path);
+    assert.ok(source.includes("authorizeManagedServiceRequest"), path);
+    assert.ok(source.includes("parseApiKeyAuthorization"), path);
+    assert.ok(source.includes("serverSecret: process.env.BMG_DEMO_RPC_SECRET"), path);
+    assert.ok(source.includes("completeUsage") || source.includes("access.completeUsage"), path);
   }
 });
