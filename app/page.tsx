@@ -73,6 +73,15 @@ export default function HomePage() {
           <Link className="nav-link" href="/settings"><Icon name="lock" /><span>الإعدادات</span></Link>
           <Link className="nav-link" href="/chat"><Icon name="message" /><span>محادثة Nox</span></Link>
         </nav>
+
+        <div className="sidebar-bottom">
+          <section className="help-card" aria-label="الدعم والمساعدة">
+            <div className="help-art" aria-hidden="true"><span className="help-orb orb-a" /><span className="help-orb orb-b" /><span className="help-symbol"><Icon name="message" size={17} /></span></div>
+            <strong>تحتاج إلى مساعدة؟</strong>
+            <p>فريق دعم Nox جاهز لمساعدتك والإجابة عن استفساراتك.</p>
+            <a href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer"><Icon name="message" size={13} /> تواصل مع الدعم</a>
+          </section>
+        </div>
       </aside>
       <label className="sidebar-backdrop" htmlFor="mobile-sidebar-toggle" aria-label="Close navigation" />
 
