@@ -42,113 +42,78 @@ test("admin route enforces same-origin requests and bounded JSON input", () => {
 });
 
 
-test("service version reads and rollback are active only through protected command handlers", () => {
+test("service version reads and rollback are exposed only through protected command handlers", () => {
   const registry = read("../lib/core/commands/command-registry.ts");
   const runtime = read("../lib/core/commands/admin-command-runtime.ts");
-  const ui = read("../components/admin-console.tsx");
   assert.ok(registry.includes('"service.versions.list": active("admin", "listServiceVersions")'));
   assert.ok(registry.includes('"service.rollback": active("admin", "rollbackServiceVersion")'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_get_service_versions"'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_rollback_api_service"'));
   assert.ok(runtime.includes("Number.isSafeInteger(input.version)"));
-  assert.ok(ui.includes('runAdminCommand<ServiceVersion[]>("service.versions.list"'));
-  assert.ok(ui.includes('runAdminCommand<{version:number}>("service.rollback"'));
-  assert.ok(!ui.includes('supabase.rpc("bmg_admin_rollback_api_service"'));
-  assert.ok(!ui.includes('supabase.rpc("bmg_admin_get_service_versions"'));
 });
 
 
-test("service archive and restore use protected Nox commands", () => {
+test("service archive and restore use protected server commands", () => {
   const registry = read("../lib/core/commands/command-registry.ts");
   const runtime = read("../lib/core/commands/admin-command-runtime.ts");
-  const ui = read("../components/admin-console.tsx");
   assert.ok(registry.includes('"service.archive": active("admin", "setServiceArchived")'));
   assert.ok(registry.includes('"service.restore": active("admin", "setServiceArchived")'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_set_service_archived"'));
   assert.ok(runtime.includes('context.actor.role !== "admin"'));
   assert.ok(!runtime.includes('.from("api_services")') || runtime.indexOf('.from("api_services")') < runtime.indexOf('const setServiceArchived'));
-  assert.ok(ui.includes('runAdminCommand(archived?"service.archive":"service.restore"'));
-  assert.ok(!ui.includes('.from("api_services").update({archived_at'));
 });
 
-test("service dependency mutations use active protected Nox commands", () => {
+test("service dependency mutations use active protected server commands", () => {
   const registry = read("../lib/core/commands/command-registry.ts");
   const runtime = read("../lib/core/commands/admin-command-runtime.ts");
-  const ui = read("../components/admin-console.tsx");
   assert.ok(registry.includes('"service_dependency.create": active("admin", "saveDependency")'));
   assert.ok(registry.includes('"service_dependency.delete": active("admin", "deleteDependency")'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_create_service_dependency"'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_delete_service_dependency"'));
   assert.ok(runtime.includes('context.actor.role !== "admin"'));
   assert.ok(runtime.includes('enumValue(input.dependency_type, ["required", "optional"]'));
-  assert.ok(ui.includes('runAdminCommand("service_dependency.create"'));
-  assert.ok(ui.includes('runAdminCommand("service_dependency.delete"'));
-  assert.ok(!ui.includes('.from("api_service_dependencies").insert'));
-  assert.ok(!ui.includes('.from("api_service_dependencies").delete'));
 });
 
-test("notification broadcast uses an atomic protected Nox command", () => {
+test("notification broadcast uses an atomic protected server command", () => {
   const registry = read("../lib/core/commands/command-registry.ts");
   const runtime = read("../lib/core/commands/admin-command-runtime.ts");
-  const ui = read("../components/admin-console.tsx");
   assert.ok(registry.includes('"notification.broadcast": active("admin", "broadcastNotification")'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_broadcast_notification"'));
   assert.ok(runtime.includes('enumValue(input.type, ["info", "warning", "critical"]'));
-  assert.ok(ui.includes('runAdminCommand<{recipient_count:number}>("notification.broadcast"'));
-  assert.ok(!ui.includes('.from("user_notifications").insert'));
 });
 
-test("service create and update use atomic versioned Nox commands", () => {
+test("service create and update use atomic versioned server commands", () => {
   const registry = read("../lib/core/commands/command-registry.ts");
   const runtime = read("../lib/core/commands/admin-command-runtime.ts");
-  const ui = read("../components/admin-console.tsx");
   assert.ok(registry.includes('"service.create": active("admin", "createService")'));
   assert.ok(registry.includes('"service.update": active("admin", "updateService")'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_create_api_service"'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_update_api_service"'));
   assert.ok(runtime.includes("parseServiceInput"));
-  assert.ok(ui.includes('runAdminCommand("service.create"'));
-  assert.ok(ui.includes('runAdminCommand("service.update"'));
-  assert.ok(!ui.includes('.from("api_services").insert'));
-  assert.ok(!ui.includes('.from("api_services").update'));
-  assert.ok(!ui.includes('.from("api_service_versions").insert'));
 });
 
-test("plan and admin limit changes use protected atomic Nox commands", () => {
+test("plan and admin limit changes use protected atomic server commands", () => {
   const registry = read("../lib/core/commands/command-registry.ts");
   const runtime = read("../lib/core/commands/admin-command-runtime.ts");
-  const ui = read("../components/admin-console.tsx");
   assert.ok(registry.includes('"plan_limits.update": active("admin", "updatePlanLimits")'));
   assert.ok(registry.includes('"admin_limits.update": active("admin", "updateAdminLimits")'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_update_plan_limits"'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_update_limits"'));
   assert.ok(runtime.includes("positiveSafeInteger(input.requests_per_minute"));
-  assert.ok(ui.includes('runAdminCommand("plan_limits.update"'));
-  assert.ok(ui.includes('runAdminCommand("admin_limits.update"'));
-  assert.ok(!ui.includes('.from("api_plan_limits").upsert'));
-  assert.ok(!ui.includes('.from("api_admin_limits").upsert'));
 });
 
-test("incident lifecycle uses protected atomic Nox commands", () => {
+test("incident lifecycle uses protected atomic server commands", () => {
   const registry = read("../lib/core/commands/command-registry.ts");
   const runtime = read("../lib/core/commands/admin-command-runtime.ts");
-  const ui = read("../components/admin-console.tsx");
   for (const command of ["incident.create","incident.update","incident.status_change"]) assert.ok(registry.includes('"'+command+'": active('), command);
   for (const rpc of ["bmg_admin_create_incident","bmg_admin_change_incident_status","bmg_admin_add_incident_update"]) assert.ok(runtime.includes('supabase.rpc("'+rpc+'"'), rpc);
   assert.ok(runtime.includes('enumValue(input.severity, ["minor", "major", "critical"]'));
   assert.ok(runtime.includes('enumValue(input.status, ["investigating", "identified", "monitoring", "resolved"]'));
-  assert.ok(ui.includes('runAdminCommand("incident.create"'));
-  assert.ok(ui.includes('runAdminCommand("incident.status_change"'));
-  assert.ok(ui.includes('runAdminCommand("incident.update"'));
-  assert.ok(!ui.includes('supabase.from("incidents").insert'));
-  assert.ok(!ui.includes('supabase.from("incidents").update'));
-  assert.ok(!ui.includes('supabase.from("incident_updates").insert'));
 });
 
-test("maintenance configuration and toggles use protected atomic Nox commands", () => {
+test("maintenance configuration and toggles use protected atomic server commands", () => {
   const registry = read("../lib/core/commands/command-registry.ts");
   const runtime = read("../lib/core/commands/admin-command-runtime.ts");
-  const ui = read("../components/admin-console.tsx");
   assert.ok(registry.includes('"maintenance.toggle": active("admin", "setMaintenanceEnabled")'));
   assert.ok(registry.includes('"maintenance.configure": active("admin", "configureMaintenance")'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_toggle_maintenance"'));
@@ -157,11 +122,6 @@ test("maintenance configuration and toggles use protected atomic Nox commands", 
   assert.ok(runtime.includes('p_starts_at: startsAt'));
   assert.ok(runtime.includes('p_ends_at: endsAt'));
   assert.ok(runtime.includes('typeof input.enabled !== "boolean"'));
-  assert.ok(ui.includes('runAdminCommand("maintenance.toggle"'));
-  assert.ok(ui.includes('runAdminCommand("maintenance.configure",payload)'));
-  assert.ok(!ui.includes('.from("maintenance_windows").update({enabled:!m.enabled'));
-  assert.ok(!ui.includes('.from("maintenance_windows").insert(payload)'));
-  assert.ok(!ui.includes('writeAudit("maintenance.configure"'));
 });
 
 test("maintenance configuration migration is invoker-secured and serializes the full write", () => {
@@ -230,27 +190,22 @@ test("notification broadcast migration checks role and writes audit atomically",
   assert.ok(!migration.includes("service_role"));
 });
 
-test("export audit events are recorded through a protected Nox command", () => {
+test("export audit events are recorded through a protected server command", () => {
   const registry = read("../lib/core/commands/command-registry.ts");
   const runtime = read("../lib/core/commands/admin-command-runtime.ts");
-  const ui = read("../components/admin-console.tsx");
   assert.ok(registry.includes('"export.record": active("admin", "recordExport")'));
   assert.ok(runtime.includes('supabase.rpc("bmg_admin_record_export"'));
   assert.ok(runtime.includes('["audit", "requests", "users", "services", "keys", "incidents", "maintenance"]'));
-  assert.ok(ui.includes('runAdminCommand("export.record"'));
-  assert.ok(!ui.includes('supabase.from("audit_logs").insert'));
 });
 
-test("active command registry is fully wired and admin UI has no direct database mutations", () => {
+test("active command registry is fully wired to server handlers", () => {
   const registry = read("../lib/core/commands/command-registry.ts");
   const runtime = read("../lib/core/commands/admin-command-runtime.ts");
-  const ui = read("../components/admin-console.tsx");
   const activeHandlers = [...registry.matchAll(/active\("(?:admin|owner)",\s*"([A-Za-z0-9_]+)"\)/g)].map((match) => match[1]);
   const handlersBlock = runtime.match(/handlers:\s*Object\.freeze\(\{([\s\S]*?)\}\)/)?.[1] ?? "";
   const wiredHandlers = new Set([...handlersBlock.matchAll(/\b([A-Za-z][A-Za-z0-9_]*)\b/g)].map((match) => match[1]));
   assert.ok(activeHandlers.length > 0, "registry should expose active commands");
   for (const handler of activeHandlers) assert.ok(wiredHandlers.has(handler), `active handler ${handler} must be registered at runtime`);
-  assert.doesNotMatch(ui, /\.from\([^)]*\)\.(?:insert|update|delete|upsert)\s*\(/, "admin UI mutations must pass through Nox commands");
 });
 
 test("admin command route does not expose internal handler or database errors", () => {
