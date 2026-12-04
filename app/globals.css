@@ -904,3 +904,14 @@ a:focus-visible,.nav-link:focus-visible,.service-open:focus-visible,.card-action
  .sidebar-toggle:checked~.sidebar{transform:translateX(0)}
  .main-panel{margin-right:0!important;margin-left:0!important}
 }
+
+/* Arabic-first composition: place the sign-in card on the RTL leading side. */
+.login-layout{grid-template-columns:minmax(340px,440px) minmax(0,1fr);direction:rtl}
+.login-intro{direction:rtl;text-align:right}
+.login-intro>p{margin-right:0;margin-left:auto}
+.login-benefits{direction:rtl;justify-content:flex-start}
+.login-orbit{right:5%;left:auto}
+.login-back{display:inline-flex;align-items:center;gap:8px}
+.login-back span{display:inline-block}
+.login-footer{direction:rtl}
+@media(max-width:800px){.login-layout{grid-template-columns:minmax(0,1fr)}.login-intro{text-align:right}}
