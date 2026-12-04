@@ -6,6 +6,7 @@ import chatgptLogo from "../../logo_chatgpt.jpg";
 import geminiLogo from "../../logo_gemini.jpg";
 import starXLogo from "../../logo_Star_x.jpg";
 import { getHealthPayload } from "@/lib/services/health";
+import { NoxSidebar, NoxHeader } from "@/components/nox-navigation";
 
 type PageKey = "keys" | "models" | "playground" | "usage" | "upgrade" | "documentation" | "status" | "settings" | "chat";
 
@@ -42,34 +43,6 @@ const navigation: { href: string; label: string; symbol: string }[] = [
   { href: "/chat", label: "محادثة Nox", symbol: "◌" },
 ];
 
-function PageSidebar({ active }: { active: PageKey }) {
-  const activeHref = `/${active}`;
-  return (
-    <>
-      <input className="sidebar-toggle portal-sidebar-toggle" type="checkbox" id="portal-sidebar-toggle" aria-label="فتح قائمة الصفحات" />
-      <aside className="sidebar portal-sidebar">
-        <label className="sidebar-close" htmlFor="portal-sidebar-toggle" aria-label="إغلاق القائمة">×</label>
-        <Link className="brand" href="/" aria-label="Nox الرئيسية">
-          <Image src={noxLogo} alt="Nox" width={105} height={42} priority />
-          <span className="brand-name">Nox<small>منصة API</small></span>
-        </Link>
-        <nav className="side-nav" aria-label="التنقل بين الصفحات">
-          {navigation.map((item) => <Link key={item.href} className={item.href === activeHref ? "nav-link active" : "nav-link"} href={item.href}><span className="portal-nav-symbol">{item.symbol}</span><span>{item.label}</span>{item.href === activeHref && <span className="active-dot" />}</Link>)}
-        </nav>
-
-        <div className="sidebar-bottom">
-          <section className="help-card" aria-label="الدعم والمساعدة">
-            <div className="help-art" aria-hidden="true"><span className="help-orb orb-a" /><span className="help-orb orb-b" /><span className="help-symbol"><span aria-hidden="true">✉</span></span></div>
-            <strong>تحتاج إلى مساعدة؟</strong>
-            <p>فريق دعم Nox جاهز لمساعدتك والإجابة عن استفساراتك.</p>
-            <a href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer"><span aria-hidden="true">✉</span> تواصل مع الدعم</a>
-          </section>
-        </div>
-      </aside>
-      <label className="sidebar-backdrop" htmlFor="portal-sidebar-toggle" aria-label="إغلاق قائمة الصفحات" />
-    </>
-  );
-}
 
 function ServiceMark({ logo }: { logo: string }) {
   const src = logo === "gemini" ? geminiLogo : logo === "starx" ? starXLogo : chatgptLogo;
@@ -104,9 +77,9 @@ export default async function PortalPage({ params }: { params: Promise<{ page: s
   const info = pageInfo[page];
 
   return <div className="nox-shell portal-shell">
-    <PageSidebar active={page} />
+    <NoxSidebar active={"/"+page} />
     <main className="main-panel portal-main">
-      <header className="topbar"><div className="topbar-leading"><label className="sidebar-open" htmlFor="portal-sidebar-toggle" aria-label="Open navigation"><span /><span /><span /></label><div className="breadcrumbs"><Link href="/">Workspace</Link><b>/</b><strong>{info.title}</strong></div></div><div className="topbar-actions"><span className="environment"><i /> الإنتاج</span><span className="topbar-divider" /><span className="topbar-label">منصة Nox API</span><Link href="/login" className="user-avatar" aria-label="تسجيل الدخول">د</Link></div></header>
+      <NoxHeader title={info.title} />
       <div className="page-content portal-content">
         <section className="welcome-row portal-welcome"><div><div className="eyebrow"><span className="eyebrow-line" /> {info.eyebrow}</div><h1>{info.title}</h1><p className="welcome-subtitle">{info.description}</p></div><span className="portal-page-mark">NOX / {String(navigation.findIndex((item) => item.href === "/" + page) + 2).padStart(2, "0")}</span></section>
         <PageContent page={page} />
