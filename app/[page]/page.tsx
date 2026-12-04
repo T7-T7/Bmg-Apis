@@ -12,10 +12,10 @@ type PageKey = "keys" | "models" | "playground" | "usage" | "upgrade" | "documen
 const pageInfo: Record<PageKey, { title: string; eyebrow: string; description: string }> = {
   keys: { title: "مفاتيح API", eyebrow: "إدارة الوصول", description: "أنشئ بيانات الاعتماد التي تستخدمها تطبيقاتك للوصول إلى Nox وأدرها." },
   models: { title: "النماذج والخدمات", eyebrow: "دليل الخدمات", description: "استكشف واجهات الخدمات المتاحة حاليًا عبر بوابة Nox." },
-  playground: { title: "Playground", eyebrow: "الاختبار التفاعلي", description: "مساحة لاختبار نقاط نهاية Nox قبل ربطها بتطبيقك." },
+  playground: { title: "ساحة التجربة", eyebrow: "الاختبار التفاعلي", description: "مساحة لاختبار نقاط نهاية Nox قبل ربطها بتطبيقك." },
   usage: { title: "الاستخدام والحدود", eyebrow: "تحليلات الحساب", description: "راجع استهلاك الطلبات وفترات الحصص وحدود الاستخدام." },
   upgrade: { title: "الخطط والترقية", eyebrow: "خطة الحساب", description: "تعرّف على الخطط المتاحة وسعة الحساب." },
-  documentation: { title: "Documentation", eyebrow: "موارد المطوّرين", description: "المراجع التقنية للمصادقة ونقاط النهاية وأجسام الطلبات والاستجابات." },
+  documentation: { title: "التوثيق", eyebrow: "موارد المطوّرين", description: "المراجع التقنية للمصادقة ونقاط النهاية وأجسام الطلبات والاستجابات." },
   status: { title: "حالة النظام", eyebrow: "حالة المنصة", description: "معلومات الحالة الحالية للتطبيق كما تعرضها نقطة فحص Nox." },
   settings: { title: "الإعدادات", eyebrow: "التفضيلات والأمان", description: "تفضيلات الحساب وعناصر التحكم الأمنية لمساحة عمل Nox." },
   chat: { title: "محادثة Nox", eyebrow: "محادثة الذكاء الاصطناعي", description: "مساحة محادثة لاستخدام خدمات الذكاء الاصطناعي عبر Nox." },
@@ -30,13 +30,13 @@ const models = [
 ];
 
 const navigation: { href: string; label: string; symbol: string }[] = [
-  { href: "/", label: "Dashboard", symbol: "▦" },
+  { href: "/", label: "الرئيسية", symbol: "▦" },
   { href: "/keys", label: "مفاتيح API", symbol: "⌑" },
   { href: "/models", label: "النماذج والخدمات", symbol: "◈" },
-  { href: "/playground", label: "Playground", symbol: "⌘" },
+  { href: "/playground", label: "ساحة التجربة", symbol: "⌘" },
   { href: "/usage", label: "الاستخدام والحدود", symbol: "⌁" },
   { href: "/upgrade", label: "الخطط والترقية", symbol: "↗" },
-  { href: "/documentation", label: "Documentation", symbol: "▤" },
+  { href: "/documentation", label: "التوثيق", symbol: "▤" },
   { href: "/status", label: "حالة النظام", symbol: "◉" },
   { href: "/settings", label: "الإعدادات", symbol: "⚙" },
   { href: "/chat", label: "محادثة Nox", symbol: "◌" },
@@ -78,7 +78,7 @@ function PageContent({ page }: { page: PageKey }) {
 
   if (page === "status") {
     const health = getHealthPayload();
-    return <section className="portal-status-panel"><div className="portal-status-top"><span className="portal-status-indicator" /><div><span className="eyebrow">حالة التطبيق</span><h2>{health.status === "online" ? "تطبيق Nox يعمل" : "الحالة غير متاحة"}</h2><p>استجابة مباشرة من <code>/api/health</code>.</p></div></div><div className="portal-status-grid"><div><span>التطبيق</span><strong>{health.checks.application.toUpperCase()}</strong></div><div><span>الخدمة</span><strong>{health.shortName}</strong></div><div><span>المالك</span><strong>{health.owner}</strong></div><div><span>آخر فحص</span><strong>{new Date(health.timestamp).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" })}</strong></div></div><p className="portal-note-text">تعرض هذه النقطة حالة التطبيق فقط، ولا تؤكد توفر جميع مزوّدي النماذج الخارجيين.</p><a className="portal-primary-link" href="/api/health">عرض استجابة الحالة الخام ↗</a></section>;
+    return <section className="portal-status-panel"><div className="portal-status-top"><span className="portal-status-indicator" /><div><span className="eyebrow">حالة التطبيق</span><h2>{health.status === "online" ? "تطبيق Nox يعمل" : "الحالة غير متاحة"}</h2><p>استجابة مباشرة من <code>/api/health</code>.</p></div></div><div className="portal-status-grid"><div><span>التطبيق</span><strong>{health.checks.application.toUpperCase()}</strong></div><div><span>الخدمة</span><strong>{health.shortName}</strong></div><div><span>المالك</span><strong>{health.owner}</strong></div><div><span>آخر فحص</span><strong>{new Date(health.timestamp).toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" })}</strong></div></div><p className="portal-note-text">تعرض هذه النقطة حالة التطبيق فقط، ولا تؤكد توفر جميع مزوّدي النماذج الخارجيين.</p><a className="portal-primary-link" href="/api/health">عرض استجابة الحالة الخام ↗</a></section>;
   }
 
   if (page === "keys") return <ComingSoon title="إدارة مفاتيح API غير متصلة بعد" detail="هذه الصفحة مهيأة لإنشاء المفاتيح وتسميتها وتحديد صلاحيتها وإلغائها وحذفها بأمان. لم نضف سجلات أو عناصر تحكم وهمية." />;
