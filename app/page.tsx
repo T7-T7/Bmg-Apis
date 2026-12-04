@@ -54,11 +54,10 @@ function ServiceLogo({ type }: { type: string }) {
 }
 
 function PublicHome({ online }: { online: boolean }) {
-  return <main className="nox-public-home" dir="rtl">
+  return <main className="nox-public-home" dir="rtl">\n    <PublicSidebar />
     <header className="public-header">
       <Link href="/" className="public-brand"><Image src={noxLogo} alt="Nox" width={52} height={42} priority/><span><b>Nox</b><small>منصة API</small></span></Link>
-      <nav aria-label="روابط المنصة"><Link href="/models">الخدمات</Link><Link href="/documentation">التوثيق</Link><Link href="/status">حالة النظام</Link></nav>
-      <div className="public-header-actions"><Link className="public-login" href="/login">تسجيل الدخول</Link><Link className="public-start" href="/login">إنشاء حساب <Icon name="arrow" size={15}/></Link></div>
+
     </header>
     <section className="public-hero">
       <div className="public-hero-copy"><span className="public-kicker"><i/> بوابة API موحّدة للمطورين</span><h1>كل خدماتك البرمجية،<br/><em>من نقطة اتصال واحدة.</em></h1>
