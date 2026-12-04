@@ -46,7 +46,7 @@ export default function LoginPage() {
 
 
   return (
-    <main className="login-page" dir="rtl">\n      <PublicSidebar />
+    <main className="login-page" dir="rtl">\n      <PublicSidebar hideLoginCta />
       <PublicSidebar />\n      <div className="login-glow login-glow-a" />
       <div className="login-glow login-glow-b" />
       <header className="login-header">
