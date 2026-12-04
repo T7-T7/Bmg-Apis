@@ -7,6 +7,7 @@ import geminiLogo from "../../logo_gemini.jpg";
 import starXLogo from "../../logo_Star_x.jpg";
 import { getHealthPayload } from "@/lib/services/health";
 import { NoxSidebar, NoxHeader } from "@/components/nox-navigation";
+import SettingsPanel from "@/components/settings-panel";
 
 type PageKey = "keys" | "models" | "playground" | "usage" | "upgrade" | "documentation" | "status" | "settings" | "chat";
 
@@ -31,7 +32,7 @@ const models = [
 ];
 
 const navigation: { href: string; label: string; symbol: string }[] = [
-  { href: "/", label: "الرئيسية", symbol: "▦" },
+  { href: "/", label: "نظرة عامة", symbol: "▦" },
   { href: "/keys", label: "مفاتيح API", symbol: "⌑" },
   { href: "/models", label: "النماذج والخدمات", symbol: "◈" },
   { href: "/playground", label: "ساحة التجربة", symbol: "⌘" },
@@ -60,14 +61,15 @@ function PageContent({ page }: { page: PageKey }) {
 
   if (page === "status") {
     const health = getHealthPayload();
-    return <section className="obs-status" aria-label="حالة النظام"><div className="obs-status-heading"><span className="obs-status-icon">⌁</span><div><span className="obs-eyebrow">مراقبة المنصة</span><h2>{health.status === "online" ? "خدمات Nox الأساسية تعمل" : "تعذّر تأكيد حالة المنصة"}</h2><p>قراءة مباشرة من نقطة فحص التطبيق. لا تمثل هذه النتيجة ضمانًا لتوفر مزوّدي الخدمات الخارجيين.</p></div><span className={health.status === "online" ? "obs-state obs-state-ok" : "obs-state obs-state-warn"}><i/>{health.status === "online" ? "يعمل" : "غير مؤكد"}</span></div><div className="obs-status-metrics"><article><small>حالة التطبيق</small><strong>{health.checks.application.toUpperCase()}</strong><span>فحص التطبيق</span></article><article><small>الخدمة</small><strong>{health.shortName}</strong><span>معرّف الخدمة</span></article><article><small>الجهة المالكة</small><strong>{health.owner}</strong><span>بيانات تعريف المنصة</span></article><article><small>آخر فحص</small><strong>{new Date(health.timestamp).toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" })}</strong><span>وقت الاستجابة</span></article></div><div className="obs-status-foot"><span>تُحدّث البيانات عند إعادة تحميل الصفحة</span><a href="/api/health">عرض تفاصيل الفحص <span>←</span></a></div></section>;
+    return <section className="obs-status" aria-label="حالة النظام"><div className="obs-status-heading"><span className="obs-status-icon">⌁</span><div><span className="obs-eyebrow">مراقبة المنصة</span><h2>{health.status === "online" ? "خدمات Nox الأساسية تعمل" : "تعذّر تأكيد حالة المنصة"}</h2><p>قراءة مباشرة من نقطة فحص التطبيق. لا تمثل هذه النتيجة ضمانًا لتوفر مزوّدي الخدمات الخارجيين.</p></div><span className={health.status === "online" ? "obs-state obs-state-ok" : "obs-state obs-state-warn"}><i/>{health.status === "online" ? "يعمل" : "غير مؤكد"}</span></div><div className="obs-status-metrics"><article><small>حالة التطبيق</small><strong>{health.checks.application.toUpperCase()}</strong><span>فحص التطبيق</span></article><article><small>الخدمة</small><strong>{health.shortName}</strong><span>معرّف الخدمة</span></article><article><small>الجهة المالكة</small><strong>{health.owner}</strong><span>بيانات تعريف المنصة</span></article><article><small>آخر فحص</small><strong>{new Date(health.timestamp).toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" })}</strong><span>وقت الاستجابة</span></article></div><div className="obs-status-foot"><span>تُحدّث البيانات عند إعادة تحميل الصفحة</span><Link href="/status">عرض حالة النظام <span>←</span></Link></div></section>;
   }
 
+  if (page === "settings") return <SettingsPanel />;
   if (page === "keys") return <ComingSoon title="إدارة مفاتيح API غير متصلة بعد" detail="هذه الصفحة مهيأة لإنشاء المفاتيح وتسميتها وتحديد صلاحيتها وإلغائها وحذفها بأمان. لم نضف سجلات أو عناصر تحكم وهمية." />;
   if (page === "playground") return <ComingSoon title="يجري تجهيز واجهة ساحة التجربة" detail="ستستدعي مساحة الاختبار خدمات Nox عبر مسار الاختبار الداخلي المعتمد. لا يتم إرسال أي طلب تجريبي من هذه الصفحة حاليًا." />;
   if (page === "usage") return <ComingSoon title="بيانات الاستخدام غير متصلة بعد" detail="ستظهر أعداد الطلبات وفترات الحصص وحدود معدل الطلبات وسجل الاستخدام بعد ربط مصدر بيانات الحساب." />;
   if (page === "upgrade") return <ComingSoon title="يجري تجهيز إدارة الخطط" detail="يجب أن تأتي أسماء الخطط والأسعار والحصص وإجراءات الترقية من إعدادات الاشتراكات الفعلية للمنصة. لا نعرض أسعارًا أو حدودًا افتراضية." />;
-  return <ComingSoon title="يجري تجهيز إعدادات الحساب" detail="سيتم ربط الملف الشخصي والمصادقة والإشعارات والمظهر وإعدادات الأمان بنظام الحساب قبل تفعيل عناصر التحكم." />;
+  return <ComingSoon title="يجري تجهيز هذه الوحدة" detail="ستظهر عناصر هذه الصفحة بعد ربطها بمصدر بياناتها الفعلي." />;
 }
 
 export default async function PortalPage({ params }: { params: Promise<{ page: string }> }) {
@@ -83,7 +85,7 @@ export default async function PortalPage({ params }: { params: Promise<{ page: s
       <div className="page-content portal-content">
         <section className="welcome-row portal-welcome"><div><div className="eyebrow"><span className="eyebrow-line" /> {info.eyebrow}</div><h1>{info.title}</h1><p className="welcome-subtitle">{info.description}</p></div><span className="portal-page-mark">NOX / {String(navigation.findIndex((item) => item.href === "/" + page) + 2).padStart(2, "0")}</span></section>
         <PageContent page={page} />
-        <footer className="portal-footer"><div className="footer-brand"><Image src={noxLogo} alt="Nox" width={30} height={30} /><span><strong>Nox</strong><small>NEXUS OF XPERIENCE</small></span></div><span>© 2026 Bmg, Inc.</span><Link href="/">العودة إلى الرئيسية ↑</Link></footer>
+        <footer className="portal-footer"><div className="footer-brand"><Image src={noxLogo} alt="Nox" width={30} height={30} /><span><strong>Nox</strong><small>NEXUS OF XPERIENCE</small></span></div><span>© 2026 Bmg, Inc.</span><Link href="/">العودة إلى نظرة عامة ↑</Link></footer>
       </div>
     </main>
   </div>;
