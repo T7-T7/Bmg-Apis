@@ -54,7 +54,9 @@ export default function HomePage() {
 
   return (
     <div className="nox-shell">
+      <input className="sidebar-toggle" type="checkbox" id="mobile-sidebar-toggle" aria-label="Toggle navigation" />
       <aside className="sidebar">
+        <label className="sidebar-close" htmlFor="mobile-sidebar-toggle" aria-label="Close navigation">×</label>
         <Link className="brand" href="/" aria-label="Nox dashboard">
           <Image src={noxLogo} alt="Nox" width={105} height={42} priority />
           <span className="brand-name">Nox<small>API PLATFORM</small></span>
@@ -81,10 +83,14 @@ export default function HomePage() {
           <div className="sidebar-copyright">© 2026 Bmg, Inc.</div>
         </div>
       </aside>
+      <label className="sidebar-backdrop" htmlFor="mobile-sidebar-toggle" aria-label="Close navigation" />
 
       <main className="main-panel">
         <header className="topbar">
-          <div className="breadcrumbs"><span>Workspace</span><b>/</b><strong>Dashboard overview</strong></div>
+          <div className="topbar-leading">
+            <label className="sidebar-open" htmlFor="mobile-sidebar-toggle" aria-label="Open navigation"><span /><span /><span /></label>
+            <div className="breadcrumbs"><span>Workspace</span><b>/</b><strong>Dashboard overview</strong></div>
+          </div>
           <div className="topbar-actions"><span className="environment"><i /> PRODUCTION</span><span className="topbar-divider" /><span className="topbar-label">Nox API Platform</span><span className="user-avatar">N</span></div>
         </header>
 
@@ -147,8 +153,18 @@ export default function HomePage() {
             <article className="system-panel"><div className="card-heading"><div><span className="eyebrow">PLATFORM CHECK</span><h3>System health</h3></div><span className={online ? "health-icon" : "health-icon offline"}><Icon name={online ? "check" : "activity"} /></span></div><div className="health-state"><span className={online ? "health-dot" : "health-dot offline"} />{online ? "Gateway responding" : "Status not confirmed"}</div><p>Current response from the Nox health endpoint. This check does not imply that every upstream service is available.</p><div className="health-detail"><span>HEALTH ENDPOINT</span><code>/api/health</code></div><Link href="/api/health" className="card-action">Inspect health response <Icon name="arrow" size={14} /></Link></article>
           </section>
           <footer className="page-footer">
-            <div className="footer-brand"><Image src={noxLogo} alt="Nox" width={34} height={34} /><span><strong>Nox</strong><small>NEXUS OF XPERIENCE · API PLATFORM</small></span></div>
-            <span className="footer-copyright">© 2026 Bmg, Inc.</span>
+            <div className="footer-main">
+              <div className="footer-brand">
+                <Image src={noxLogo} alt="Nox" width={38} height={38} />
+                <span><strong>Nox</strong><small>NEXUS OF XPERIENCE</small><small>One gateway. Multiple capabilities.</small></span>
+              </div>
+              <p className="footer-description">A unified API gateway for service access, request authorization, usage controls, and execution orchestration.</p>
+              <a className="footer-support" href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer"><Icon name="message" size={14} /> Contact support <Icon name="arrow" size={13} /></a>
+            </div>
+            <div className="footer-column"><h4>PLATFORM</h4><a href="#">Overview</a><a href="#services">Service catalog</a><a href="#request-flow">Request lifecycle</a><a href="/api/health">System health</a></div>
+            <div className="footer-column"><h4>DEVELOPERS</h4><a href="/docs.md">API documentation</a><a href="/api/openapi.json">OpenAPI schema</a><a href="#services">Available endpoints</a></div>
+            <div className="footer-column"><h4>NOTES</h4><span>External requests require a valid Nox API key.</span><span>Service availability may depend on upstream providers.</span><span>Check the health endpoint for current gateway status.</span></div>
+            <div className="footer-bottom"><span>© 2026 Bmg, Inc. All rights reserved.</span><span>NEXUS OF XPERIENCE <i /> NOX API PLATFORM</span></div>
           </footer>
         </div>
       </main>
