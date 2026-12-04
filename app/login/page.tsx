@@ -9,8 +9,19 @@ import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 export default function LoginPage() {
   const [loading, setLoading] = useState<"google" | "github" | null>(null);
   const [error, setError] = useState("");
-  const [callbackError, setCallbackError] = useState(false);
-  useEffect(() => { setCallbackError(new URLSearchParams(window.location.search).has("error")); }, []);
+  const [callbackError, setCallbackError] = useState("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const code = params.get("error") || hash.get("error_code") || hash.get("error");
+    const description = params.get("error_description") || hash.get("error_description");
+    if (code) {
+      const normalized = `${code} ${description || ""}`.toLowerCase();
+      if (normalized.includes("access_denied")) setCallbackError("تم إلغاء تسجيل الدخول قبل اكتماله.");
+      else if (normalized.includes("provider") || normalized.includes("configuration")) setCallbackError("إعدادات مزوّد تسجيل الدخول غير مكتملة في Supabase.");
+      else setCallbackError("تعذر إكمال تسجيل الدخول. حاول مرة أخرى.");
+    }
+  }, []);
 
   async function signIn(provider: "google" | "github") {
     setLoading(provider);
@@ -42,7 +53,7 @@ export default function LoginPage() {
           <Image src={noxLogo} alt="Nox" width={54} height={54} priority />
           <span><strong>Nox</strong><small>نيكسس أوف إكسبيرينس</small></span>
         </Link>
-        <Link href="/" className="login-back">العودة إلى الرئيسية <span>←</span></Link>
+        <Link href="/" className="login-back">العودة إلى الرئيسية <span>→</span></Link>
       </header>
 
       <section className="login-layout">
@@ -51,11 +62,11 @@ export default function LoginPage() {
           <h1>كل خدماتك البرمجية،<br /><em>من مكان واحد.</em></h1>
           <p>سجّل الدخول إلى Nox لإدارة مفاتيح API، ومتابعة الاستخدام، والوصول إلى خدمات الذكاء الاصطناعي من خلال بوابة موحّدة.</p>
           <div className="login-benefits">
-            <span> <b>01</b> إدارة مفاتيح الوصول</span>
-            <span> <b>02</b> متابعة الاستخدام والحصص</span>
-            <span> <b>03</b> الوصول إلى خدمات Nox</span>
+            <span> <b>٠١</b> إدارة مفاتيح الوصول</span>
+            <span> <b>٠٢</b> متابعة الاستخدام والحصص</span>
+            <span> <b>٠٣</b> الوصول إلى خدمات Nox</span>
           </div>
-          <div className="login-orbit" aria-hidden="true"><div className="login-orbit-ring ring-a" /><div className="login-orbit-ring ring-b" /><div className="login-orbit-core">N</div><span className="orbit-chip chip-a">API</span><span className="orbit-chip chip-b">AI</span><span className="orbit-chip chip-c">01</span></div>
+          <div className="login-orbit" aria-hidden="true"><div className="login-orbit-ring ring-a" /><div className="login-orbit-ring ring-b" /><div className="login-orbit-core">N</div><span className="orbit-chip chip-a">API</span><span className="orbit-chip chip-b">AI</span><span className="orbit-chip chip-c">٠١</span></div>
         </div>
 
         <section className="login-card">
