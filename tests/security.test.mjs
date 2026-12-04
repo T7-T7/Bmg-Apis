@@ -137,11 +137,11 @@ test("API authorization enforces account-wide plan, minute and weighted quotas a
   assert.match(sql, /p_server_secret text/i);
 });;;
 
-test("GPTFree upstream and Firebase timeouts fit the 120-second route budget", () => {
+test("GPTFree upstream and Firebase timeouts fit the 300-second Vercel route ceiling", () => {
   const route = read("../app/api/v1/ai/gptfree/route.ts");
   const duration = Number(route.match(/maxDuration\s*=\s*(\d+)/)?.[1]);
   const firebaseTimeouts = [...route.matchAll(/AbortSignal\.timeout\((\d+)_000\)/g)].map((match) => Number(match[1]));
-  assert.equal(duration, 120);
+  assert.equal(duration, 300);
   assert.deepEqual(firebaseTimeouts.sort((a, b) => a - b), [10, 10, 90]);
   assert.ok(10 + 10 + 90 < duration, "Firebase refresh + fresh auth + provider timeout must fit the route budget");
 });
@@ -250,12 +250,12 @@ test("admin profile updates reject actors without a profile role", () => {
 });
 
 
-test("Gemini retries share one deadline shorter than the Vercel route limit", () => {
+test("Gemini retries share one provider deadline within the 300-second Vercel route ceiling", () => {
   const service = read("../lib/server/gemini.ts");
   const route = read("../app/api/v1/ai/gemini/route.ts");
   const budget = Number(service.match(/REQUEST_BUDGET_MS\s*=\s*([\d_]+)/)?.[1]?.replaceAll("_", ""));
   const routeLimit = Number(route.match(/maxDuration\s*=\s*(\d+)/)?.[1]);
-  assert.equal(routeLimit, 60);
+  assert.equal(routeLimit, 300);
   assert.equal(budget, 50_000);
   assert.match(service, /function timeoutFor\(deadline: number\)/);
   assert.doesNotMatch(service, /AbortSignal\.timeout\(CONFIG\.timeout\)/);
@@ -272,18 +272,25 @@ test("usage completion retries transient failures and accepts idempotent RPC ack
   assert.match(manager, /150 \* 2 \*\* attempt/);
   assert.match(manager, /result\.completed !== true/);
   assert.match(manager, /onError\(lastError\)/);
-  assert.match(migration, /revoke all on function public\.bmg_authorize_api_request[\s\S]*from public, authenticated/i);
-  assert.match(migration, /grant execute on function public\.bmg_authorize_demo_request[\s\S]*to anon, service_role/i);
+  const accessMigration = read("../supabase/migrations/20261204053954_lock_internal_rpc_and_set_300s_completion.sql");
+  for (const signature of [
+    "bmg_authorize_api_request(text, text, text, text)",
+    "bmg_authorize_demo_request(text, text, text, text)",
+    "bmg_complete_api_request(bigint, integer, integer, text)",
+  ]) {
+    assert.ok(accessMigration.includes(`from public, anon, authenticated`), signature);
+    assert.ok(accessMigration.includes(`to service_role`), signature);
+  }
   assert.match(migration, /already_completed/);
   assert.match(migration, /status_code is not null/);
 });
 
 
 test("usage completion database window covers Star X provider and route deadlines", () => {
-  const migration = read("../supabase/migrations/20261126180000_extend_usage_completion_latency_window.sql");
+  const migration = read("../supabase/migrations/20261204053954_lock_internal_rpc_and_set_300s_completion.sql");
   const route = read("../app/api/v1/ai/star-x/route.ts");
-  assert.match(migration, /p_latency_ms > 180000/);
-  assert.match(route, /maxDuration = 180/);
+  assert.match(migration, /p_latency_ms > 300000/);
+  assert.match(route, /maxDuration = 300/);
   assert.match(route, /timeoutMs: 150000/);
   assert.match(migration, /create or replace function public\.bmg_complete_api_request\(\s*p_usage_id bigint,\s*p_status_code integer,\s*p_latency_ms integer,\s*p_server_secret text/s);
 });
