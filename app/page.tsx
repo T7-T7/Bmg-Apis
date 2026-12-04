@@ -116,42 +116,12 @@ export default async function HomePage() {
 
   return (
     <div className="nox-shell">
-      <input className="sidebar-toggle" type="checkbox" id="mobile-sidebar-toggle" aria-label="Toggle navigation" />
-      <aside className="sidebar">
-        <label className="sidebar-close" htmlFor="mobile-sidebar-toggle" aria-label="إغلاق القائمة">×</label>
-        <Link className="brand" href="/" aria-label="Nox الرئيسية">
-          <Image src={noxLogo} alt="Nox" width={105} height={42} priority />
-          <span className="brand-name">Nox<small>منصة API</small></span>
-        </Link>
-        <nav className="side-nav" aria-label="التنقل بين الصفحات">
-          <Link className="nav-link active" href="/"><Icon name="grid" /><span>الرئيسية</span><span className="active-dot" /></Link>
-          <Link className="nav-link" href="/keys"><Icon name="shield" /><span>مفاتيح API</span></Link>
-          <Link className="nav-link" href="/models"><Icon name="layers" /><span>النماذج والخدمات</span></Link>
-          <Link className="nav-link" href="/playground"><Icon name="terminal" /><span>ساحة التجربة</span></Link>
-          <Link className="nav-link" href="/usage"><Icon name="activity" /><span>الاستخدام والحدود</span></Link>
-          <Link className="nav-link" href="/upgrade"><Icon name="zap" /><span>الخطط والترقية</span></Link>
-          <Link className="nav-link" href="/documentation"><Icon name="book" /><span>التوثيق</span></Link>
-          <Link className="nav-link" href="/status"><Icon name="check" /><span>حالة النظام</span></Link>
-          <Link className="nav-link" href="/settings"><Icon name="lock" /><span>الإعدادات</span></Link>
-          <Link className="nav-link" href="/chat"><Icon name="message" /><span>محادثة Nox</span></Link>
-        </nav>
-
-        <div className="sidebar-bottom">
-          <section className="help-card" aria-label="الدعم والمساعدة">
-            <div className="help-art" aria-hidden="true"><span className="help-orb orb-a" /><span className="help-orb orb-b" /><span className="help-symbol"><Icon name="message" size={17} /></span></div>
-            <strong>تحتاج إلى مساعدة؟</strong>
-            <p>فريق دعم Nox جاهز لمساعدتك والإجابة عن استفساراتك.</p>
-            <a href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer"><Icon name="message" size={13} /> تواصل مع الدعم</a>
-          </section>
-        </div>
-      </aside>
-      <label className="sidebar-backdrop" htmlFor="mobile-sidebar-toggle" aria-label="Close navigation" />
-
+      <NoxSidebar active="/" />
       <main className="main-panel">
         <header className="topbar">
           <div className="topbar-leading">
-            <label className="sidebar-open" htmlFor="mobile-sidebar-toggle" aria-label="Open navigation"><span /><span /><span /></label>
-            <div className="breadcrumbs"><span>مساحة العمل</span><b>/</b><strong>نظرة عامة</strong></div>
+            <label className="sidebar-open" htmlFor="portal-sidebar-toggle" aria-label="Open navigation"><span /><span /><span /></label>
+            <div className="breadcrumbs"><Link href="/">نظرة عامة</Link><b>/</b><strong>نظرة عامة</strong></div>
           </div>
           <div className="topbar-actions"><span className="environment"><i /> الإنتاج</span><span className="topbar-divider" /><span className="topbar-label">منصة Nox API</span><span className="account-greeting">{String(user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "مستخدم")}</span><span className="user-avatar" aria-label="الحساب">{String(user.user_metadata?.full_name || user.user_metadata?.name || user.email || "م").slice(0,1)}</span></div>
         </header>
@@ -185,7 +155,7 @@ export default async function HomePage() {
                   <div className="mix-row"><div><span><i className="legend-dot vision-dot" />تحليل الصور</span><b>01</b></div><span className="mix-track"><i className="mix-vision" /></span></div>
                 </div>
               </div>
-              <a href="/models" className="card-action">استكشف دليل الخدمات <Icon name="arrow" size={14} /></a>
+              <Link href="/models" className="card-action">استكشف دليل الخدمات <Icon name="arrow" size={14} /></Link>
             </article>
           </section>
 
@@ -223,8 +193,8 @@ export default async function HomePage() {
               <p className="footer-description">بوابة API موحّدة للوصول إلى الخدمات ومصادقة الطلبات والتحكم في الاستخدام وتنسيق التنفيذ.</p>
               <a className="footer-support" href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer"><Icon name="message" size={14} /> تواصل مع الدعم <Icon name="arrow" size={13} /></a>
             </div>
-            <div className="footer-column"><h4>المنصة</h4><a href="#">الرئيسية</a><a href="/models">دليل الخدمات</a><a href="/documentation">دورة معالجة الطلب</a><a href="/api/health">حالة النظام</a></div>
-            <div className="footer-column"><h4>المطوّرون</h4><a href="/documentation">توثيق API</a><a href="/api/openapi.json">مخطط OpenAPI</a><a href="/models">نقاط النهاية المتاحة</a></div>
+            <div className="footer-column"><h4>المنصة</h4><a href="#">الرئيسية</a><Link href="/models">دليل الخدمات</Link><Link href="/documentation">دورة معالجة الطلب</Link><Link href="/status">حالة النظام</Link></div>
+            <div className="footer-column"><h4>المطوّرون</h4><Link href="/documentation">توثيق API</Link><a href="/api/openapi.json">مخطط OpenAPI</a><Link href="/models">نقاط النهاية المتاحة</Link></div>
             <div className="footer-column"><h4>ملاحظات</h4><span>تتطلب الطلبات الخارجية مفتاح Nox API صالحًا.</span><span>قد يعتمد توفر الخدمات على المزوّدين الخارجيين.</span><span>تحقق من نقطة الحالة لمعرفة وضع البوابة الحالي.</span></div>
             <div className="footer-bottom"><span>© 2026 Bmg, Inc. جميع الحقوق محفوظة.</span><span>نيكسس أوف إكسبيرينس <i /> Nox API المنصة</span></div>
           </footer>
