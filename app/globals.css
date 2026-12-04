@@ -627,3 +627,113 @@ input[type="radio"]{border-radius:50%}
 
 /* Theme preference controls */
 .ex-theme-options{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.ex-theme-options button{min-width:112px;padding:10px 15px;border:1px solid var(--line);border-radius:var(--radius-control);background:var(--surface-2);color:var(--ink);font:inherit;cursor:pointer}.ex-theme-options button[aria-pressed="true"]{border-color:var(--brand-lime-strong);background:color-mix(in srgb,var(--brand-lime) 18%,var(--surface));box-shadow:inset 0 0 0 1px var(--brand-lime-strong)}.ex-theme-options button:focus-visible{outline:2px solid var(--brand-lime-strong);outline-offset:3px}.button.primary{color:#202624}.topbar{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+
+
+/* Nox shared component primitives — phase 3 */
+:root{--component-radius:10px;--control-radius:9px}
+.icon{stroke-width:1.8}
+.panel,.service-card,.auth-card{
+  background:var(--color-surface);
+  color:var(--color-text);
+  border:0;
+  border-radius:var(--component-radius);
+  box-shadow:var(--shadow-soft);
+}
+.panel{padding:22px}
+.service-card{
+  padding:21px;
+  transition:background-color .16s ease,box-shadow .16s ease;
+}
+.service-card:before{display:none}
+.service-card:hover{
+  border:0;
+  transform:none;
+  background:var(--color-elevated);
+  box-shadow:var(--shadow-soft);
+}
+.auth-card{box-shadow:var(--shadow-soft)}
+.stat-card{
+  background:var(--color-surface);
+  border:0;
+  border-radius:var(--component-radius);
+  box-shadow:var(--shadow-soft);
+  padding:18px 20px;
+}
+.stat-card:last-child{border:0}
+.stat-card>span,.stat-card small,.service-card p{color:var(--color-muted)}
+.stat-card strong{font-family:Geist,'IBM Plex Sans Arabic',sans-serif}
+.button{
+  min-height:42px;
+  border-radius:var(--control-radius);
+  box-shadow:none;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
+}
+.button.primary{
+  background:var(--brand-lime);
+  color:#202624;
+  border-color:transparent;
+  box-shadow:none;
+}
+.button.primary:hover{
+  background:var(--brand-lime-strong);
+  color:#fff;
+  transform:none;
+  box-shadow:none;
+}
+.button.secondary{
+  background:var(--color-elevated);
+  border-color:transparent;
+  color:var(--color-text);
+}
+.button.secondary:hover{
+  background:var(--color-border);
+  border-color:transparent;
+}
+.icon-button{
+  width:40px;
+  height:40px;
+  border-radius:var(--control-radius);
+  color:var(--color-muted);
+}
+.icon-button:hover{
+  background:var(--color-elevated);
+  color:var(--color-text);
+}
+input,textarea,select{
+  background:var(--color-surface);
+  color:var(--color-text);
+  border:1px solid var(--color-border);
+  border-radius:var(--control-radius);
+  font-size:12px;
+}
+input::placeholder,textarea::placeholder{color:var(--color-subtle)}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--brand-lime-strong);
+  box-shadow:var(--focus-ring);
+  outline:none;
+}
+input:focus-visible,textarea:focus-visible,select:focus-visible,
+button:focus-visible,a:focus-visible{
+  outline:2px solid var(--brand-lime-strong);
+  outline-offset:2px;
+}
+input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible{
+  outline:2px solid var(--brand-lime-strong);
+  outline-offset:3px;
+  box-shadow:none;
+}
+.notice{
+  border:0;
+  border-radius:var(--control-radius);
+  background:var(--color-elevated);
+  color:var(--color-text);
+}
+.notice.success{background:var(--success-bg);color:var(--success-ink)}
+.notice.error{background:var(--danger-bg);color:var(--danger-ink)}
+.notice.info{background:color-mix(in srgb,var(--info) 10%,var(--color-surface));color:var(--color-text)}
+.method{border-radius:6px}
+.method.get{background:var(--success-bg);color:var(--success-ink)}
+.method.post{background:color-mix(in srgb,var(--info) 12%,var(--color-surface));color:var(--info)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
