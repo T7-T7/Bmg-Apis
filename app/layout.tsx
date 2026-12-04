@@ -2,23 +2,23 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const siteUrl = "https://nox.bmg-inc.web.id";
-const siteTitle = "NEXUS OF XPERIENCE (Nox)";
+const siteTitle = "Noxus Cloud";
 const siteDescription =
-  "Nox — منصة واجهات API للمطورين من Bmg, Inc. لاستكشاف خدمات الذكاء الاصطناعي، اختبارها، وإدارة مفاتيح الوصول والتكاملات.";
+  "Noxus Cloud — More Than Just Cloud. منصة خدمات سحابية وواجهات API للمطورين.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: siteTitle, template: "%s | Nox" },
   description: siteDescription,
-  applicationName: "Nox",
+  applicationName: "Noxus Cloud",
   openGraph: {
     title: siteTitle,
     description: siteDescription,
     url: siteUrl,
-    siteName: "Nox APIS",
+    siteName: "Noxus Cloud",
     locale: "ar_EG",
     type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Nox APIS — NEXUS OF XPERIENCE" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Noxus Cloud — More Than Just Cloud" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111315",
+  themeColor: "#020D0A",
   colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const themeScript = `(()=>{try{const saved=localStorage.getItem("nox-theme");const theme=saved==="light"?"light":"dark";const root=document.documentElement;root.dataset.theme=theme;root.style.colorScheme=theme;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",theme==="dark"?"#111315":"#F4F6F5")}catch{document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark"}})()`;
+  const themeScript = `(()=>{try{const saved=localStorage.getItem("nox-theme");const theme=saved==="light"?"light":"dark";const root=document.documentElement;root.dataset.theme=theme;root.style.colorScheme=theme;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",theme==="dark"?"#020D0A":"#EEF7F2")}catch{document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark"}})()`;
   return <html lang="ar" dir="rtl" data-theme="dark" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:themeScript}} /></head><body>{children}</body></html>;
 }

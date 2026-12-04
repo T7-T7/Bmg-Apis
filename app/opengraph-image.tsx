@@ -1,41 +1,31 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Nox APIS — NEXUS OF XPERIENCE";
+export const alt = "Noxus Cloud — More Than Just Cloud";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        position: "relative",
-        overflow: "hidden",
-        background: "linear-gradient(135deg, #080a0b 0%, #14191a 55%, #080a0b 100%)",
-        color: "#f4f6f4",
-        fontFamily: "Arial, sans-serif",
-      }}
-    >
-      <div style={{ position: "absolute", inset: 0, display: "flex", opacity: 0.18, backgroundImage: "linear-gradient(rgba(180,255,55,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(180,255,55,.2) 1px, transparent 1px)", backgroundSize: "48px 48px" }} />
-      <div style={{ position: "absolute", width: 780, height: 780, border: "1px solid rgba(190,255,60,.22)", borderRadius: 999, display: "flex", top: -420, right: -180 }} />
-      <div style={{ position: "absolute", width: 620, height: 620, border: "1px solid rgba(190,255,60,.16)", borderRadius: 999, display: "flex", bottom: -430, left: -100 }} />
-      <div style={{ display: "flex", alignItems: "center", gap: 20, marginBottom: 24 }}>
-        <div style={{ width: 94, height: 94, borderRadius: 24, display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(145deg, #d7ff58, #82bd19)", color: "#10130c", fontSize: 68, fontWeight: 900 }}>N</div>
-        <div style={{ display: "flex", fontSize: 76, fontWeight: 800, letterSpacing: -3 }}>NOX <span style={{ color: "#c8f34c", marginLeft: 20 }}>APIS</span></div>
+    <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",position:"relative",overflow:"hidden",background:"#020D0A",color:"#E8F2ED",fontFamily:"Arial,sans-serif"}}>
+      <div style={{position:"absolute",inset:0,display:"flex",opacity:.18,backgroundImage:"linear-gradient(rgba(0,233,139,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(0,233,139,.16) 1px,transparent 1px)",backgroundSize:"52px 52px"}}/>
+      <div style={{position:"absolute",width:850,height:850,border:"1px solid rgba(0,233,139,.16)",borderRadius:999,display:"flex",right:-250,top:-530}}/>
+      <div style={{position:"absolute",width:620,height:620,border:"1px solid rgba(0,233,139,.12)",borderRadius:999,display:"flex",left:-280,bottom:-430}}/>
+      <div style={{display:"flex",alignItems:"center",gap:28,marginBottom:24}}>
+        <svg width="124" height="92" viewBox="30 50 840 580">
+          <g fill="none" stroke="#36F5A0" strokeWidth="44" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M355 385C335 330 290 288 230 288C140 288 80 355 80 435C80 515 140 578 225 578C285 578 325 555 360 515C400 485 470 385 555 290"/>
+            <path d="M255 288C255 190 340 100 450 100C555 100 640 170 650 285C665 285 680 286 700 288C775 288 835 350 835 430C835 510 770 575 690 575L550 575C510 575 480 545 455 505"/>
+            <ellipse cx="225" cy="435" rx="46" ry="29" strokeWidth="15" transform="rotate(-8 225 435)"/>
+          </g>
+          <path d="M387 598L405 560L423 598z" fill="#A6FFD0" stroke="#A6FFD0" strokeWidth="7" strokeLinejoin="round"/>
+        </svg>
+        <div style={{display:"flex",fontSize:82,fontWeight:800,letterSpacing:-3}}>Noxus <span style={{color:"#36F5A0",marginLeft:18}}>Cloud</span></div>
       </div>
-      <div style={{ display: "flex", fontSize: 30, letterSpacing: 11, color: "#c8d0c4", marginBottom: 42 }}>NEXUS OF XPERIENCE</div>
-      <div style={{ display: "flex", alignItems: "center", gap: 18, padding: "18px 38px", border: "2px solid #b9ef3e", borderRadius: 18, color: "#f2f6ec", fontSize: 30 }}>
-        <span style={{ color: "#c8f34c", fontWeight: 800 }}>{"</>"}</span>
-        <span>Developer API Platform</span>
-      </div>
-      <div style={{ position: "absolute", bottom: 28, display: "flex", fontSize: 18, color: "#89928a" }}>Bmg, Inc. · Developer infrastructure</div>
+      <div style={{display:"flex",fontSize:28,letterSpacing:8,color:"#A6FFD0",marginBottom:38}}>MORE THAN JUST CLOUD</div>
+      <div style={{display:"flex",padding:"17px 36px",border:"1px solid rgba(0,233,139,.38)",borderRadius:18,color:"#E8F2ED",fontSize:27}}>Cloud services · Developer APIs</div>
+      <div style={{position:"absolute",bottom:28,display:"flex",fontSize:18,color:"#879A90"}}>© 2026 Bmg, Inc.</div>
     </div>,
-    { ...size },
+    {...size},
   );
 }
