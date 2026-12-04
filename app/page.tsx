@@ -5,7 +5,7 @@ import noxLogo from "../logo_nox.jpg";
 import chatgptLogo from "../logo_chatgpt.jpg";
 import geminiLogo from "../logo_gemini.jpg";
 import starXLogo from "../logo_Star_x.jpg";
-import PublicSidebar from "@/components/public-sidebar";
+import { NoxSidebar, NoxHeader } from "@/components/nox-navigation";
 
 type IconName = "grid" | "book" | "activity" | "arrow" | "spark" | "layers" | "shield" | "message" | "image" | "eye" | "external" | "users" | "zap" | "code" | "check" | "server" | "lock" | "route" | "terminal" | "globe" | "cpu" | "key" | "chart" | "info" | "settings";
 
@@ -54,7 +54,7 @@ function ServiceLogo({ type }: { type: string }) {
 }
 
 function PublicHome({ online }: { online: boolean }) {
-  return <main className="nox-public-home" dir="rtl">\n    <PublicSidebar />
+  return <main className="nox-public-home" dir="rtl">\n    <NoxSidebar />
     <header className="public-header">
       <Link href="/" className="public-brand"><Image src={noxLogo} alt="Nox" width={52} height={42} priority/><span><b>Nox</b><small>منصة API</small></span></Link>
 
