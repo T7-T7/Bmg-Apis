@@ -10,15 +10,15 @@ import { getHealthPayload } from "@/lib/services/health";
 type PageKey = "keys" | "models" | "playground" | "usage" | "upgrade" | "documentation" | "status" | "settings" | "chat";
 
 const pageInfo: Record<PageKey, { title: string; eyebrow: string; description: string }> = {
-  keys: { title: "API keys", eyebrow: "إدارة الوصول", description: "أنشئ بيانات الاعتماد التي تستخدمها تطبيقاتك للوصول إلى Nox وأدرها." },
-  models: { title: "Models & services", eyebrow: "دليل الخدمات", description: "استكشف واجهات الخدمات المتاحة حاليًا عبر بوابة Nox." },
+  keys: { title: "مفاتيح API", eyebrow: "إدارة الوصول", description: "أنشئ بيانات الاعتماد التي تستخدمها تطبيقاتك للوصول إلى Nox وأدرها." },
+  models: { title: "النماذج والخدمات", eyebrow: "دليل الخدمات", description: "استكشف واجهات الخدمات المتاحة حاليًا عبر بوابة Nox." },
   playground: { title: "Playground", eyebrow: "الاختبار التفاعلي", description: "مساحة لاختبار نقاط نهاية Nox قبل ربطها بتطبيقك." },
-  usage: { title: "Usage & limits", eyebrow: "تحليلات الحساب", description: "راجع استهلاك الطلبات وفترات الحصص وحدود الاستخدام." },
-  upgrade: { title: "Plans & upgrade", eyebrow: "خطة الحساب", description: "تعرّف على الخطط المتاحة وسعة الحساب." },
+  usage: { title: "الاستخدام والحدود", eyebrow: "تحليلات الحساب", description: "راجع استهلاك الطلبات وفترات الحصص وحدود الاستخدام." },
+  upgrade: { title: "الخطط والترقية", eyebrow: "خطة الحساب", description: "تعرّف على الخطط المتاحة وسعة الحساب." },
   documentation: { title: "Documentation", eyebrow: "موارد المطوّرين", description: "المراجع التقنية للمصادقة ونقاط النهاية وأجسام الطلبات والاستجابات." },
-  status: { title: "System status", eyebrow: "حالة المنصة", description: "معلومات الحالة الحالية للتطبيق كما تعرضها نقطة فحص Nox." },
-  settings: { title: "Settings", eyebrow: "التفضيلات والأمان", description: "تفضيلات الحساب وعناصر التحكم الأمنية لمساحة عمل Nox." },
-  chat: { title: "Nox chat", eyebrow: "محادثة الذكاء الاصطناعي", description: "مساحة محادثة لاستخدام خدمات الذكاء الاصطناعي عبر Nox." },
+  status: { title: "حالة النظام", eyebrow: "حالة المنصة", description: "معلومات الحالة الحالية للتطبيق كما تعرضها نقطة فحص Nox." },
+  settings: { title: "الإعدادات", eyebrow: "التفضيلات والأمان", description: "تفضيلات الحساب وعناصر التحكم الأمنية لمساحة عمل Nox." },
+  chat: { title: "محادثة Nox", eyebrow: "محادثة الذكاء الاصطناعي", description: "مساحة محادثة لاستخدام خدمات الذكاء الاصطناعي عبر Nox." },
 };
 
 const models = [
@@ -31,15 +31,15 @@ const models = [
 
 const navigation: { href: string; label: string; symbol: string }[] = [
   { href: "/", label: "Dashboard", symbol: "▦" },
-  { href: "/keys", label: "API keys", symbol: "⌑" },
-  { href: "/models", label: "Models & services", symbol: "◈" },
+  { href: "/keys", label: "مفاتيح API", symbol: "⌑" },
+  { href: "/models", label: "النماذج والخدمات", symbol: "◈" },
   { href: "/playground", label: "Playground", symbol: "⌘" },
-  { href: "/usage", label: "Usage & limits", symbol: "⌁" },
-  { href: "/upgrade", label: "Plans & upgrade", symbol: "↗" },
+  { href: "/usage", label: "الاستخدام والحدود", symbol: "⌁" },
+  { href: "/upgrade", label: "الخطط والترقية", symbol: "↗" },
   { href: "/documentation", label: "Documentation", symbol: "▤" },
-  { href: "/status", label: "System status", symbol: "◉" },
-  { href: "/settings", label: "Settings", symbol: "⚙" },
-  { href: "/chat", label: "Nox chat", symbol: "◌" },
+  { href: "/status", label: "حالة النظام", symbol: "◉" },
+  { href: "/settings", label: "الإعدادات", symbol: "⚙" },
+  { href: "/chat", label: "محادثة Nox", symbol: "◌" },
 ];
 
 function PageSidebar({ active }: { active: PageKey }) {
@@ -48,22 +48,14 @@ function PageSidebar({ active }: { active: PageKey }) {
     <>
       <input className="sidebar-toggle portal-sidebar-toggle" type="checkbox" id="portal-sidebar-toggle" aria-label="Toggle page navigation" />
       <aside className="sidebar portal-sidebar">
-        <label className="sidebar-close" htmlFor="portal-sidebar-toggle" aria-label="Close navigation">×</label>
-        <Link className="brand" href="/" aria-label="Nox dashboard">
+        <label className="sidebar-close" htmlFor="portal-sidebar-toggle" aria-label="إغلاق القائمة">×</label>
+        <Link className="brand" href="/" aria-label="Nox الرئيسية">
           <Image src={noxLogo} alt="Nox" width={105} height={42} priority />
           <span className="brand-name">Nox<small>منصة API</small></span>
         </Link>
-        <div className="workspace-label">WORKSPACE</div>
-        <div className="workspace-switch"><span className="workspace-avatar">N</span><span className="workspace-copy"><strong>Nox Console</strong><small>Developer workspace</small></span><span className="workspace-chevron">⌄</span></div>
         <nav className="side-nav" aria-label="التنقل بين الصفحات">
-          <span className="nav-caption">PAGES</span>
           {navigation.map((item) => <Link key={item.href} className={item.href === activeHref ? "nav-link active" : "nav-link"} href={item.href}><span className="portal-nav-symbol">{item.symbol}</span><span>{item.label}</span>{item.href === activeHref && <span className="active-dot" />}</Link>)}
         </nav>
-        <div className="sidebar-bottom">
-          <div className="help-card"><div className="help-art"><span className="help-orb orb-a" /><span className="help-orb orb-b" /><span className="help-symbol">?</span></div><strong>تحتاج إلى مساعدة؟</strong><p>Find guides or talk to the Nox support community.</p><a href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer">تواصل مع الدعم →</a></div>
-          <div className="sidebar-footer"><span className="status-pip" /> Nox platform</div>
-          <div className="sidebar-copyright">© 2026 Bmg, Inc.</div>
-        </div>
       </aside>
       <label className="sidebar-backdrop" htmlFor="portal-sidebar-toggle" aria-label="Close navigation" />
     </>
