@@ -7,7 +7,7 @@ import geminiLogo from "../../logo_gemini.jpg";
 import starXLogo from "../../logo_Star_x.jpg";
 import { getHealthPayload } from "@/lib/services/health";
 
-type PageKey = "keys" | "models" | "playground" | "usage" | "upgrade" | "documentation" | "status" | "settings";
+type PageKey = "keys" | "models" | "playground" | "usage" | "upgrade" | "documentation" | "status" | "settings" | "chat";
 
 const pageInfo: Record<PageKey, { title: string; eyebrow: string; description: string }> = {
   keys: { title: "API keys", eyebrow: "ACCESS MANAGEMENT", description: "Create and manage the credentials your applications use to access Nox." },
@@ -18,6 +18,7 @@ const pageInfo: Record<PageKey, { title: string; eyebrow: string; description: s
   documentation: { title: "Documentation", eyebrow: "DEVELOPER RESOURCES", description: "Technical references for authentication, endpoints, request bodies, and responses." },
   status: { title: "System status", eyebrow: "PLATFORM HEALTH", description: "Current application health information reported by the Nox health endpoint." },
   settings: { title: "Settings", eyebrow: "PREFERENCES & SECURITY", description: "Account preferences and security controls for your Nox workspace." },
+  chat: { title: "Nox chat", eyebrow: "AI CONVERSATION", description: "A conversation workspace for using Nox-powered AI services." },
 };
 
 const models = [
@@ -38,6 +39,7 @@ const navigation: { href: string; label: string; symbol: string }[] = [
   { href: "/documentation", label: "Documentation", symbol: "▤" },
   { href: "/status", label: "System status", symbol: "◉" },
   { href: "/settings", label: "Settings", symbol: "⚙" },
+  { href: "/chat", label: "Nox chat", symbol: "◌" },
 ];
 
 function PageSidebar({ active }: { active: PageKey }) {
@@ -54,7 +56,7 @@ function PageSidebar({ active }: { active: PageKey }) {
         <div className="workspace-switch"><span className="workspace-avatar">N</span><span className="workspace-copy"><strong>Nox Console</strong><small>Developer workspace</small></span><span className="workspace-chevron">⌄</span></div>
         <nav className="side-nav" aria-label="Page navigation">
           <span className="nav-caption">PAGES</span>
-          {navigation.map((item) => <Link key={item.href} className={item.href === (active === "keys" ? "/keys" : active === "models" ? "/models" : active === "playground" ? "/playground" : active === "usage" ? "/usage" : active === "upgrade" ? "/upgrade" : active === "documentation" ? "/documentation" : active === "status" ? "/status" : "/settings") ? "nav-link active" : "nav-link"} href={item.href}><span className="portal-nav-symbol">{item.symbol}</span><span>{item.label}</span>{item.href === (active === "keys" ? "/keys" : active === "models" ? "/models" : active === "playground" ? "/playground" : active === "usage" ? "/usage" : active === "upgrade" ? "/upgrade" : active === "documentation" ? "/documentation" : active === "status" ? "/status" : "/settings") && <span className="active-dot" />}</Link>)}
+          {navigation.map((item) => <Link key={item.href} className={item.href === (active === "keys" ? "/keys" : active === "models" ? "/models" : active === "playground" ? "/playground" : active === "usage" ? "/usage" : active === "upgrade" ? "/upgrade" : active === "documentation" ? "/documentation" : active === "status" ? "/status" : active === "chat" ? "/chat" : "/settings") ? "nav-link active" : "nav-link"} href={item.href}><span className="portal-nav-symbol">{item.symbol}</span><span>{item.label}</span>{item.href === (active === "keys" ? "/keys" : active === "models" ? "/models" : active === "playground" ? "/playground" : active === "usage" ? "/usage" : active === "upgrade" ? "/upgrade" : active === "documentation" ? "/documentation" : active === "status" ? "/status" : "/settings") && <span className="active-dot" />}</Link>)}
         </nav>
         <div className="sidebar-bottom">
           <div className="help-card"><div className="help-art"><span className="help-orb orb-a" /><span className="help-orb orb-b" /><span className="help-symbol">?</span></div><strong>Need a hand?</strong><p>Find guides or talk to the Nox support community.</p><a href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer">CONTACT SUPPORT →</a></div>
