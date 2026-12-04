@@ -119,13 +119,13 @@ The existing service-manager tests are source-contract tests. They inspect servi
 
 The test suite was executed in an isolated Vercel sandbox after installing dependencies with `npm install --no-audit --no-fund` (the repository does not currently include a lockfile, so `npm ci` cannot run).
 
-**Executed result:** `npm run test:security` — 125 tests passed, 0 failed. The Next.js production build also completed successfully with `npm run build`.
+**Executed result:** `npm run test:security` — 125 tests passed, 0 failed. The Next.js production build also completed successfully with `npm run build`. The build emitted non-fatal warnings for deprecated Edge Runtime usage and Node's `MODULE_TYPELESS_PACKAGE_JSON` reparsing.
 
 The tests are primarily source-contract/unit tests. They do not prove upstream provider availability or a successful production usage record.
 
 ## 6. Production runtime log evidence
 
-The latest 30-minute Vercel runtime-log query returned five non-AI GET requests (OpenAPI/login/docs) and did not expose the POST probes described below. The HTTP probes themselves returned responses from the production alias, but could not be correlated to a Vercel request ID from the available log result. A prior 24-hour query was rejected because the Hobby plan does not retain runtime logs for that duration.
+The latest 15-minute Vercel runtime-log query returned only five GET requests (`/login` and `/api/openapi.json`) and did not expose the ten AI-route POST probes. The probes did return the application's `X-Request-Id` values, listed below, but the available Vercel log result did not contain corresponding POST entries, so Vercel request-log correlation remains incomplete. A prior 24-hour query was rejected because the Hobby plan does not retain runtime logs for that duration.
 
 ## 7. Verification matrix
 
@@ -139,10 +139,24 @@ The latest 30-minute Vercel runtime-log query returned five non-AI GET requests 
 | 300-second completion ceiling | Previously verified; retained | Production RPC definition |
 | Usage completion logic | Source reviewed | Managed access and usage managers |
 | Automated Node test execution | Passed: 125 / 125 | Isolated Vercel sandbox, Node test runner |
-| Missing-key POST rejection | Passed: 5 / 5 HTTP 401 | Production alias; one request per service |
-| Malformed-key POST rejection | Passed: 5 / 5 HTTP 401 | Production alias; malformed Bearer token |
+| Missing-key POST rejection | Passed: 5 / 5 HTTP 401 | Production alias; one request per service; response code `UNAUTHORIZED` |
+| Malformed-key POST rejection | Passed: 5 / 5 HTTP 401 | Production alias; malformed Bearer token; response code `UNAUTHORIZED` |
 | Real usage record lifecycle | Not run | Requires a successful authorized provider request |
-| Production runtime logs | Partial | No matching AI POST entries surfaced in latest 30-minute query |
+| Production runtime logs | Partial | Ten app request IDs captured; matching Vercel POST entries not returned |
+
+### Production authorization probe IDs
+
+All ten probes were sent to `https://nox.bmg-inc.web.id` after the latest production deployment reached `READY`. Each returned HTTP 401 with `code: UNAUTHORIZED`.
+
+| Service | Missing-key request ID | Malformed-key request ID |
+| --- | --- | --- |
+| Gemini | `25730a95-8932-4cd8-a4ca-76b65c23d789` | `c54f31c2-4190-42bf-9f7d-ad584cc887cb` |
+| GPTFree | `91af426a-de0b-4974-a938-2bc7b290b66e` | `6df36d96-0b44-4ca6-9949-5c9cc764400c` |
+| GPT-6 | `758678ef-6746-46e6-8d39-4205e585d899` | `376e1692-fbae-48e2-aa08-2f1815042834` |
+| Star X | `c5c4b9ab-6b7a-487c-b955-d91e64857772` | `f1706583-c72a-43db-a7b4-e566468ef998` |
+| Image analysis tool | `571f5536-7c58-4efe-a1bd-33d45ce3602d` | `46cb1415-d686-4ffd-b571-de7932bf8f8a` |
+
+These probes validate the rejection boundary only. They are not successful provider executions and must not create completed usage rows.
 
 ## 8. Required next validation
 
