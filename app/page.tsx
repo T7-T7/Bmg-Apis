@@ -68,7 +68,12 @@ function PublicHome() {
         <div className="public-code-wrap">
           <div className="public-code-card">
             <div className="public-code-top"><span><i/><i/><i/></span><b>مثال سريع · cURL</b><small>POST</small></div>
-            <pre dir="ltr"><code>{`curl -X POST https://nox.bmg-inc.web.id/api/v1/ai/chatgpt \\\n  -H "Authorization: Bearer nox_YOUR_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{\\\n    "message": "Hello, Nox!"\\\n  }'`}</code></pre>
+            <pre dir="ltr"><code>{[
+              "curl -X POST https://nox.bmg-inc.web.id/api/v1/ai/chatgpt \\",
+              '  -H "Authorization: Bearer nox_YOUR_API_KEY" \\',
+              '  -H "Content-Type: application/json" \\',
+              '  -d \'{"message":"Hello, Nox!"}\'',
+            ].join("\\n")}</code></pre>>
             <div className="public-code-bottom"><span><i/> يتطلب مفتاح API صالحًا</span><Link href="/documentation">تفاصيل الطلب <Icon name="arrow" size={13}/></Link></div>
           </div>
           <div className="public-code-note"><span><Icon name="lock" size={16}/></span><div><b>مفتاح واحد لإدارة الوصول</b><small>أنشئ مفتاحك من حسابك واستخدمه في طلباتك الخارجية.</small></div></div>
