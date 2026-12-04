@@ -43,8 +43,8 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
 const services = [
   { name: "ChatGPT", subtitle: "ذكاء اصطناعي للمحادثة", group: "توليد النصوص", description: "ردود محادثة تعتمد على الجلسات عبر بوابة Nox.", endpoint: "/api/v1/ai/chatgpt", logo: "chatgpt", tone: "chatgpt" },
   { name: "GPTFree", subtitle: "توليد النصوص", group: "توليد النصوص", description: "ردود نصية مع إمكانية الاحتفاظ بسجل المحادثة.", endpoint: "/api/v1/ai/gptfree", logo: "chatgpt", tone: "chatgpt" },
-  { name: "Gemini", subtitle: "ذكاء اصطناعي متعدد الوسائط", group: "توليد النصوص", description: "توليد النصوص through the Gemini service interface.", endpoint: "/api/v1/ai/gemini", logo: "gemini", tone: "gemini" },
-  { name: "Star X", subtitle: "توليد الصور & editing", group: "أدوات الصور", description: "أنشئ الصور وعدّل المشاهد وغيّر الخلفيات وحسّن الإضاءة.", endpoint: "/api/v1/ai/star-x", logo: "starx", tone: "starx" },
+  { name: "Gemini", subtitle: "ذكاء اصطناعي متعدد الوسائط", group: "توليد النصوص", description: "توليد النصوص عبر واجهة خدمة Gemini.", endpoint: "/api/v1/ai/gemini", logo: "gemini", tone: "gemini" },
+  { name: "Star X", subtitle: "إنشاء الصور وتعديلها", group: "أدوات الصور", description: "أنشئ الصور وعدّل المشاهد وغيّر الخلفيات وحسّن الإضاءة.", endpoint: "/api/v1/ai/star-x", logo: "starx", tone: "starx" },
   { name: "Vision", subtitle: "فهم الصور", group: "تحليل الصور", description: "حلّل الصور المرسلة وأعد النتيجة في صورة نصية.", endpoint: "/api/v1/ai/image-analysis-tool", logo: "starx", tone: "vision" },
 ];
 
@@ -194,7 +194,7 @@ export default async function HomePage() {
               <a className="footer-support" href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer"><Icon name="message" size={14} /> تواصل مع الدعم <Icon name="arrow" size={13} /></a>
             </div>
             <div className="footer-column"><h4>المنصة</h4><a href="#">الرئيسية</a><Link href="/models">دليل الخدمات</Link><Link href="/documentation">دورة معالجة الطلب</Link><Link href="/status">حالة النظام</Link></div>
-            <div className="footer-column"><h4>المطوّرون</h4><Link href="/documentation">توثيق API</Link><a href="/api/openapi.json">مخطط OpenAPI</a><Link href="/models">نقاط النهاية المتاحة</Link></div>
+            <div className="footer-column"><h4>المطوّرون</h4><Link href="/documentation">توثيق API</Link><Link href="/api/openapi.json">مخطط OpenAPI</Link><Link href="/models">نقاط النهاية المتاحة</Link></div>
             <div className="footer-column"><h4>ملاحظات</h4><span>تتطلب الطلبات الخارجية مفتاح Nox API صالحًا.</span><span>قد يعتمد توفر الخدمات على المزوّدين الخارجيين.</span><span>تحقق من نقطة الحالة لمعرفة وضع البوابة الحالي.</span></div>
             <div className="footer-bottom"><span>© 2026 Bmg, Inc. جميع الحقوق محفوظة.</span><span>نيكسس أوف إكسبيرينس <i /> Nox API المنصة</span></div>
           </footer>
