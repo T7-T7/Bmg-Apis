@@ -915,3 +915,30 @@ a:focus-visible,.nav-link:focus-visible,.service-open:focus-visible,.card-action
 .login-back span{display:inline-block}
 .login-footer{direction:rtl}
 @media(max-width:800px){.login-layout{grid-template-columns:minmax(0,1fr)}.login-intro{text-align:right}}
+
+
+/* RTL visual composition: keep decorative artwork on the left of Arabic copy. */
+.welcome-feature{direction:rtl}
+.nox-visual{left:4%;right:auto}
+.welcome-feature:after{right:auto;left:0;transform:translate(-14%,-50%)}
+.feature-watermark{right:auto;left:14px}
+.visual-node-a{left:auto;right:38px}
+.visual-node-b{right:auto;left:34px}
+.visual-node-c{left:auto;right:35px}
+.visual-node-d{right:auto;left:43px}
+.mix-visual-row{direction:ltr}
+.mix-chart{direction:rtl}
+.feature-link svg,.card-action svg,.service-open svg,.text-link svg,.quickstart-link svg{transform:scaleX(-1)}
+.help-card{direction:rtl;text-align:right}
+.help-card a{direction:rtl;letter-spacing:0}
+@media(max-width:850px){
+ .nox-visual{left:3%;right:auto}
+}
+@media(max-width:620px){
+ .nox-visual{left:-35px;right:auto}
+ .welcome-feature:after{left:-10%;right:auto}
+ .feature-watermark{left:10px;right:auto}
+}
+@media(max-width:360px){
+ .nox-visual{left:-65px;right:auto}
+}
