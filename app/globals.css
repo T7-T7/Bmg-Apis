@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&family=Geist:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 :root{color-scheme:light;--color-bg:#F4F6F5;--color-surface:#FFFFFF;--color-elevated:#E9EDEB;--color-text:#202624;--color-muted:#68736E;--color-subtle:#89938E;--color-border:#DCE3DF;--color-border-soft:#E9EEEB;--brand-lime:#A3E635;--brand-lime-strong:#5D861B;--success:#15803D;--warning:#B7791F;--danger:#DC3D3D;--info:#2563EB;--neutral:#64716B;--bg:var(--color-bg);--paper:var(--color-surface);--surface:var(--color-surface);--surface-2:var(--color-elevated);--ink:var(--color-text);--muted:var(--color-muted);--dim:var(--color-subtle);--line:var(--color-border);--line-soft:var(--color-border-soft);--accent:var(--brand-lime);--accent-dark:var(--brand-lime-strong);--lime:var(--brand-lime);--green:var(--success);--red:var(--danger);--success-bg:#EAF5E9;--success-ink:#246B36;--success-line:#CDE5CE;--warning-bg:#FFF5DF;--warning-ink:#81550E;--warning-line:#F0D9A8;--danger-bg:#FCEBE8;--danger-ink:#9B2929;--danger-line:#F0C9C2;--nav-active-bg:#E8F0E3;--nav-active-line:#D5E4CA;--radius:10px;--radius-control:9px;--focus-ring:0 0 0 3px rgba(163,230,53,.28);--shadow-soft:0 8px 24px rgba(20,35,27,.06)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -1071,8 +1071,6 @@ tr:hover td{background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
    NOXUS CLOUD — complete visual identity
    Based on the supplied Noxus Cloud HTML reference.
    ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 :root{
  color-scheme:dark;
  --bg:#020D0A;--paper:#041711;--surface:#041711;--surface-2:#06251A;

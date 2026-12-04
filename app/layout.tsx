@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: { default: siteTitle, template: "%s | Nox" },
   description: siteDescription,
   applicationName: "Noxus Cloud",
+  icons: { icon: "/noxus-cloud.svg", shortcut: "/noxus-cloud.svg", apple: "/noxus-cloud.svg" },
   openGraph: {
     title: siteTitle,
     description: siteDescription,
