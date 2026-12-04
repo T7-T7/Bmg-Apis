@@ -43,6 +43,7 @@ const navigation: { href: string; label: string; symbol: string }[] = [
 ];
 
 function PageSidebar({ active }: { active: PageKey }) {
+  const activeHref = `/${active}`;
   return (
     <>
       <input className="sidebar-toggle portal-sidebar-toggle" type="checkbox" id="portal-sidebar-toggle" aria-label="Toggle page navigation" />
@@ -56,7 +57,7 @@ function PageSidebar({ active }: { active: PageKey }) {
         <div className="workspace-switch"><span className="workspace-avatar">N</span><span className="workspace-copy"><strong>Nox Console</strong><small>Developer workspace</small></span><span className="workspace-chevron">⌄</span></div>
         <nav className="side-nav" aria-label="Page navigation">
           <span className="nav-caption">PAGES</span>
-          {navigation.map((item) => <Link key={item.href} className={item.href === (active === "keys" ? "/keys" : active === "models" ? "/models" : active === "playground" ? "/playground" : active === "usage" ? "/usage" : active === "upgrade" ? "/upgrade" : active === "documentation" ? "/documentation" : active === "status" ? "/status" : active === "chat" ? "/chat" : "/settings") ? "nav-link active" : "nav-link"} href={item.href}><span className="portal-nav-symbol">{item.symbol}</span><span>{item.label}</span>{item.href === (active === "keys" ? "/keys" : active === "models" ? "/models" : active === "playground" ? "/playground" : active === "usage" ? "/usage" : active === "upgrade" ? "/upgrade" : active === "documentation" ? "/documentation" : active === "status" ? "/status" : "/settings") && <span className="active-dot" />}</Link>)}
+          {navigation.map((item) => <Link key={item.href} className={item.href === activeHref ? "nav-link active" : "nav-link"} href={item.href}><span className="portal-nav-symbol">{item.symbol}</span><span>{item.label}</span>{item.href === activeHref && <span className="active-dot" />}</Link>)}
         </nav>
         <div className="sidebar-bottom">
           <div className="help-card"><div className="help-art"><span className="help-orb orb-a" /><span className="help-orb orb-b" /><span className="help-symbol">?</span></div><strong>Need a hand?</strong><p>Find guides or talk to the Nox support community.</p><a href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer">CONTACT SUPPORT →</a></div>
