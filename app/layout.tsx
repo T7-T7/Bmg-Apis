@@ -8,7 +8,7 @@ const siteDescription =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: siteTitle, template: "%s | Nox" },
+  title: { default: siteTitle, template: "%s | Noxus Cloud" },
   description: siteDescription,
   applicationName: "Noxus Cloud",
   icons: { icon: "/noxus-cloud.svg", shortcut: "/noxus-cloud.svg", apple: "/noxus-cloud.svg" },
