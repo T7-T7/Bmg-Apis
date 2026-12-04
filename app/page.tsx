@@ -56,7 +56,8 @@ export default function HomePage() {
     <div className="nox-shell">
       <aside className="sidebar">
         <Link className="brand" href="/" aria-label="Nox dashboard">
-          <Image src={noxLogo} alt="Nox" width={166} height={54} priority />
+          <Image src={noxLogo} alt="Nox" width={105} height={42} priority />
+          <span className="brand-name">Nox<small>API PLATFORM</small></span>
         </Link>
         <div className="workspace-label">WORKSPACE</div>
         <div className="workspace-switch"><span className="workspace-avatar">N</span><span className="workspace-copy"><strong>Nox Console</strong><small>Developer workspace</small></span><span className="workspace-chevron">⌄</span></div>
@@ -145,7 +146,10 @@ export default function HomePage() {
             <article className="quickstart-panel"><div className="panel-heading"><span className="panel-icon"><Icon name="zap" /></span><div><span className="eyebrow">INTEGRATION GUIDE</span><h3>Connect your application to Nox</h3></div></div><div className="steps-row"><div className="step"><span>01</span><div><strong>Select an endpoint</strong><small>Choose the service that fits your use case.</small></div></div><div className="step"><span>02</span><div><strong>Authorize the request</strong><small>Use a valid Nox API key on external calls.</small></div></div><div className="step"><span>03</span><div><strong>Read the response</strong><small>Follow the request and response schema.</small></div></div></div><Link className="quickstart-link" href="/docs.md">Open developer documentation <Icon name="arrow" size={14} /></Link></article>
             <article className="system-panel"><div className="card-heading"><div><span className="eyebrow">PLATFORM CHECK</span><h3>System health</h3></div><span className={online ? "health-icon" : "health-icon offline"}><Icon name={online ? "check" : "activity"} /></span></div><div className="health-state"><span className={online ? "health-dot" : "health-dot offline"} />{online ? "Gateway responding" : "Status not confirmed"}</div><p>Current response from the Nox health endpoint. This check does not imply that every upstream service is available.</p><div className="health-detail"><span>HEALTH ENDPOINT</span><code>/api/health</code></div><Link href="/api/health" className="card-action">Inspect health response <Icon name="arrow" size={14} /></Link></article>
           </section>
-          <footer className="page-footer"><span>© 2026 Bmg, Inc.</span><span>NEXUS OF XPERIENCE <i /> NOX APIS</span></footer>
+          <footer className="page-footer">
+            <div className="footer-brand"><Image src={noxLogo} alt="Nox" width={34} height={34} /><span><strong>Nox</strong><small>NEXUS OF XPERIENCE · API PLATFORM</small></span></div>
+            <span className="footer-copyright">© 2026 Bmg, Inc.</span>
+          </footer>
         </div>
       </main>
     </div>
