@@ -11,7 +11,9 @@ test("Nox Core owns request-scoped Supabase RPC client configuration", () => {
     "export type ManagedSupabaseRpc",
     "export function createManagedSupabaseRpc()",
     "process.env.NEXT_PUBLIC_SUPABASE_URL",
-    "process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY",
+    "process.env.SUPABASE_SECRET_KEY",
+    'key.startsWith("sb_secret_")',
+    "!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY",
     "persistSession: false",
     "autoRefreshToken: false",
     "client.rpc(procedure, args as never)",
@@ -32,6 +34,7 @@ test("each AI route obtains its shared RPC transport through Nox access manager"
     "../app/api/v1/ai/gemini/route.ts",
     "../app/api/v1/ai/gptfree/route.ts",
     "../app/api/v1/ai/star-x/route.ts",
+    "../app/api/v1/ai/image-analysis-tool/route.ts",
   ];
 
   for (const path of routes) {
