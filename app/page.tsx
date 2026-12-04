@@ -36,11 +36,11 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
 }
 
 const services = [
-  { name: "ChatGPT", subtitle: "Conversational AI", group: "TEXT GENERATION", description: "Session-based chat responses through the Nox gateway.", endpoint: "/api/v1/ai/chatgpt", logo: "chatgpt", tone: "chatgpt" },
-  { name: "GPTFree", subtitle: "Text generation", group: "TEXT GENERATION", description: "Text responses with optional conversation history.", endpoint: "/api/v1/ai/gptfree", logo: "chatgpt", tone: "chatgpt" },
-  { name: "Gemini", subtitle: "Multimodal AI", group: "TEXT GENERATION", description: "Text generation through the Gemini service interface.", endpoint: "/api/v1/ai/gemini", logo: "gemini", tone: "gemini" },
-  { name: "Star X", subtitle: "Image generation & editing", group: "IMAGE TOOLS", description: "Generate images, edit scenes, change backgrounds, and improve lighting.", endpoint: "/api/v1/ai/star-x", logo: "starx", tone: "starx" },
-  { name: "Vision", subtitle: "Image understanding", group: "IMAGE ANALYSIS", description: "Analyze submitted images and return a text result.", endpoint: "/api/v1/ai/image-analysis-tool", logo: "starx", tone: "vision" },
+  { name: "ChatGPT", subtitle: "ذكاء اصطناعي للمحادثة", group: "توليد النصوص", description: "ردود محادثة تعتمد على الجلسات عبر بوابة Nox.", endpoint: "/api/v1/ai/chatgpt", logo: "chatgpt", tone: "chatgpt" },
+  { name: "GPTFree", subtitle: "توليد النصوص", group: "توليد النصوص", description: "ردود نصية مع إمكانية الاحتفاظ بسجل المحادثة.", endpoint: "/api/v1/ai/gptfree", logo: "chatgpt", tone: "chatgpt" },
+  { name: "Gemini", subtitle: "ذكاء اصطناعي متعدد الوسائط", group: "توليد النصوص", description: "توليد النصوص through the Gemini service interface.", endpoint: "/api/v1/ai/gemini", logo: "gemini", tone: "gemini" },
+  { name: "Star X", subtitle: "توليد الصور & editing", group: "أدوات الصور", description: "أنشئ الصور وعدّل المشاهد وغيّر الخلفيات وحسّن الإضاءة.", endpoint: "/api/v1/ai/star-x", logo: "starx", tone: "starx" },
+  { name: "Vision", subtitle: "فهم الصور", group: "تحليل الصور", description: "حلّل الصور المرسلة وأعد النتيجة في صورة نصية.", endpoint: "/api/v1/ai/image-analysis-tool", logo: "starx", tone: "vision" },
 ];
 
 function ServiceLogo({ type }: { type: string }) {
@@ -56,35 +56,23 @@ export default function HomePage() {
     <div className="nox-shell">
       <input className="sidebar-toggle" type="checkbox" id="mobile-sidebar-toggle" aria-label="Toggle navigation" />
       <aside className="sidebar">
-        <label className="sidebar-close" htmlFor="mobile-sidebar-toggle" aria-label="Close navigation">×</label>
-        <Link className="brand" href="/" aria-label="Nox dashboard">
+        <label className="sidebar-close" htmlFor="mobile-sidebar-toggle" aria-label="إغلاق القائمة">×</label>
+        <Link className="brand" href="/" aria-label="Nox الرئيسية">
           <Image src={noxLogo} alt="Nox" width={105} height={42} priority />
-          <span className="brand-name">Nox<small>API PLATFORM</small></span>
+          <span className="brand-name">Nox<small>منصة API</small></span>
         </Link>
-        <div className="workspace-label">WORKSPACE</div>
-        <div className="workspace-switch"><span className="workspace-avatar">N</span><span className="workspace-copy"><strong>Nox Console</strong><small>Developer workspace</small></span><span className="workspace-chevron">⌄</span></div>
         <nav className="side-nav" aria-label="التنقل بين الصفحات">
-          <span className="nav-caption">PAGES</span>
-          <Link className="nav-link active" href="/"><Icon name="grid" /><span>Dashboard</span><span className="active-dot" /></Link>
-          <Link className="nav-link" href="/keys"><Icon name="shield" /><span>API keys</span></Link>
-          <Link className="nav-link" href="/models"><Icon name="layers" /><span>Models &amp; services</span></Link>
-          <Link className="nav-link" href="/playground"><Icon name="terminal" /><span>Playground</span></Link>
-          <Link className="nav-link" href="/usage"><Icon name="activity" /><span>Usage &amp; limits</span></Link>
-          <Link className="nav-link" href="/upgrade"><Icon name="zap" /><span>Plans &amp; upgrade</span></Link>
-          <Link className="nav-link" href="/documentation"><Icon name="book" /><span>Documentation</span></Link>
-          <Link className="nav-link" href="/status"><Icon name="check" /><span>System status</span></Link>
-          <Link className="nav-link" href="/settings"><Icon name="lock" /><span>Settings</span></Link>
-          <Link className="nav-link" href="/chat"><Icon name="message" /><span>Nox chat</span></Link>
+          <Link className="nav-link active" href="/"><Icon name="grid" /><span>الرئيسية</span><span className="active-dot" /></Link>
+          <Link className="nav-link" href="/keys"><Icon name="shield" /><span>مفاتيح API</span></Link>
+          <Link className="nav-link" href="/models"><Icon name="layers" /><span>النماذج والخدمات</span></Link>
+          <Link className="nav-link" href="/playground"><Icon name="terminal" /><span>ساحة التجربة</span></Link>
+          <Link className="nav-link" href="/usage"><Icon name="activity" /><span>الاستخدام والحدود</span></Link>
+          <Link className="nav-link" href="/upgrade"><Icon name="zap" /><span>الخطط والترقية</span></Link>
+          <Link className="nav-link" href="/documentation"><Icon name="book" /><span>التوثيق</span></Link>
+          <Link className="nav-link" href="/status"><Icon name="check" /><span>حالة النظام</span></Link>
+          <Link className="nav-link" href="/settings"><Icon name="lock" /><span>الإعدادات</span></Link>
+          <Link className="nav-link" href="/chat"><Icon name="message" /><span>محادثة Nox</span></Link>
         </nav>
-        <div className="sidebar-bottom">
-          <div className="help-card">
-            <div className="help-art"><span className="help-orb orb-a" /><span className="help-orb orb-b" /><span className="help-symbol"><Icon name="message" size={19} /></span></div>
-            <strong>Need a hand?</strong><p>Find guides or talk to the Nox support community.</p>
-            <a href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer">CONTACT SUPPORT <Icon name="arrow" size={13} /></a>
-          </div>
-          <div className="sidebar-footer"><span className={online ? "status-pip" : "status-pip offline"} />{online ? "All systems operational" : "Health check unavailable"}</div>
-          <div className="sidebar-copyright">© 2026 Bmg, Inc.</div>
-        </div>
       </aside>
       <label className="sidebar-backdrop" htmlFor="mobile-sidebar-toggle" aria-label="Close navigation" />
 
@@ -92,82 +80,82 @@ export default function HomePage() {
         <header className="topbar">
           <div className="topbar-leading">
             <label className="sidebar-open" htmlFor="mobile-sidebar-toggle" aria-label="Open navigation"><span /><span /><span /></label>
-            <div className="breadcrumbs"><span>Workspace</span><b>/</b><strong>Dashboard overview</strong></div>
+            <div className="breadcrumbs"><span>مساحة العمل</span><b>/</b><strong>الرئيسية overview</strong></div>
           </div>
-          <div className="topbar-actions"><span className="environment"><i /> PRODUCTION</span><span className="topbar-divider" /><span className="topbar-label">Nox API Platform</span><Link href="/login" className="user-avatar" aria-label="تسجيل الدخول">د</Link></div>
+          <div className="topbar-actions"><span className="environment"><i /> الإنتاج</span><span className="topbar-divider" /><span className="topbar-label">منصة Nox API</span><Link href="/login" className="user-avatar" aria-label="تسجيل الدخول">د</Link></div>
         </header>
 
         <div className="page-content">
           <section className="welcome-row">
-            <div><div className="eyebrow"><span className="eyebrow-line" /> NEXUS OF XPERIENCE</div><h1>Workspace overview</h1><p className="welcome-subtitle">A unified view of your API services, request flow, and platform status.</p></div>
-            <div className="welcome-meta"><span className="meta-live"><i /> LIVE GATEWAY</span><span>API VERSION <b>v1</b></span></div>
+            <div><div className="eyebrow"><span className="eyebrow-line" /> نيكسس أوف إكسبيرينس</div><h1>مساحة العمل overview</h1><p className="welcome-subtitle">نظرة موحّدة على خدمات API ومسار الطلبات وحالة المنصة.</p></div>
+            <div className="welcome-meta"><span className="meta-live"><i /> البوابة مباشرة</span><span>إصدار API <b>v1</b></span></div>
           </section>
 
           <section className="metric-grid" aria-label="Platform overview">
-            <article className="metric-card metric-status"><div className="metric-top"><span>GATEWAY STATUS</span><span className="metric-icon"><Icon name="activity" /></span></div><div className="metric-main">{online ? "Operational" : "Unconfirmed"}<span className={online ? "metric-indicator" : "metric-indicator offline"} /></div><div className="metric-foot">{online ? "Health endpoint is responding" : "Health endpoint did not report online"}</div></article>
-            <article className="metric-card"><div className="metric-top"><span>AVAILABLE SERVICES</span><span className="metric-icon"><Icon name="layers" /></span></div><div className="metric-main">05</div><div className="metric-foot">Published API service interfaces</div></article>
-            <article className="metric-card"><div className="metric-top"><span>API NAMESPACE</span><span className="metric-icon"><Icon name="code" /></span></div><div className="metric-main">v1</div><div className="metric-foot">Unified endpoint namespace</div></article>
-            <article className="metric-card"><div className="metric-top"><span>REQUEST AUTH</span><span className="metric-icon"><Icon name="lock" /></span></div><div className="metric-main metric-auth">Bearer <span>API Key</span></div><div className="metric-foot">For external API requests</div></article>
+            <article className="metric-card metric-status"><div className="metric-top"><span>حالة البوابة</span><span className="metric-icon"><Icon name="activity" /></span></div><div className="metric-main">{online ? "تعمل" : "غير مؤكدة"}<span className={online ? "metric-indicator" : "metric-indicator offline"} /></div><div className="metric-foot">{online ? "نقطة فحص الحالة تستجيب" : "لم تؤكد نقطة فحص الحالة أنها تعمل"}</div></article>
+            <article className="metric-card"><div className="metric-top"><span>الخدمات المتاحة</span><span className="metric-icon"><Icon name="layers" /></span></div><div className="metric-main">05</div><div className="metric-foot">واجهات الخدمات المنشورة</div></article>
+            <article className="metric-card"><div className="metric-top"><span>نطاق API</span><span className="metric-icon"><Icon name="code" /></span></div><div className="metric-main">v1</div><div className="metric-foot">نطاق موحّد لنقاط النهاية</div></article>
+            <article className="metric-card"><div className="metric-top"><span>مصادقة الطلب</span><span className="metric-icon"><Icon name="lock" /></span></div><div className="metric-main metric-auth">Bearer <span>API Key</span></div><div className="metric-foot">للطلبات الخارجية عبر API</div></article>
           </section>
 
           <section className="feature-grid">
             <article className="feature-card welcome-feature">
-              <div className="feature-copy"><div className="feature-kicker"><span /> ONE GATEWAY · MULTIPLE CAPABILITIES</div><h2>Your services.<br /><em>One Nox gateway.</em></h2><p>Connect your application to the Nox API layer. Authentication, access control, usage limits, and request orchestration are managed through one consistent interface.</p><div className="hero-points"><span><Icon name="shield" size={14} /> Managed authorization</span><span><Icon name="zap" size={14} /> Unified requests</span></div><Link href="/documentation" className="feature-link">Explore API documentation <Icon name="arrow" size={15} /></Link></div>
-              <div className="nox-visual" aria-hidden="true"><div className="visual-ring ring-one" /><div className="visual-ring ring-two" /><div className="visual-ring ring-three" /><div className="visual-core"><span className="core-mark"><i /><i /><i /><i /></span><b>NOX</b><small>API GATEWAY</small></div><span className="visual-node visual-node-a"><Icon name="message" size={16} /></span><span className="visual-node visual-node-b"><Icon name="image" size={16} /></span><span className="visual-node visual-node-c"><Icon name="eye" size={16} /></span><span className="visual-node visual-node-d"><Icon name="layers" size={16} /></span><span className="visual-caption">ONE CONNECTED PLATFORM</span></div>
+              <div className="feature-copy"><div className="feature-kicker"><span /> بوابة واحدة · إمكانات متعددة</div><h2>خدماتك.<br /><em>عبر بوابة Nox واحدة.</em></h2><p>اربط تطبيقك بطبقة Nox API. تتم إدارة المصادقة والتحكم في الوصول وحدود الاستخدام وتنسيق الطلبات من خلال واجهة موحّدة.</p><div className="hero-points"><span><Icon name="shield" size={14} /> مصادقة مُدارة</span><span><Icon name="zap" size={14} /> طلبات موحّدة</span></div><Link href="/documentation" className="feature-link">استكشف توثيق API <Icon name="arrow" size={15} /></Link></div>
+              <div className="nox-visual" aria-hidden="true"><div className="visual-ring ring-one" /><div className="visual-ring ring-two" /><div className="visual-ring ring-three" /><div className="visual-core"><span className="core-mark"><i /><i /><i /><i /></span><b>NOX</b><small>API البوابة</small></div><span className="visual-node visual-node-a"><Icon name="message" size={16} /></span><span className="visual-node visual-node-b"><Icon name="image" size={16} /></span><span className="visual-node visual-node-c"><Icon name="eye" size={16} /></span><span className="visual-node visual-node-d"><Icon name="layers" size={16} /></span><span className="visual-caption">منصة مترابطة واحدة</span></div>
               <span className="feature-watermark">NOX / 01</span>
             </article>
             <article className="distribution-card">
-              <div className="card-heading"><div><span className="eyebrow">SERVICE CATALOG</span><h3>Service composition</h3></div><span className="heading-icon"><Icon name="layers" /></span></div>
+              <div className="card-heading"><div><span className="eyebrow">دليل الخدمات</span><h3>توزيع الخدمات</h3></div><span className="heading-icon"><Icon name="layers" /></span></div>
               <div className="mix-visual-row">
-                <div className="mix-donut" role="img" aria-label="Five available service interfaces"><div><strong>05</strong><span>ENDPOINTS</span></div></div>
+                <div className="mix-donut" role="img" aria-label="Five available service interfaces"><div><strong>05</strong><span>نقاط نهاية</span></div></div>
                 <div className="mix-chart">
-                  <div className="mix-row"><div><span><i className="legend-dot text-dot" />Text services</span><b>03</b></div><span className="mix-track"><i className="mix-text" /></span></div>
-                  <div className="mix-row"><div><span><i className="legend-dot image-dot" />Image generation</span><b>01</b></div><span className="mix-track"><i className="mix-image" /></span></div>
-                  <div className="mix-row"><div><span><i className="legend-dot vision-dot" />Image analysis</span><b>01</b></div><span className="mix-track"><i className="mix-vision" /></span></div>
+                  <div className="mix-row"><div><span><i className="legend-dot text-dot" />خدمات نصية</span><b>03</b></div><span className="mix-track"><i className="mix-text" /></span></div>
+                  <div className="mix-row"><div><span><i className="legend-dot image-dot" />توليد الصور</span><b>01</b></div><span className="mix-track"><i className="mix-image" /></span></div>
+                  <div className="mix-row"><div><span><i className="legend-dot vision-dot" />تحليل الصور</span><b>01</b></div><span className="mix-track"><i className="mix-vision" /></span></div>
                 </div>
               </div>
-              <a href="/models" className="card-action">Explore service catalog <Icon name="arrow" size={14} /></a>
+              <a href="/models" className="card-action">استكشف دليل الخدمات <Icon name="arrow" size={14} /></a>
             </article>
           </section>
 
-          <section className="section-heading" id="services"><div><div className="eyebrow">AVAILABLE THROUGH NOX</div><h2>Service catalog</h2><p>Each service is exposed through its own documented Nox endpoint.</p></div><Link className="text-link" href="/documentation">Full API reference <Icon name="arrow" size={14} /></Link></section>
+          <section className="section-heading" id="services"><div><div className="eyebrow">متاحة عبر Nox</div><h2>دليل الخدمات</h2><p>تتوفر كل خدمة عبر نقطة نهاية موثّقة خاصة بها في Nox.</p></div><Link className="text-link" href="/documentation">مرجع API الكامل <Icon name="arrow" size={14} /></Link></section>
           <section className="services-grid">
             {services.map((service, index) => <article className="service-card" key={service.name}>
               <div className="service-card-head"><ServiceLogo type={service.logo} /><span className="service-number">0{index + 1} <i /></span></div>
               <div className="service-group">{service.group}</div><h3>{service.name}</h3><div className="service-subtitle">{service.subtitle}</div><p>{service.description}</p>
               <div className="endpoint-line"><code>{service.endpoint}</code></div>
-              <Link className="service-open" href="/documentation">API reference <Icon name="arrow" size={14} /></Link>
+              <Link className="service-open" href="/documentation">مرجع API <Icon name="arrow" size={14} /></Link>
             </article>)}
           </section>
 
-          <section className="section-heading flow-heading" id="request-flow"><div><div className="eyebrow">HOW THE PLATFORM WORKS</div><h2>One request. A managed lifecycle.</h2><p>Every external request passes through the Nox gateway before service execution.</p></div></section>
+          <section className="section-heading flow-heading" id="request-flow"><div><div className="eyebrow">كيف تعمل المنصة</div><h2>طلب واحد. ودورة معالجة مُدارة.</h2><p>يمر كل طلب خارجي عبر بوابة Nox قبل تنفيذ الخدمة.</p></div></section>
           <section className="request-flow" aria-label="Nox request lifecycle">
-            <div className="flow-step"><span className="flow-icon"><Icon name="terminal" size={20} /></span><small>01 · CLIENT</small><strong>Your application</strong><p>Sends a request to a Nox endpoint.</p></div>
+            <div className="flow-step"><span className="flow-icon"><Icon name="terminal" size={20} /></span><small>01 · العميل</small><strong>تطبيقك</strong><p>يرسل طلبًا إلى نقطة نهاية في Nox.</p></div>
             <span className="flow-connector"><i /></span>
-            <div className="flow-step flow-step-active"><span className="flow-icon"><Icon name="route" size={20} /></span><small>02 · GATEWAY</small><strong>Nox API layer</strong><p>Receives and routes the incoming request.</p></div>
+            <div className="flow-step flow-step-active"><span className="flow-icon"><Icon name="route" size={20} /></span><small>02 · البوابة</small><strong>طبقة Nox API</strong><p>تستقبل الطلب الوارد وتوجّهه.</p></div>
             <span className="flow-connector"><i /></span>
-            <div className="flow-step"><span className="flow-icon"><Icon name="shield" size={20} /></span><small>03 · CONTROL</small><strong>Access &amp; usage</strong><p>Applies authorization and usage controls.</p></div>
+            <div className="flow-step"><span className="flow-icon"><Icon name="shield" size={20} /></span><small>03 · التحكم</small><strong>Access &amp; usage</strong><p>تطبّق قواعد المصادقة والتحكم في الاستخدام.</p></div>
             <span className="flow-connector"><i /></span>
-            <div className="flow-step"><span className="flow-icon"><Icon name="cpu" size={20} /></span><small>04 · EXECUTION</small><strong>Service runtime</strong><p>Coordinates execution and returns the result.</p></div>
+            <div className="flow-step"><span className="flow-icon"><Icon name="cpu" size={20} /></span><small>04 · التنفيذ</small><strong>بيئة تشغيل الخدمة</strong><p>تنسّق التنفيذ وتعيد النتيجة.</p></div>
           </section>
 
           <section className="bottom-grid">
-            <article className="quickstart-panel"><div className="panel-heading"><span className="panel-icon"><Icon name="zap" /></span><div><span className="eyebrow">INTEGRATION GUIDE</span><h3>Connect your application to Nox</h3></div></div><div className="steps-row"><div className="step"><span>01</span><div><strong>Select an endpoint</strong><small>Choose the service that fits your use case.</small></div></div><div className="step"><span>02</span><div><strong>Authorize the request</strong><small>Use a valid Nox API key on external calls.</small></div></div><div className="step"><span>03</span><div><strong>Read the response</strong><small>Follow the request and response schema.</small></div></div></div><Link className="quickstart-link" href="/documentation">Open developer documentation <Icon name="arrow" size={14} /></Link></article>
-            <article className="system-panel"><div className="card-heading"><div><span className="eyebrow">PLATFORM CHECK</span><h3>System health</h3></div><span className={online ? "health-icon" : "health-icon offline"}><Icon name={online ? "check" : "activity"} /></span></div><div className="health-state"><span className={online ? "health-dot" : "health-dot offline"} />{online ? "Gateway responding" : "Status not confirmed"}</div><p>Current response from the Nox health endpoint. This check does not imply that every upstream service is available.</p><div className="health-detail"><span>HEALTH ENDPOINT</span><code>/api/health</code></div><Link href="/api/health" className="card-action">Inspect health response <Icon name="arrow" size={14} /></Link></article>
+            <article className="quickstart-panel"><div className="panel-heading"><span className="panel-icon"><Icon name="zap" /></span><div><span className="eyebrow">دليل الربط</span><h3>اربط تطبيقك بمنصة Nox</h3></div></div><div className="steps-row"><div className="step"><span>01</span><div><strong>اختر نقطة النهاية</strong><small>اختر الخدمة المناسبة لاستخدامك.</small></div></div><div className="step"><span>02</span><div><strong>صادِق على الطلب</strong><small>استخدم مفتاح Nox API صالحًا في الطلبات الخارجية.</small></div></div><div className="step"><span>03</span><div><strong>اقرأ الاستجابة</strong><small>اتبع بنية الطلب والاستجابة.</small></div></div></div><Link className="quickstart-link" href="/documentation">افتح توثيق المطوّرين <Icon name="arrow" size={14} /></Link></article>
+            <article className="system-panel"><div className="card-heading"><div><span className="eyebrow">فحص المنصة</span><h3>حالة النظام</h3></div><span className={online ? "health-icon" : "health-icon offline"}><Icon name={online ? "check" : "activity"} /></span></div><div className="health-state"><span className={online ? "health-dot" : "health-dot offline"} />{online ? "البوابة تستجيب" : "لم يتم تأكيد الحالة"}</div><p>الاستجابة الحالية من نقطة فحص Nox. ولا يعني ذلك أن جميع الخدمات المزوّدة متاحة.</p><div className="health-detail"><span>نقطة فحص الحالة</span><code>/api/health</code></div><Link href="/api/health" className="card-action">عرض استجابة فحص الحالة <Icon name="arrow" size={14} /></Link></article>
           </section>
           <footer className="page-footer">
             <div className="footer-main">
               <div className="footer-brand">
                 <Image src={noxLogo} alt="Nox" width={38} height={38} />
-                <span><strong>Nox</strong><small>NEXUS OF XPERIENCE</small><small>One gateway. Multiple capabilities.</small></span>
+                <span><strong>Nox</strong><small>نيكسس أوف إكسبيرينس</small><small>One gateway. Multiple capabilities.</small></span>
               </div>
-              <p className="footer-description">A unified API gateway for service access, request authorization, usage controls, and execution orchestration.</p>
-              <a className="footer-support" href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer"><Icon name="message" size={14} /> Contact support <Icon name="arrow" size={13} /></a>
+              <p className="footer-description">بوابة API موحّدة للوصول إلى الخدمات ومصادقة الطلبات والتحكم في الاستخدام وتنسيق التنفيذ.</p>
+              <a className="footer-support" href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer"><Icon name="message" size={14} /> تواصل مع الدعم <Icon name="arrow" size={13} /></a>
             </div>
-            <div className="footer-column"><h4>PLATFORM</h4><a href="#">Overview</a><a href="#services">Service catalog</a><a href="#request-flow">Request lifecycle</a><a href="/api/health">System health</a></div>
-            <div className="footer-column"><h4>DEVELOPERS</h4><a href="/documentation">API documentation</a><a href="/api/openapi.json">OpenAPI schema</a><a href="#services">Available endpoints</a></div>
-            <div className="footer-column"><h4>NOTES</h4><span>External requests require a valid Nox API key.</span><span>Service availability may depend on upstream providers.</span><span>Check the health endpoint for current gateway status.</span></div>
-            <div className="footer-bottom"><span>© 2026 Bmg, Inc. All rights reserved.</span><span>NEXUS OF XPERIENCE <i /> NOX API PLATFORM</span></div>
+            <div className="footer-column"><h4>المنصة</h4><a href="#">الرئيسية</a><a href="/models">دليل الخدمات</a><a href="/documentation">دورة معالجة الطلب</a><a href="/api/health">حالة النظام</a></div>
+            <div className="footer-column"><h4>المطوّرون</h4><a href="/documentation">توثيق API</a><a href="/api/openapi.json">مخطط OpenAPI</a><a href="/models">نقاط النهاية المتاحة</a></div>
+            <div className="footer-column"><h4>ملاحظات</h4><span>تتطلب الطلبات الخارجية مفتاح Nox API صالحًا.</span><span>قد يعتمد توفر الخدمات على المزوّدين الخارجيين.</span><span>تحقق من نقطة الحالة لمعرفة وضع البوابة الحالي.</span></div>
+            <div className="footer-bottom"><span>© 2026 Bmg, Inc. جميع الحقوق محفوظة.</span><span>نيكسس أوف إكسبيرينس <i /> NOX API المنصة</span></div>
           </footer>
         </div>
       </main>
