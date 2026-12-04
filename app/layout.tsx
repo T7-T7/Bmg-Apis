@@ -35,11 +35,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#111315",
-  colorScheme: "dark",
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ar" dir="rtl" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:`(()=>{document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";try{localStorage.setItem("nox-theme","dark")}catch{}})()`}} /></head><body>{children}</body></html>;
+  const themeScript = `(()=>{try{const saved=localStorage.getItem("nox-theme");const theme=saved==="light"?"light":"dark";const root=document.documentElement;root.dataset.theme=theme;root.style.colorScheme=theme;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",theme==="dark"?"#111315":"#F4F6F5")}catch{document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark"}})()`;
+  return <html lang="ar" dir="rtl" data-theme="dark" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:themeScript}} /></head><body>{children}</body></html>;
 }
