@@ -895,3 +895,12 @@ a:focus-visible,.nav-link:focus-visible,.service-open:focus-visible,.card-action
 @media(max-width:420px){.login-page{padding:18px 15px}.login-back{font-size:9px}.login-brand img{width:40px;height:40px}.login-brand strong{font-size:16px}.login-layout{padding:42px 0 25px}.login-intro h1{font-size:29px}.login-card{padding:21px}.login-card h2{font-size:22px}}
 /* Mobile navigation drawer follows Arabic reading direction */
 @media(max-width:620px){.sidebar{right:0!important;left:auto!important;transform:translateX(110%);border-right:0!important;border-left:1px solid #304878!important}.sidebar-toggle:checked~.sidebar{transform:translateX(0)}}
+
+
+/* Arabic navigation placement */
+.sidebar{border-right:0;border-left:1px solid var(--line-soft)}
+@media(max-width:620px){
+ .sidebar{right:0!important;left:auto!important;transform:translateX(110%);border-right:0!important;border-left:1px solid #304878!important}
+ .sidebar-toggle:checked~.sidebar{transform:translateX(0)}
+ .main-panel{margin-right:0!important;margin-left:0!important}
+}
