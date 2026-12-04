@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import noxLogo from "../../logo_nox.jpg";
-import PublicSidebar from "@/components/public-sidebar";
+import { NoxSidebar, NoxHeader } from "@/components/nox-navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -46,7 +46,7 @@ export default function LoginPage() {
 
 
   return (
-    <main className="login-page" dir="rtl">\n      <PublicSidebar hideLoginCta />
+    <main className="login-page" dir="rtl">\n      <NoxSidebar />
       <PublicSidebar />\n      <div className="login-glow login-glow-a" />
       <div className="login-glow login-glow-b" />
       <header className="login-header">
