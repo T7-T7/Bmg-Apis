@@ -147,7 +147,7 @@ export default function HomePage() {
             <div className="footer-main">
               <div className="footer-brand">
                 <Image src={noxLogo} alt="Nox" width={38} height={38} />
-                <span><strong>Nox</strong><small>نيكسس أوف إكسبيرينس</small><small>One gateway. Multiple capabilities.</small></span>
+                <span><strong>Nox</strong><small>نيكسس أوف إكسبيرينس</small><small>بوابة واحدة. إمكانات متعددة.</small></span>
               </div>
               <p className="footer-description">بوابة API موحّدة للوصول إلى الخدمات ومصادقة الطلبات والتحكم في الاستخدام وتنسيق التنفيذ.</p>
               <a className="footer-support" href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer"><Icon name="message" size={14} /> تواصل مع الدعم <Icon name="arrow" size={13} /></a>
