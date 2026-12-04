@@ -33,3 +33,14 @@
 @keyframes pulse{0%{opacity:.85;transform:scale(.7)}75%,100%{opacity:0;transform:scale(1.8)}}
 @media(max-width:640px){.panel{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 17px}.copy{max-width:none}.visual{min-height:0}.visualTag{font-size:8px;letter-spacing:.7px}.attribution{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.marker-halo{animation:none}}
+
+
+/* Emerald reference alignment: preserve the geographic visualization, restyle its frame */
+.panel{border-radius:18px;border-color:var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-soft)}
+.panel:before{background:repeating-linear-gradient(0deg,transparent 0 35px,color-mix(in srgb,var(--accent) 5%,transparent) 36px)}
+.eyebrow{color:var(--accent)}.eyebrow:before{background:var(--accent);box-shadow:none}
+.copy h2{color:var(--ink)}.copy p{color:var(--muted)}
+.country strong{color:var(--ink)}.country small,.coordinates,.visualTag{color:var(--muted)}
+.orbit{border-color:color-mix(in srgb,var(--accent) 16%,transparent)}.orbit:after{border-color:color-mix(in srgb,var(--accent) 12%,transparent)}
+.arc{stroke:var(--accent);stroke-opacity:.55}.visualTag i{background:var(--accent)}
+

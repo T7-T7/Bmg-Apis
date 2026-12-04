@@ -11,3 +11,12 @@
 @media(prefers-reduced-motion:reduce){.skeletonMetric i,.skeletonMetric b,.skeletonWide i{animation:none;background:var(--surface-2)}}
 
 :global(:root[data-theme="dark"]) .warning{color:var(--warning-ink);background:var(--warning-bg);border-color:var(--warning-line)}
+
+
+/* Emerald reference alignment: usage cards, controls and charts */
+.header button,.controls button,.plan>div,.stats article,.limits,.section,.warning,.empty,.error,.skeletonMetric,.skeletonWide{border-radius:13px}
+.plan>div,.stats article,.limits,.section{box-shadow:var(--shadow-soft)}
+.controls button.selected{background:var(--nav-active-bg);color:var(--accent);border-color:var(--nav-active-line)}
+.bar i{background:var(--accent);border-radius:99px}.track{border-radius:99px;background:var(--surface-2)}.track i{border-radius:99px}
+.warning{color:var(--warning-ink);background:var(--warning-bg);border-color:var(--warning-line)}
+

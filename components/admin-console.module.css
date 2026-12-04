@@ -96,3 +96,17 @@
 :global(:root[data-theme="dark"]) .error{color:var(--danger-ink);background:var(--danger-bg);border-color:var(--danger-line)}
 :global(:root[data-theme="dark"]) .notice{color:var(--success-ink);background:var(--success-bg);border-color:var(--success-line)}
 :global(:root[data-theme="dark"]) .busy{color:var(--muted);background:var(--surface-2);border-color:var(--line)}
+
+
+/* Emerald reference alignment: admin workspace */
+.headerActions button,.headerActions a,.actions button,.auditRow button,.adminTabs button,.tableWrap,.main input,.main select,.main textarea,.form,.planEditor,.analyticsGrid>section,.error,.notice,.busy{border-radius:12px}
+.adminTabs button.active{background:var(--nav-active-bg);color:var(--accent);border-color:var(--nav-active-line);box-shadow:inset 0 -2px var(--accent)}
+.stats article,.panel,.analyticsGrid>section,.form,.planEditor{box-shadow:var(--shadow-soft)}
+.panel{padding:clamp(15px,2vw,22px)}
+.tableWrap{overflow:auto}.tableWrap table{border-collapse:separate;border-spacing:0}.tableWrap th{background:var(--surface-2)}
+.main input,.main select,.main textarea{min-height:42px}
+.primary{border-radius:11px;background:#36F5A0!important;color:#032116!important;border-color:#36F5A0!important}
+.primary:hover{background:#00E98B!important;color:#032116!important}
+.barRow>div{border-radius:99px;overflow:hidden}.barRow i{border-radius:99px;background:var(--accent)}
+@media(max-width:650px){.headerActions button,.headerActions a,.actions button{min-height:40px}}
+
