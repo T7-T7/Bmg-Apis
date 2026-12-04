@@ -273,14 +273,14 @@ test("usage completion retries transient failures and accepts idempotent RPC ack
   assert.match(manager, /result\.completed !== true/);
   assert.match(manager, /onError\(lastError\)/);
   const accessMigration = read("../supabase/migrations/20261204053954_lock_internal_rpc_and_set_300s_completion.sql");
-  for (const signature of [
-    "bmg_authorize_api_request(text, text, text, text)",
-    "bmg_authorize_demo_request(text, text, text, text)",
-    "bmg_complete_api_request(bigint, integer, integer, text)",
-  ]) {
-    assert.ok(accessMigration.includes(`from public, anon, authenticated`), signature);
-    assert.ok(accessMigration.includes(`to service_role`), signature);
-  }
+  for (const statement of [
+    "revoke all on function public.bmg_authorize_api_request(text, text, text, text) from public, anon, authenticated;",
+    "grant execute on function public.bmg_authorize_api_request(text, text, text, text) to service_role;",
+    "revoke all on function public.bmg_authorize_demo_request(text, text, text, text) from public, anon, authenticated;",
+    "grant execute on function public.bmg_authorize_demo_request(text, text, text, text) to service_role;",
+    "revoke all on function public.bmg_complete_api_request(bigint, integer, integer, text) from public, anon, authenticated;",
+    "grant execute on function public.bmg_complete_api_request(bigint, integer, integer, text) to service_role;",
+  ]) assert.ok(accessMigration.includes(statement), statement);
   assert.match(migration, /already_completed/);
   assert.match(migration, /status_code is not null/);
 });

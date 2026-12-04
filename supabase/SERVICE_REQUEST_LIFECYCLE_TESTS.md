@@ -12,11 +12,12 @@
 
 - Five service routes are registered and delegate through the Nox Core compatibility adapter.
 - All five route files declare `maxDuration = 300`.
-- During this review, the registry metadata was found to be stale for Gemini, GPTFree, Star X, and Image analysis. It is being aligned to 300 seconds.
+- The registry metadata for all five services now matches the 300-second route ceiling.
 - The Supabase RPC transport uses the server-only `SUPABASE_SECRET_KEY`, not the public anon key.
 - Live Supabase ACL verification confirms that the three internal authorization/completion RPCs are executable by `service_role` only. `bmg_get_public_status()` remains intentionally public.
 - The available Vercel log window contained only OpenAPI GET requests; it did not contain evidence of POST requests to the five AI routes.
-- No live provider POST request was executed in this review. Therefore, external provider success, real quota debit, and end-to-end response correctness remain **not yet verified**.
+- Production HTTP rejection tests were executed against all five routes with no key and with a malformed key. All ten requests returned HTTP 401 before provider execution.
+- The complete provider-success path is still **not yet verified** because it requires a valid test API key and invokes external providers.
 
 ## 1. Service inventory
 
@@ -116,15 +117,15 @@ It runs Node's built-in test runner over `tests/*.test.mjs`.
 
 The existing service-manager tests are source-contract tests. They inspect service registration, route delegation, method/response headers, CORS policy, API-key parsing, authorization manager usage, request body limits, and usage completion delegation. They do **not** make HTTP requests to provider endpoints or prove real provider availability.
 
-This review updates the expected registry timeout metadata and adds source checks for all five route timeout declarations, server-only Supabase key selection, and shared authorization/completion delegation.
+The test suite was executed in an isolated Vercel sandbox after installing dependencies with `npm install --no-audit --no-fund` (the repository does not currently include a lockfile, so `npm ci` cannot run).
 
-**Execution status:** the test files were reviewed and updated, but this environment did not provide a local checkout/runtime to execute `npm run test:security`. Do not treat the source assertions as executed tests.
+**Executed result:** `npm run test:security` — 125 tests passed, 0 failed. The Next.js production build also completed successfully with `npm run build`.
+
+The tests are primarily source-contract/unit tests. They do not prove upstream provider availability or a successful production usage record.
 
 ## 6. Production runtime log evidence
 
-The available Vercel runtime log query covered the latest 30 minutes on the Hobby retention window. It returned two successful GET requests to `/api/openapi.json` on production deployments. It returned no AI route POST requests in that window.
-
-A prior attempt to query 24 hours was rejected because the Hobby plan does not retain runtime logs for that duration. Absence of POST records in the returned 30-minute sample is not proof that the routes are broken or that no requests occurred outside the sample.
+The latest 30-minute Vercel runtime-log query returned five non-AI GET requests (OpenAPI/login/docs) and did not expose the POST probes described below. The HTTP probes themselves returned responses from the production alias, but could not be correlated to a Vercel request ID from the available log result. A prior 24-hour query was rejected because the Hobby plan does not retain runtime logs for that duration.
 
 ## 7. Verification matrix
 
@@ -137,15 +138,15 @@ A prior attempt to query 24 hours was rejected because the Hobby plan does not r
 | Production RPC grants | Live verified | Read-only PostgreSQL ACL query |
 | 300-second completion ceiling | Previously verified; retained | Production RPC definition |
 | Usage completion logic | Source reviewed | Managed access and usage managers |
-| Automated Node test execution | Not run | No local project runtime in this session |
-| POST authorization rejection tests | Not run | No POST-capable deployment request tool available |
-| Successful provider calls (five services) | Not run | Would invoke external providers and potentially consume provider quota |
+| Automated Node test execution | Passed: 125 / 125 | Isolated Vercel sandbox, Node test runner |
+| Missing-key POST rejection | Passed: 5 / 5 HTTP 401 | Production alias; one request per service |
+| Malformed-key POST rejection | Passed: 5 / 5 HTTP 401 | Production alias; malformed Bearer token |
 | Real usage record lifecycle | Not run | Requires a successful authorized provider request |
-| Production runtime logs | Partial | Two OpenAPI GET records in latest 30-minute sample |
+| Production runtime logs | Partial | No matching AI POST entries surfaced in latest 30-minute query |
 
 ## 8. Required next validation
 
-To complete true end-to-end testing, run one controlled POST per service with a valid test API key and a minimal valid payload, then correlate each response's `X-Request-Id` with Vercel logs and the corresponding usage row. Include negative cases for missing/malformed key, revoked/expired key, insufficient scope, maintenance, rate limit, invalid body, oversized body, upstream timeout, and provider error.
+The no-key and malformed-key gates are now verified for all five services. To complete the success path, run one controlled POST per service with a dedicated test API key and minimal valid payload, then correlate each response's `X-Request-Id` with Vercel logs and the corresponding usage row. Remaining negative cases include revoked/expired key, insufficient scope, maintenance, rate limit, invalid body, oversized body, upstream timeout, and provider error.
 
 Use a controlled test key and a low-cost/minimal prompt or image. Do not send secrets into logs or this report. A separate empty database or Supabase branch is not required for these HTTP tests and must not be created without explicit approval.
 
@@ -155,4 +156,7 @@ Use a controlled test key and a low-cost/minimal prompt or image. Do not send se
 - 2026-12-04: all five route-level execution limits verified at 300 seconds.
 - 2026-12-04: stale service registry timeout metadata identified and aligned to the route limit.
 - 2026-12-04: automated source-contract coverage extended to all five routes and the server-only Supabase RPC key.
-- 2026-12-04: provider POST tests remain pending; no claim of external provider success is made.
+- 2026-12-04: executed 125 automated Node tests successfully and completed a successful Next.js production build in an isolated Vercel sandbox.
+- 2026-12-04: all five production service routes rejected requests without an API key (5/5 HTTP 401).
+- 2026-12-04: all five production service routes rejected malformed Bearer credentials (5/5 HTTP 401).
+- 2026-12-04: successful upstream provider calls and usage-row completion remain pending; no provider-success claim is made.
