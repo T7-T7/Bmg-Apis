@@ -48,7 +48,78 @@ function ServiceLogo({ type }: { type: string }) {
   return <span className={`service-logo service-logo-${type}`}><Image src={src} alt="" fill sizes="42px" /></span>;
 }
 
-export default function HomePage() {
+function PublicHome() {
+  return (
+    <main className="nox-public-home" dir="rtl">
+      <header className="public-header">
+        <Link href="/" className="public-brand"><Image src={noxLogo} alt="Nox" width={52} height={42} priority /><span><b>Nox</b><small>منصة API</small></span></Link>
+        <nav aria-label="روابط المنصة"><Link href="/models">الخدمات</Link><Link href="/documentation">التوثيق</Link><Link href="/status">حالة النظام</Link></nav>
+        <div className="public-header-actions"><Link className="public-login" href="/login">تسجيل الدخول</Link><Link className="public-start" href="/login">ابدأ الآن <Icon name="arrow" size={15}/></Link></div>
+      </header>
+
+      <section className="public-hero">
+        <div className="public-hero-copy">
+          <span className="public-kicker"><i/> بوابة API موحّدة للمطورين</span>
+          <h1>اربط تطبيقك بخدمات الذكاء الاصطناعي، <em>من بوابة واحدة.</em></h1>
+          <p>تتعامل Nox مع المصادقة وإدارة مفاتيح API وتوجيه الطلبات ومتابعة الاستخدام، لتتكامل مع خدمات متعددة من خلال واجهة موحّدة.</p>
+          <div className="public-hero-actions"><Link href="/login" className="public-start public-start-large">ابدأ مع Nox <Icon name="arrow" size={16}/></Link><Link href="/documentation" className="public-doc-link">اقرأ توثيق المطورين</Link></div>
+          <div className="public-trust"><span><Icon name="shield" size={15}/> مصادقة مركزية</span><span><Icon name="route" size={15}/> نقاط نهاية موحّدة</span><span><Icon name="activity" size={15}/> متابعة الاستخدام</span></div>
+        </div>
+        <div className="public-code-wrap">
+          <div className="public-code-card">
+            <div className="public-code-top"><span><i/><i/><i/></span><b>مثال سريع · cURL</b><small>POST</small></div>
+            <pre dir="ltr"><code>{`curl -X POST https://nox.bmg-inc.web.id/api/v1/ai/chatgpt \\\n  -H "Authorization: Bearer nox_YOUR_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{\\\n    "message": "Hello, Nox!"\\\n  }'`}</code></pre>
+            <div className="public-code-bottom"><span><i/> يتطلب مفتاح API صالحًا</span><Link href="/documentation">تفاصيل الطلب <Icon name="arrow" size={13}/></Link></div>
+          </div>
+          <div className="public-code-note"><span><Icon name="lock" size={16}/></span><div><b>مفتاح واحد لإدارة الوصول</b><small>أنشئ مفتاحك من حسابك واستخدمه في طلباتك الخارجية.</small></div></div>
+        </div>
+      </section>
+
+      <section className="public-benefits">
+        <div className="public-section-heading"><span>لماذا Nox؟</span><h2>طبقة واحدة لإدارة تكاملك</h2><p>بدل تكرار إعدادات كل خدمة، تتعامل مع بوابة موحدة لإدارة دورة الطلب.</p></div>
+        <div className="public-benefit-grid">
+          <article><span><Icon name="shield"/></span><h3>مصادقة موحّدة</h3><p>إدارة مفاتيح الوصول والتحقق من الطلبات من خلال Nox.</p></article>
+          <article><span><Icon name="route"/></span><h3>توجيه مركزي</h3><p>استدعِ نقاط نهاية Nox دون بناء تكامل منفصل مع كل مزوّد.</p></article>
+          <article><span><Icon name="activity"/></span><h3>تحكم في الاستخدام</h3><p>تابع الاستهلاك والحدود من مساحة عملك.</p></article>
+        </div>
+      </section>
+
+      <section className="public-services">
+        <div className="public-section-heading"><span>الخدمات</span><h2>ابدأ من نقطة النهاية المناسبة</h2><p>تعرّف على الخدمات المنشورة وتفاصيل كل واجهة قبل دمجها.</p></div>
+        <div className="public-service-list">
+          {services.map((service,index)=><Link href="/models" key={service.name}><span className="public-service-index">0{index+1}</span><ServiceLogo type={service.logo}/><span className="public-service-info"><b>{service.name}</b><small>{service.group} · {service.subtitle}</small></span><Icon name="arrow" size={16}/></Link>)}
+        </div>
+        <Link className="public-doc-link public-all-services" href="/models">عرض جميع الخدمات <Icon name="arrow" size={14}/></Link>
+      </section>
+
+      <section className="public-final-cta"><div><span>جاهز للبدء؟</span><h2>أنشئ حسابك وابدأ أول طلب API.</h2><p>سجّل الدخول، أنشئ مفتاح Nox API، ثم اتبع دليل الربط.</p></div><Link href="/login" className="public-start public-start-large">ابدأ الآن <Icon name="arrow" size={16}/></Link></section>
+
+      <footer className="public-footer"><Link href="/" className="public-brand"><Image src={noxLogo} alt="Nox" width={38} height={32}/><span><b>Nox</b><small>نيكسس أوف إكسبيرينس</small></span></Link><div><Link href="/documentation">التوثيق</Link><Link href="/status">حالة النظام</Link><a href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer">الدعم</a></div><small>© 2026 Bmg, Inc.</small></footer>
+    </main>
+  );
+}
+
+export default async function HomePage() {
+  const { cookies } = await import("next/headers");
+  const { createServerClient } = await import("@supabase/ssr");
+  const cookieStore = await cookies();
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  let user: { id: string; email?: string; user_metadata?: Record<string, unknown> } | null = null;
+  if (supabaseUrl && supabaseKey) {
+    const supabase = createServerClient(supabaseUrl, supabaseKey, {
+      cookies: {
+        getAll: () => cookieStore.getAll(),
+        setAll: (cookiesToSet) => {
+          try { cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); } catch {}
+        },
+      },
+    });
+    const { data } = await supabase.auth.getUser();
+    user = data.user;
+  }
+  if (!user) return <PublicHome />;
+
   const health = getHealthPayload();
   const online = health.status === "online";
 
@@ -91,12 +162,12 @@ export default function HomePage() {
             <label className="sidebar-open" htmlFor="mobile-sidebar-toggle" aria-label="Open navigation"><span /><span /><span /></label>
             <div className="breadcrumbs"><span>مساحة العمل</span><b>/</b><strong>نظرة عامة</strong></div>
           </div>
-          <div className="topbar-actions"><span className="environment"><i /> الإنتاج</span><span className="topbar-divider" /><span className="topbar-label">منصة Nox API</span><Link href="/login" className="user-avatar" aria-label="تسجيل الدخول">د</Link></div>
+          <div className="topbar-actions"><span className="environment"><i /> الإنتاج</span><span className="topbar-divider" /><span className="topbar-label">منصة Nox API</span><span className="account-greeting">{String(user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "مستخدم")}</span><span className="user-avatar" aria-label="الحساب">{String(user.user_metadata?.full_name || user.user_metadata?.name || user.email || "م").slice(0,1)}</span></div>
         </header>
 
         <div className="page-content">
           <section className="welcome-row">
-            <div><div className="eyebrow"><span className="eyebrow-line" /> نيكسس أوف إكسبيرينس</div><h1>نظرة عامة على مساحة العمل</h1><p className="welcome-subtitle">نظرة موحّدة على خدمات API ومسار الطلبات وحالة المنصة.</p></div>
+            <div><div className="eyebrow"><span className="eyebrow-line" /> مساحة عمل Nox</div><h1>مرحبًا، {String(user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "مطورنا")}</h1><p className="welcome-subtitle">نظرة سريعة على حسابك وخدمات Nox المتاحة لك.</p></div>
             <div className="welcome-meta"><span className="meta-live"><i /> البوابة مباشرة</span><span>إصدار API <b>v1</b></span></div>
           </section>
 
