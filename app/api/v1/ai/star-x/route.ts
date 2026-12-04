@@ -7,7 +7,7 @@ import { authorizeManagedServiceRequest } from "@/lib/core/managers/managed-acce
 import { PayloadTooLargeError, readJsonRequestBody } from "@/lib/core/managers/request-manager";
 
 export const runtime = "nodejs";
-export const maxDuration = 180;
+export const maxDuration = 300;
 const MAX_BODY = 4 * 1024 * 1024;
 const MAX_PROMPT = 4000;
 

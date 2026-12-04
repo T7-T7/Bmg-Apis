@@ -6,7 +6,7 @@ import { authorizeManagedServiceRequest } from "@/lib/core/managers/managed-acce
 import { PayloadTooLargeError, readJsonRequestBody } from "@/lib/core/managers/request-manager";
 
 export const runtime = "nodejs";
-export const maxDuration = 120;
+export const maxDuration = 300;
 
 const AGENT_URL = "https://us-central1-gptfree-2.cloudfunctions.net/agent_stream";
 const MAX_BODY = 1_048_576;

@@ -6,7 +6,7 @@ import { parseApiKeyAuthorization, createDemoClientHash } from "@/lib/core/manag
 import { authorizeManagedServiceRequest } from "@/lib/core/managers/managed-access-manager";
 import { PayloadTooLargeError, readJsonRequestBody } from "@/lib/core/managers/request-manager";
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 300;
 const MAX_PROMPT_CHARS = 30_000;
 const MAX_BODY_BYTES = 1_048_576;
 function jsonError(message:string,status:number){

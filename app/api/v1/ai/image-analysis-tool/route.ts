@@ -7,7 +7,7 @@ import { PayloadTooLargeError, readJsonRequestBody } from "@/lib/core/managers/r
 import { analyzeLensImage, decodeLensImage } from "@/services/lens-image-analysis.mjs";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 300;
 const MAX_BODY_BYTES = 15 * 1024 * 1024;
 
 function error(message: string, status: number) {
