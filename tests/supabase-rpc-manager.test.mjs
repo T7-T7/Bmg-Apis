@@ -13,11 +13,11 @@ test("Nox Core owns request-scoped Supabase RPC client configuration", () => {
     "process.env.NEXT_PUBLIC_SUPABASE_URL",
     "process.env.SUPABASE_SECRET_KEY",
     'key.startsWith("sb_secret_")',
-    "!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY",
     "persistSession: false",
     "autoRefreshToken: false",
     "client.rpc(procedure, args as never)",
   ]) assert.ok(manager.includes(fragment), fragment);
+  assert.doesNotMatch(manager, /NEXT_PUBLIC_SUPABASE_ANON_KEY/);
 });
 
 test("Nox access manager creates and shares the request-scoped RPC transport", () => {
