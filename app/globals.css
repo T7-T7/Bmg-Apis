@@ -748,3 +748,22 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
  .page-footer{column-gap:10px}
  .footer-column a,.footer-column span{font-size:7.5px}
 }
+
+
+/* Remove browser's default blue touch flash without hiding keyboard focus */
+:where(a,button,input,select,textarea,label,[role="button"],summary){
+  -webkit-tap-highlight-color:transparent;
+}
+:where(a,button,input,select,textarea,label,[role="button"],summary):focus{outline:none}
+:where(a,button,input,select,textarea,label,[role="button"],summary):focus-visible{
+  outline:2px solid rgba(84,139,255,.78);
+  outline-offset:3px;
+}
+/* Page-only sidebar navigation */
+.side-nav .nav-caption{margin:0 0 7px}
+.side-nav .nav-link{user-select:none;-webkit-tap-highlight-color:transparent}
+@media(max-width:620px){
+ .side-nav{gap:5px!important;margin-top:15px!important}
+ .side-nav .nav-caption{margin:0 0 5px}
+ .side-nav .nav-link{min-height:40px;height:40px;flex-basis:40px}
+}
