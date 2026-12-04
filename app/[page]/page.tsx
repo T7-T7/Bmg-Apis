@@ -35,7 +35,7 @@ const navigation: { href: string; label: string; symbol: string }[] = [
   { href: "/models", label: "النماذج والخدمات", symbol: "◈" },
   { href: "/playground", label: "ساحة التجربة", symbol: "⌘" },
   { href: "/usage", label: "الاستخدام والحدود", symbol: "⌁" },
-  { href: "/upgrade", label: "الخطط والترقية", symbol: "↗" },
+  { href: "/upgrade", label: "الخطط والترقية", symbol: "↖" },
   { href: "/documentation", label: "التوثيق", symbol: "▤" },
   { href: "/status", label: "حالة النظام", symbol: "◉" },
   { href: "/settings", label: "الإعدادات", symbol: "⚙" },
@@ -46,7 +46,7 @@ function PageSidebar({ active }: { active: PageKey }) {
   const activeHref = `/${active}`;
   return (
     <>
-      <input className="sidebar-toggle portal-sidebar-toggle" type="checkbox" id="portal-sidebar-toggle" aria-label="Toggle page navigation" />
+      <input className="sidebar-toggle portal-sidebar-toggle" type="checkbox" id="portal-sidebar-toggle" aria-label="فتح قائمة الصفحات" />
       <aside className="sidebar portal-sidebar">
         <label className="sidebar-close" htmlFor="portal-sidebar-toggle" aria-label="إغلاق القائمة">×</label>
         <Link className="brand" href="/" aria-label="Nox الرئيسية">
@@ -57,7 +57,7 @@ function PageSidebar({ active }: { active: PageKey }) {
           {navigation.map((item) => <Link key={item.href} className={item.href === activeHref ? "nav-link active" : "nav-link"} href={item.href}><span className="portal-nav-symbol">{item.symbol}</span><span>{item.label}</span>{item.href === activeHref && <span className="active-dot" />}</Link>)}
         </nav>
       </aside>
-      <label className="sidebar-backdrop" htmlFor="portal-sidebar-toggle" aria-label="Close navigation" />
+      <label className="sidebar-backdrop" htmlFor="portal-sidebar-toggle" aria-label="إغلاق قائمة الصفحات" />
     </>
   );
 }
