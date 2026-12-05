@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { Geist_Mono, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 
@@ -27,7 +28,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" className={`${inter.variable} ${arabic.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Script id="nox-theme-init" strategy="beforeInteractive">{\`
+          (() => {
+            try {
+              const saved = localStorage.getItem("nox-theme");
+              const preference = saved === "light" || saved === "dark" ? saved : "system";
+              const resolved = preference === "system"
+                ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+                : preference;
+              document.documentElement.dataset.theme = resolved;
+            } catch {}
+          })();
+        \`}</Script>
+        {children}
+      </body>
     </html>
   );
 }
