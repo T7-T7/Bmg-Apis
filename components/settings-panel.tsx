@@ -151,7 +151,23 @@ export default function SettingsPanel() {
   const pendingTotp = factors.filter((factor) => factor.factor_type === "totp" && factor.status !== "verified");
   const displayName = profile.display_name || email.split("@")[0] || "مستخدم Nox";
 
-  if (loading) return <div className="nox-settings-loading"><span className="nox-settings-spinner" /> جارٍ تحميل إعدادات الحساب…</div>;
+  if (loading) return (
+    <section className="nox-settings nox-settings-skeleton" dir="rtl" aria-label="جارٍ تحميل الإعدادات" aria-busy="true">
+      <div className="nox-settings-skeleton-intro">
+        <div className="nox-settings-skeleton-copy"><i /><i /><i /></div>
+        <div className="nox-settings-skeleton-user"><i /><span><i /><i /></span></div>
+      </div>
+      <div className="nox-settings-skeleton-tabs">
+        {sections.map((item) => <div className="nox-settings-skeleton-tab" key={item.id}><i /><span><i /><i /></span></div>)}
+      </div>
+      <div className="nox-settings-skeleton-panel">
+        <div className="nox-settings-skeleton-heading"><i /><i /></div>
+        <div className="nox-settings-skeleton-profile"><i /><span><i /><i /></span></div>
+        <div className="nox-settings-skeleton-fields"><i /><i /><i /></div>
+        <div className="nox-settings-skeleton-button" />
+      </div>
+    </section>
+  );
 
   return (
     <section className="nox-settings" dir="rtl" aria-label="إعدادات Nox">
@@ -210,8 +226,8 @@ export default function SettingsPanel() {
         </article>}
 
         {section === "appearance" && <article className="nox-settings-card">
-          <div className="nox-settings-card-title"><div><h4>مظهر مساحة العمل</h4><p>تعرض المنصة حاليًا واجهة Nox الداكنة المعتمدة.</p></div><span>INTERFACE</span></div>
-          <div className="nox-settings-theme-preview"><div className="nox-settings-theme-window"><span /><span /><span /><div className="nox-settings-theme-sidebar" /><div className="nox-settings-theme-main"><i /><i /><i /></div></div><div><strong> Nox Obsidian</strong><small>الوضع الداكن · تباين هادئ · لمسات خضراء</small><em>المظهر الحالي</em></div><b>مفعّل</b></div>
+          <div className="nox-settings-card-title"><div><h4>مظهر مساحة العمل</h4><p>تعرض المنصة حاليًا واجهة Nox ذات التدرجات الكحلية والزرقاء.</p></div><span>INTERFACE</span></div>
+          <div className="nox-settings-theme-preview"><div className="nox-settings-theme-window"><span /><span /><span /><div className="nox-settings-theme-sidebar" /><div className="nox-settings-theme-main"><i /><i /><i /></div></div><div><strong> Nox Navy</strong><small>كحلي داكن · أزرق واضح · تباين مريح</small><em>المظهر الحالي</em></div><b>مفعّل</b></div>
           <p className="nox-settings-hint">خيارات تبديل السمات غير متاحة حاليًا؛ لن يظهر هنا خيار لا يغيّر مظهر المنصة فعليًا.</p>
         </article>}
 
