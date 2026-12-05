@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
-
 :root {
   color-scheme: dark;
   --bg: #000000;
@@ -13,8 +11,8 @@
   --faint: #666666;
   --blue: #0070f3;
   --green: #3ecf6f;
-  --font-ar: "IBM Plex Sans Arabic", Arial, sans-serif;
-  --font-en: Inter, Arial, sans-serif;
+  --font-ar: "Tahoma", "Arial", sans-serif;
+  --font-en: "Arial", sans-serif;
   --font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
 }
 * { box-sizing: border-box; }

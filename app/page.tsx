@@ -1,13 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
 
-function Mark({ className = "" }: { className?: string }) {
+function Mark({ className = "", priority = false }: { className?: string; priority?: boolean }) {
   return (
-    <img
+    <Image
       className={className}
       src="/brand/logo_nox.png"
       alt="NOX"
       width={40}
       height={40}
+      sizes="54px"
+      quality={65}
+      preload={priority}
     />
   );
 }
@@ -50,7 +54,7 @@ export default function HomePage() {
       <header className="site-header">
         <div className="header-inner">
           <Link href="/" className="brand" aria-label="Nox الصفحة الرئيسية">
-            <span className="brand-symbol"><Mark /></span>
+            <span className="brand-symbol"><Mark priority /></span>
             <span className="brand-word"><strong>NOX</strong><small> NEXUS OF XPERIENCE</small></span>
           </Link>
 
