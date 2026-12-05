@@ -4,7 +4,7 @@ import "./globals.css";
 import { Geist_Mono, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], variable: "--font-ibm-plex-arabic", display: "swap" });
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-ibm-plex-arabic", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
