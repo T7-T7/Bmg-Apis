@@ -18,6 +18,7 @@ const sections: { id: Section; title: string; description: string; mark: string 
 
 export default function SettingsPanel() {
   const [section, setSection] = useState<Section>("account");
+  const [theme, setTheme] = useState<"system" | "dark" | "light">("system");
   const [userId, setUserId] = useState("");
   const [email, setEmail] = useState("");
   const [profile, setProfile] = useState<Profile>({ display_name: "", avatar_url: "" });
@@ -33,6 +34,35 @@ export default function SettingsPanel() {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const router = useRouter();
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("nox-theme");
+    const initial: "system" | "dark" | "light" =
+      saved === "dark" || saved === "light" || saved === "system" ? saved : "system";
+    setTheme(initial);
+
+    const media = window.matchMedia("(prefers-color-scheme: light)");
+    const applyTheme = (preference: "system" | "dark" | "light") => {
+      const resolved = preference === "system" ? (media.matches ? "light" : "dark") : preference;
+      document.documentElement.dataset.theme = resolved;
+      document.documentElement.style.colorScheme = resolved;
+    };
+    applyTheme(initial);
+    const handleSystemChange = () => {
+      if (initial === "system") applyTheme("system");
+    };
+    media.addEventListener("change", handleSystemChange);
+    return () => media.removeEventListener("change", handleSystemChange);
+  }, []);
+
+  function changeTheme(next: "system" | "dark" | "light") {
+    setTheme(next);
+    window.localStorage.setItem("nox-theme", next);
+    const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    const resolved = next === "system" ? (prefersLight ? "light" : "dark") : next;
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.style.colorScheme = resolved;
+  }
 
   const loadFactors = useCallback(async () => {
     const { data, error: factorError } = await getSupabaseBrowserClient().auth.mfa.listFactors();
@@ -163,9 +193,9 @@ export default function SettingsPanel() {
 
   const activeSection = sections.find((item) => item.id === section)!;
   const navGroups = [
-    { title: "الحساب", items: [{ id: "account" as Section, title: "الملف الشخصي", detail: "الاسم والصورة والبريد", icon: "◉" }] },
-    { title: "الحماية", items: [{ id: "security" as Section, title: "الأمان وتسجيل الدخول", detail: "المصادقة الثنائية", icon: "⌑" }, { id: "session" as Section, title: "الجلسة الحالية", detail: "إدارة اتصالك", icon: "⌁" }] },
-    { title: "التفضيلات", items: [{ id: "appearance" as Section, title: "المظهر", detail: "طريقة عرض المنصة", icon: "◐" }] },
+    { title: "الحساب", items: [{ id: "account" as Section, title: "الملف الشخصي", detail: "الاسم والصورة والبريد", icon: "account" }] },
+    { title: "الحماية", items: [{ id: "security" as Section, title: "الأمان وتسجيل الدخول", detail: "المصادقة الثنائية", icon: "security" }, { id: "session" as Section, title: "الجلسة الحالية", detail: "إدارة اتصالك", icon: "session" }] },
+    { title: "التفضيلات", items: [{ id: "appearance" as Section, title: "المظهر", detail: "طريقة عرض المنصة", icon: "appearance" }] },
   ];
 
   return (
@@ -186,7 +216,12 @@ export default function SettingsPanel() {
               {group.items.map((item) => (
                 <button key={item.id} type="button" className={section === item.id ? "nox-settings-nav-item active" : "nox-settings-nav-item"}
                   onClick={() => { setSection(item.id); setError(""); setNotice(""); }}>
-                  <span className="nox-settings-nav-icon">{item.icon}</span>
+                  <span className="nox-settings-nav-icon">
+                    {item.id === "account" && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.7-3.4 3.1-5.2 7-5.2s6.3 1.8 7 5.2" /></svg>}
+                    {item.id === "security" && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /><path d="M12 14v2" /></svg>}
+                    {item.id === "session" && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2" /><path d="M8 20h8M12 16.5V20" /></svg>}
+                    {item.id === "appearance" && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" /></svg>}
+                  </span>
                   <span><strong>{item.title}</strong><small>{item.detail}</small></span>
                   {section === item.id && <i />}
                 </button>
@@ -231,9 +266,13 @@ export default function SettingsPanel() {
 
           {section === "appearance" && <div className="nox-settings-section-body">
             <section className="nox-settings-block">
-              <div className="nox-settings-block-heading"><h3>المظهر</h3><p>المظهر المستخدم حاليًا في مساحة العمل.</p></div>
-              <div className="nox-settings-value-row"><div><strong>Nox Navy</strong><small>كحلي داكن مع درجات الأزرق المعتمدة في المنصة.</small></div><span className="nox-settings-current-choice">الحالي</span></div>
-              <p className="nox-settings-hint">خيارات تغيير المظهر غير متاحة حاليًا.</p>
+              <div className="nox-settings-block-heading"><h3>المظهر</h3><p>اختر طريقة عرض منصة Nox على هذا الجهاز.</p></div>
+              <div className="nox-settings-theme-options" role="group" aria-label="اختيار المظهر">
+                <button type="button" className="nox-settings-theme-option" aria-pressed={theme === "system"} onClick={() => changeTheme("system")}>حسب الجهاز</button>
+                <button type="button" className="nox-settings-theme-option" aria-pressed={theme === "dark"} onClick={() => changeTheme("dark")}>داكن</button>
+                <button type="button" className="nox-settings-theme-option" aria-pressed={theme === "light"} onClick={() => changeTheme("light")}>فاتح</button>
+              </div>
+              <p className="nox-settings-theme-description">يتم حفظ اختيارك على هذا الجهاز. وضع «حسب الجهاز» يتبع إعداد المظهر في نظام التشغيل.</p>
             </section>
           </div>}
 
