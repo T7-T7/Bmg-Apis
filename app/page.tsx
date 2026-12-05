@@ -2,11 +2,13 @@ import Link from "next/link";
 
 function Mark({ className = "" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path d="M7 8.5 16 4l9 4.5v15L16 28l-9-4.5v-15Z" stroke="currentColor" strokeWidth="1.6" />
-      <path d="m7.5 9 8.5 4.5L24.5 9M16 13.5V27M7.5 23 16 18.5 24.5 23" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="16" cy="13.5" r="2" fill="currentColor" />
-    </svg>
+    <img
+      className={className}
+      src="/brand/logo_nox.png"
+      alt="NOX"
+      width={40}
+      height={40}
+    />
   );
 }
 

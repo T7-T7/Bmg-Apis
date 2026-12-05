@@ -29,8 +29,8 @@ button, input { font: inherit; }
 .site-header { position: relative; z-index: 5; border-bottom: 1px solid var(--border); background: #000; }
 .header-inner { width: min(1240px, calc(100% - 48px)); height: 72px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; direction: ltr; flex-shrink: 0; }
-.brand-symbol { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--border-hover); border-radius: 8px; background: var(--surface); color: var(--text); }
-.brand-symbol svg { width: 25px; height: 25px; }
+.brand-symbol { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; }
+.brand-symbol img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .brand-word { display: grid; gap: 4px; line-height: 1; text-align: left; }
 .brand-word strong { font: 700 15px/1 var(--font-en); letter-spacing: 1.8px; }
 .brand-word small { color: var(--faint); font: 500 8px/1 var(--font-en); letter-spacing: 1.05px; }
@@ -75,7 +75,7 @@ button, input { font: inherit; }
 .flow-connector small { font-size: 10px; }
 .gateway-node { width: 100%; padding: 15px; border: 1px solid #4a4a4a; border-radius: 8px; background: #101010; }
 .gateway-brand { display: flex; align-items: center; gap: 10px; }
-.gateway-brand > svg { width: 34px; height: 34px; color: var(--text); }
+.gateway-brand > img { width: 40px; height: 40px; object-fit: contain; display: block; }
 .gateway-brand > span { display: grid; gap: 4px; }
 .gateway-brand strong { font: 700 13px var(--font-en); letter-spacing: 1.6px; }
 .gateway-brand small { color: var(--faint); font: 9px var(--font-en); letter-spacing: 1px; }
@@ -160,8 +160,8 @@ button, input { font: inherit; }
 .code-window-foot > span:first-child { display: flex; align-items: center; gap: 7px; }
 .code-window-foot i { width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
 .final-cta { display: flex; flex-direction: column; align-items: center; padding-top: 115px; padding-bottom: 120px; text-align: center; }
-.cta-mark { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 26px; border: 1px solid var(--border-hover); border-radius: 12px; color: var(--text); background: var(--surface); }
-.cta-mark svg { width: 35px; height: 35px; }
+.cta-mark { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 26px; }
+.cta-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .final-cta .section-kicker { margin-bottom: 13px; }
 .final-cta h2 { font-size: clamp(34px,4.2vw,50px); }
 .final-cta > p { margin: 14px 0 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
@@ -169,7 +169,7 @@ button, input { font: inherit; }
 .site-footer { border-top: 1px solid var(--border); background: #050505; }
 .footer-inner { width: min(1240px,calc(100% - 48px)); min-height: 88px; margin: auto; display: flex; align-items: center; gap: 25px; }
 .footer-brand .brand-symbol { width: 30px; height: 30px; }
-.footer-brand .brand-symbol svg { width: 22px; height: 22px; }
+.footer-brand .brand-symbol img { width: 100%; height: 100%; }
 .footer-brand .brand-word strong { font-size: 13px; }
 .footer-brand .brand-word small { font-size: 7px; }
 .footer-note { color: var(--faint); font-size: 10px; }
