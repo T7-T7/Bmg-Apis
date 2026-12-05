@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={`${inter.variable} ${arabic.variable} ${geistMono.variable}`}>
       <body>
-        <Script id="nox-theme-init" strategy="beforeInteractive">{\`
+        <Script id="nox-theme-init" strategy="beforeInteractive">{`
           (() => {
             try {
               const saved = localStorage.getItem("nox-theme");
@@ -40,7 +40,7 @@ export default function RootLayout({
               document.documentElement.dataset.theme = resolved;
             } catch {}
           })();
-        \`}</Script>
+        `}</Script>
         {children}
       </body>
     </html>
