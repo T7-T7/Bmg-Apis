@@ -153,93 +153,103 @@ export default function SettingsPanel() {
 
   if (loading) return (
     <section className="nox-settings nox-settings-skeleton" dir="rtl" aria-label="جارٍ تحميل الإعدادات" aria-busy="true">
-      <div className="nox-settings-skeleton-intro">
-        <div className="nox-settings-skeleton-copy"><i /><i /><i /></div>
-        <div className="nox-settings-skeleton-user"><i /><span><i /><i /></span></div>
-      </div>
-      <div className="nox-settings-skeleton-tabs">
-        {sections.map((item) => <div className="nox-settings-skeleton-tab" key={item.id}><i /><span><i /><i /></span></div>)}
-      </div>
-      <div className="nox-settings-skeleton-panel">
-        <div className="nox-settings-skeleton-heading"><i /><i /></div>
-        <div className="nox-settings-skeleton-profile"><i /><span><i /><i /></span></div>
-        <div className="nox-settings-skeleton-fields"><i /><i /><i /></div>
-        <div className="nox-settings-skeleton-button" />
+      <div className="nox-settings-skeleton-title"><i /><i /></div>
+      <div className="nox-settings-layout">
+        <aside className="nox-settings-nav-skeleton">{sections.map((item) => <i key={item.id} />)}</aside>
+        <div className="nox-settings-skeleton-panel"><i /><i /><i /><i /><i /><i /></div>
       </div>
     </section>
   );
 
+  const activeSection = sections.find((item) => item.id === section)!;
+  const navGroups = [
+    { title: "الحساب", items: [{ id: "account" as Section, title: "الملف الشخصي", detail: "الاسم والصورة والبريد", icon: "◉" }] },
+    { title: "الحماية", items: [{ id: "security" as Section, title: "الأمان وتسجيل الدخول", detail: "المصادقة الثنائية", icon: "⌑" }, { id: "session" as Section, title: "الجلسة الحالية", detail: "إدارة اتصالك", icon: "⌁" }] },
+    { title: "التفضيلات", items: [{ id: "appearance" as Section, title: "المظهر", detail: "طريقة عرض المنصة", icon: "◐" }] },
+  ];
+
   return (
-    <section className="nox-settings" dir="rtl" aria-label="إعدادات Nox">
-      <div className="nox-settings-intro">
-        <div>
-          <span className="nox-settings-kicker"><i /> مساحة الحساب</span>
-          <h2>إعداداتك، في مكان واحد.</h2>
-          <p>تحكم في بيانات حسابك ووسائل حمايته وتفضيلات مساحة العمل.</p>
-        </div>
-        <div className="nox-settings-account-chip">
+    <section className="nox-settings nox-settings-pro" dir="rtl" aria-label="إعدادات Nox">
+      <header className="nox-settings-page-heading">
+        <div><span>مساحة العمل</span><h1>الإعدادات</h1><p>إدارة حسابك وتفضيلاتك وإعدادات الأمان.</p></div>
+        <div className="nox-settings-heading-account">
           <span className="nox-settings-avatar">{profile.avatar_url ? <img src={profile.avatar_url} alt="" /> : displayName.slice(0, 1).toUpperCase()}</span>
           <span><strong>{displayName}</strong><small>{email}</small></span>
-          <i className="nox-settings-online" />
         </div>
-      </div>
+      </header>
 
-      <nav className="nox-settings-tabs" aria-label="أقسام الإعدادات">
-        {sections.map((item) => (
-          <button key={item.id} type="button" className={section === item.id ? "nox-settings-tab is-active" : "nox-settings-tab"}
-            onClick={() => { setSection(item.id); setError(""); setNotice(""); }}>
-            <span className="nox-settings-tab-number">{item.mark}</span>
-            <span><strong>{item.title}</strong><small>{item.description}</small></span>
-            <b>←</b>
-          </button>
-        ))}
-      </nav>
+      <div className="nox-settings-layout">
+        <aside className="nox-settings-nav" aria-label="قائمة الإعدادات">
+          {navGroups.map((group) => (
+            <div className="nox-settings-nav-group" key={group.title}>
+              <h2>{group.title}</h2>
+              {group.items.map((item) => (
+                <button key={item.id} type="button" className={section === item.id ? "nox-settings-nav-item active" : "nox-settings-nav-item"}
+                  onClick={() => { setSection(item.id); setError(""); setNotice(""); }}>
+                  <span className="nox-settings-nav-icon">{item.icon}</span>
+                  <span><strong>{item.title}</strong><small>{item.detail}</small></span>
+                  {section === item.id && <i />}
+                </button>
+              ))}
+            </div>
+          ))}
+          <div className="nox-settings-nav-footer"><span className="nox-settings-online" /> إعدادات مساحة Nox</div>
+        </aside>
 
-      <div className="nox-settings-content">
-        <header className="nox-settings-content-head">
-          <div><span>إعدادات الحساب / {sections.find((item) => item.id === section)?.title}</span>
-            <h3>{sections.find((item) => item.id === section)?.title}</h3></div>
-          <span className="nox-settings-saved"><i /> بيانات الحساب</span>
-        </header>
+        <main className="nox-settings-main">
+          <div className="nox-settings-section-heading"><div><span>الإعدادات <b>/</b> {activeSection.title}</span><h2>{activeSection.title}</h2></div></div>
 
-        {section === "account" && <article className="nox-settings-card">
-          <div className="nox-settings-card-title"><div><h4>الملف الشخصي</h4><p>هذه البيانات تعرّف بك داخل مساحة Nox.</p></div><span>PROFILE</span></div>
-          <div className="nox-settings-profile-preview">
-            <span className="nox-settings-avatar large">{profile.avatar_url ? <img src={profile.avatar_url} alt="الصورة الشخصية" /> : displayName.slice(0, 1).toUpperCase()}</span>
-            <div><strong>{displayName}</strong><small>{email}</small><em>حساب Nox</em></div>
-          </div>
-          <form className="nox-settings-form" onSubmit={saveProfile}>
-            <label><span>الاسم الظاهر</span><input value={nameInput} onChange={(event) => setNameInput(event.target.value)} maxLength={60} placeholder="اكتب الاسم الذي سيظهر في المنصة" /></label>
-            <label><span>رابط الصورة الشخصية</span><input dir="ltr" type="url" value={avatarInput} onChange={(event) => setAvatarInput(event.target.value)} maxLength={500} placeholder="https://example.com/avatar.jpg" /><small>رابط صورة مباشر وآمن يبدأ بـ https://</small></label>
-            <div className="nox-settings-actions"><button className="nox-settings-primary" type="submit" disabled={saving}>{saving ? "جارٍ الحفظ…" : "حفظ التغييرات"}</button><button className="nox-settings-quiet" type="button" onClick={() => { setNameInput(profile.display_name); setAvatarInput(profile.avatar_url); }}>إعادة ضبط</button></div>
-          </form>
-          <div className="nox-settings-readonly"><span>البريد الإلكتروني</span><strong dir="ltr">{email}</strong><small>تتم إدارة البريد عبر مزوّد تسجيل الدخول.</small></div>
-        </article>}
+          {section === "account" && <div className="nox-settings-section-body">
+            <section className="nox-settings-block">
+              <div className="nox-settings-block-heading"><h3>الملف الشخصي</h3><p>المعلومات التي تظهر عند استخدامك لمنصة Nox.</p></div>
+              <div className="nox-settings-profile-line">
+                <span className="nox-settings-avatar large">{profile.avatar_url ? <img src={profile.avatar_url} alt="الصورة الشخصية" /> : displayName.slice(0, 1).toUpperCase()}</span>
+                <span><strong>{displayName}</strong><small>{email}</small></span>
+              </div>
+              <form className="nox-settings-form nox-settings-form-pro" onSubmit={saveProfile}>
+                <label><span>الاسم الظاهر</span><input value={nameInput} onChange={(event) => setNameInput(event.target.value)} maxLength={60} placeholder="اكتب الاسم الذي سيظهر في المنصة" /></label>
+                <label><span>رابط الصورة الشخصية</span><input dir="ltr" type="url" value={avatarInput} onChange={(event) => setAvatarInput(event.target.value)} maxLength={500} placeholder="https://example.com/avatar.jpg" /><small>رابط صورة مباشر وآمن يبدأ بـ https://</small></label>
+                <div className="nox-settings-actions"><button className="nox-settings-primary" type="submit" disabled={saving}>{saving ? "جارٍ الحفظ…" : "حفظ التغييرات"}</button><button className="nox-settings-quiet" type="button" onClick={() => { setNameInput(profile.display_name); setAvatarInput(profile.avatar_url); }}>إلغاء التغييرات</button></div>
+              </form>
+            </section>
+            <section className="nox-settings-block">
+              <div className="nox-settings-block-heading"><h3>عنوان البريد الإلكتروني</h3><p>البريد المرتبط بطريقة تسجيل الدخول الخاصة بك.</p></div>
+              <div className="nox-settings-value-row"><div><strong dir="ltr">{email}</strong><small>تتم إدارة البريد عبر مزوّد تسجيل الدخول.</small></div><span>للقراءة فقط</span></div>
+            </section>
+          </div>}
 
-        {section === "security" && <article className="nox-settings-card">
-          <div className="nox-settings-card-title"><div><h4>المصادقة الثنائية</h4><p>أضف طبقة تحقق ثانية عند تسجيل الدخول باستخدام تطبيق يدعم TOTP.</p></div><span>SECURITY</span></div>
-          <div className="nox-settings-security-state"><span className={verifiedTotp.length ? "nox-settings-state-icon enabled" : "nox-settings-state-icon"}>{verifiedTotp.length ? "✓" : "!"}</span><div><strong>{verifiedTotp.length ? "حسابك محمي بالمصادقة الثنائية" : "المصادقة الثنائية غير مفعّلة"}</strong><small>{verifiedTotp.length ? "يوجد عامل مصادقة موثّق على الحساب." : "فعّلها لتقليل احتمال الوصول غير المصرّح به."}</small></div><span className={verifiedTotp.length ? "nox-settings-state-label enabled" : "nox-settings-state-label"}>{verifiedTotp.length ? "مفعّلة" : "غير مفعّلة"}</span></div>
-          {verifiedTotp.map((factor) => <div className="nox-settings-factor" key={factor.id}><span><b>{factor.friendly_name || "تطبيق المصادقة"}</b><small>عامل تحقق موثّق</small></span><button className="nox-settings-danger" type="button" disabled={mfaBusy} onClick={() => removeTotp(factor.id)}>إيقاف</button></div>)}
-          {pendingTotp.map((factor) => <div className="nox-settings-factor" key={factor.id}><span><b>إعداد غير مكتمل</b><small>لم يتم تأكيد هذا العامل</small></span><button className="nox-settings-danger" type="button" disabled={mfaBusy} onClick={() => removeTotp(factor.id)}>إلغاء</button></div>)}
-          {!verifiedTotp.length && !setup && <button className="nox-settings-primary" type="button" disabled={mfaBusy} onClick={beginTotp}>{mfaBusy ? "جارٍ التجهيز…" : "إعداد المصادقة الثنائية"}</button>}
-          {setup && <div className="nox-settings-totp"><h5>اربط تطبيق المصادقة</h5><p>امسح رمز QR أو أدخل المفتاح يدويًا، ثم اكتب الرمز المكوّن من 6 أرقام.</p><img src={setup.qr} alt="رمز QR لإعداد المصادقة الثنائية" /><code dir="ltr">{setup.secret}</code><form onSubmit={verifyTotp}><label><span>رمز التحقق</span><input dir="ltr" inputMode="numeric" autoComplete="one-time-code" value={verifyCode} onChange={(event) => setVerifyCode(event.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" maxLength={6} required /></label><div className="nox-settings-actions"><button className="nox-settings-primary" type="submit" disabled={mfaBusy || verifyCode.length !== 6}>{mfaBusy ? "جارٍ التحقق…" : "تأكيد وتفعيل"}</button><button className="nox-settings-quiet" type="button" onClick={() => setSetup(null)}>إلغاء</button></div></form></div>}
-        </article>}
+          {section === "security" && <div className="nox-settings-section-body">
+            <section className="nox-settings-block">
+              <div className="nox-settings-block-heading"><h3>المصادقة الثنائية</h3><p>استخدم تطبيق مصادقة لإضافة خطوة تحقق عند تسجيل الدخول.</p></div>
+              <div className="nox-settings-status-row"><span className={verifiedTotp.length ? "nox-settings-state-icon enabled" : "nox-settings-state-icon"}>{verifiedTotp.length ? "✓" : "!"}</span><div><strong>{verifiedTotp.length ? "المصادقة الثنائية مفعّلة" : "المصادقة الثنائية غير مفعّلة"}</strong><small>{verifiedTotp.length ? "يوجد عامل مصادقة موثّق على الحساب." : "لم تتم إضافة عامل تحقق ثانٍ إلى حسابك."}</small></div><span className={verifiedTotp.length ? "nox-settings-state-label enabled" : "nox-settings-state-label"}>{verifiedTotp.length ? "مفعّلة" : "غير مفعّلة"}</span></div>
+              {verifiedTotp.map((factor) => <div className="nox-settings-value-row" key={factor.id}><div><strong>{factor.friendly_name || "تطبيق المصادقة"}</strong><small>عامل تحقق موثّق</small></div><button className="nox-settings-danger" type="button" disabled={mfaBusy} onClick={() => removeTotp(factor.id)}>إيقاف</button></div>)}
+              {pendingTotp.map((factor) => <div className="nox-settings-value-row" key={factor.id}><div><strong>إعداد غير مكتمل</strong><small>لم يتم تأكيد هذا العامل</small></div><button className="nox-settings-danger" type="button" disabled={mfaBusy} onClick={() => removeTotp(factor.id)}>إلغاء</button></div>)}
+              {!verifiedTotp.length && !setup && <div className="nox-settings-action-row"><p>يمكنك ربط تطبيق مثل Google Authenticator أو أي تطبيق يدعم TOTP.</p><button className="nox-settings-primary" type="button" disabled={mfaBusy} onClick={beginTotp}>{mfaBusy ? "جارٍ التجهيز…" : "إعداد المصادقة الثنائية"}</button></div>}
+              {setup && <div className="nox-settings-totp"><h5>ربط تطبيق المصادقة</h5><p>امسح رمز QR أو أدخل المفتاح يدويًا، ثم اكتب الرمز المكوّن من 6 أرقام.</p><img src={setup.qr} alt="رمز QR لإعداد المصادقة الثنائية" /><code dir="ltr">{setup.secret}</code><form onSubmit={verifyTotp}><label><span>رمز التحقق</span><input dir="ltr" inputMode="numeric" autoComplete="one-time-code" value={verifyCode} onChange={(event) => setVerifyCode(event.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="000000" maxLength={6} required /></label><div className="nox-settings-actions"><button className="nox-settings-primary" type="submit" disabled={mfaBusy || verifyCode.length !== 6}>{mfaBusy ? "جارٍ التحقق…" : "تأكيد وتفعيل"}</button><button className="nox-settings-quiet" type="button" onClick={() => setSetup(null)}>إلغاء</button></div></form></div>}
+            </section>
+          </div>}
 
-        {section === "appearance" && <article className="nox-settings-card">
-          <div className="nox-settings-card-title"><div><h4>مظهر مساحة العمل</h4><p>تعرض المنصة حاليًا واجهة Nox ذات التدرجات الكحلية والزرقاء.</p></div><span>INTERFACE</span></div>
-          <div className="nox-settings-theme-preview"><div className="nox-settings-theme-window"><span /><span /><span /><div className="nox-settings-theme-sidebar" /><div className="nox-settings-theme-main"><i /><i /><i /></div></div><div><strong> Nox Navy</strong><small>كحلي داكن · أزرق واضح · تباين مريح</small><em>المظهر الحالي</em></div><b>مفعّل</b></div>
-          <p className="nox-settings-hint">خيارات تبديل السمات غير متاحة حاليًا؛ لن يظهر هنا خيار لا يغيّر مظهر المنصة فعليًا.</p>
-        </article>}
+          {section === "appearance" && <div className="nox-settings-section-body">
+            <section className="nox-settings-block">
+              <div className="nox-settings-block-heading"><h3>المظهر</h3><p>المظهر المستخدم حاليًا في مساحة العمل.</p></div>
+              <div className="nox-settings-value-row"><div><strong>Nox Navy</strong><small>كحلي داكن مع درجات الأزرق المعتمدة في المنصة.</small></div><span className="nox-settings-current-choice">الحالي</span></div>
+              <p className="nox-settings-hint">خيارات تغيير المظهر غير متاحة حاليًا.</p>
+            </section>
+          </div>}
 
-        {section === "session" && <article className="nox-settings-card">
-          <div className="nox-settings-card-title"><div><h4>الجلسة الحالية</h4><p>الحساب الذي تستخدمه على هذا الجهاز.</p></div><span>SESSION</span></div>
-          <div className="nox-settings-session"><span className="nox-settings-session-icon">⌁</span><div><strong>جلسة تسجيل الدخول</strong><small dir="ltr">{email}</small><em><i /> متصل الآن</em></div><span className="nox-settings-current">هذا الجهاز</span></div>
-          <div className="nox-settings-readonly"><span>طريقة المصادقة</span><strong>مزود تسجيل الدخول المرتبط بحسابك</strong><small>لا تحتفظ Nox بكلمة مرور مستقلة لهذا الحساب.</small></div>
-          <button className="nox-settings-danger signout" type="button" onClick={signOut} disabled={signingOut}>{signingOut ? "جارٍ تسجيل الخروج…" : "تسجيل الخروج من هذا الجهاز"}</button>
-        </article>}
+          {section === "session" && <div className="nox-settings-section-body">
+            <section className="nox-settings-block">
+              <div className="nox-settings-block-heading"><h3>الجلسة الحالية</h3><p>معلومات الاتصال النشط بهذا الحساب.</p></div>
+              <div className="nox-settings-value-row"><div><strong>{email}</strong><small>الحساب المسجل على هذا الجهاز.</small></div><span className="nox-settings-current-choice">نشطة الآن</span></div>
+              <div className="nox-settings-value-row"><div><strong>طريقة المصادقة</strong><small>مزود تسجيل الدخول المرتبط بحسابك. لا تحتفظ Nox بكلمة مرور مستقلة.</small></div></div>
+              <div className="nox-settings-action-row"><p>سيؤدي تسجيل الخروج إلى إنهاء جلستك الحالية على هذا الجهاز.</p><button className="nox-settings-danger" type="button" onClick={signOut} disabled={signingOut}>{signingOut ? "جارٍ تسجيل الخروج…" : "تسجيل الخروج"}</button></div>
+            </section>
+          </div>}
+        </main>
       </div>
       {notice && <p className="nox-settings-message success" role="status">{notice}</p>}
       {error && <p className="nox-settings-message error" role="alert">{error}</p>}
     </section>
   );
+}
 }
