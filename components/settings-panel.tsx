@@ -11,11 +11,9 @@ type Section = "profile" | "security" | "appearance" | "session";
 
 const sectionRows: { id: Section; title: string; description: string; icon: string; group: number }[] = [
   { id: "profile", title: "الحساب", description: "الاسم والصورة والبريد الإلكتروني", icon: "user", group: 0 },
-  { id: "profile", title: "مساحة العمل", description: "إعدادات مساحة Nox الحالية", icon: "briefcase", group: 0 },
   { id: "security", title: "الأمان وتسجيل الدخول", description: "المصادقة الثنائية وحماية الحساب", icon: "shield", group: 1 },
   { id: "appearance", title: "عام والمظهر", description: "طريقة عرض مساحة العمل", icon: "settings", group: 1 },
   { id: "session", title: "الجلسة", description: "الحساب المتصل وتسجيل الخروج", icon: "lock", group: 1 },
-  { id: "security", title: "السلامة", description: "عناصر حماية الحساب", icon: "safe", group: 1 },
 ];
 
 function SettingIcon({ name }: { name: string }) {
@@ -26,6 +24,7 @@ function SettingIcon({ name }: { name: string }) {
     settings: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.2l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.6-1l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.2-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.6l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.2l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.6 1l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .2 1.8l.1.2z",
     lock: "M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3",
     safe: "M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z M8 12h8 M12 8v8",
+    search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16 M17 17l4 4",
   };
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name] || paths.settings}/></svg>;
 }
@@ -155,8 +154,8 @@ export default function SettingsPanel() {
     {!activeSection ? <>
       <div className="settings-groups">
         <div className="settings-group">
-          {filteredRows.filter(row => row.group === 0).map((row, i) => <button type="button" className="settings-list-row" key={row.title} onClick={() => openSection(row.id)}>
-            <span className="settings-row-icon"><SettingIcon name={row.icon}/></span><span className="settings-row-copy"><strong>{row.title}</strong><small>{row.id === "profile" ? (row.title === "الحساب" ? (profile.display_name || email || "إدارة بيانات الحساب") : "شخصي") : row.description}</small></span><span className="settings-row-chevron">‹</span>
+          {filteredRows.filter(row => row.group === 0).map(row => <button type="button" className="settings-list-row" key={row.title} onClick={() => openSection(row.id)}>
+            <span className="settings-row-icon"><SettingIcon name={row.icon}/></span><span className="settings-row-copy"><strong>{row.title}</strong><small>{profile.display_name || email || row.description}</small></span><span className="settings-row-chevron">‹</span>
           </button>)}
           <button type="button" className="settings-list-row settings-upgrade-row" onClick={() => router.push("/upgrade")}><span className="settings-row-icon"><SettingIcon name="safe"/></span><span className="settings-row-copy"><strong>الخطط والترقية</strong><small>استعرض خطط Nox المتاحة</small></span><span className="settings-row-chevron">‹</span></button>
         </div>
