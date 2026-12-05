@@ -1603,3 +1603,58 @@ a:focus-visible,.nav-link:focus-visible,.service-open:focus-visible,.card-action
 @media(max-width:850px){.nox-settings-layout,.nox-settings-skeleton .nox-settings-layout{grid-template-columns:190px minmax(0,1fr);gap:22px}}
 @media(max-width:650px){.nox-settings-pro{padding-top:0}.nox-settings-page-heading{align-items:flex-start;flex-direction:column;padding-bottom:18px}.nox-settings-heading-account{width:100%;padding-top:12px;border-top:1px solid var(--line-soft)}.nox-settings-layout,.nox-settings-skeleton .nox-settings-layout{grid-template-columns:minmax(0,1fr);gap:15px;padding-top:15px}.nox-settings-nav{position:static;display:flex;gap:8px;overflow-x:auto;padding:0 0 9px;border:0;border-bottom:1px solid var(--line-soft)}.nox-settings-nav-group{display:flex;flex:0 0 auto;gap:5px;align-items:center;margin:0}.nox-settings-nav-group h2{display:none}.nox-settings-nav-item{width:auto;min-height:37px;gap:7px;padding:6px 9px;border:1px solid var(--line-soft);white-space:nowrap}.nox-settings-nav-item>span:nth-child(2) small,.nox-settings-nav-footer,.nox-settings-nav-item>i{display:none}.nox-settings-nav-item strong{font-size:9px}.nox-settings-nav-icon{width:21px;height:21px;border:0;background:transparent}.nox-settings-section-heading{padding-bottom:14px}.nox-settings-block{padding:19px 0 22px}.nox-settings-skeleton .nox-settings-nav-skeleton{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 0 12px;border:0;border-bottom:1px solid var(--line-soft)}.nox-settings-action-row{align-items:flex-start;flex-direction:column}.nox-settings-action-row button{width:100%}}
 @media(prefers-reduced-motion:reduce){.nox-settings-skeleton-title i,.nox-settings-nav-skeleton i,.nox-settings-skeleton-panel i{animation:none}}
+
+
+/* ChatGPT-inspired grouped settings cards — Nox navy/blue identity */
+.nox-settings-pro{width:min(100%,760px);padding:8px 0 42px}
+.nox-settings-page-heading{justify-content:center;text-align:center;padding:8px 0 22px;border:0}
+.nox-settings-page-heading>div:first-child>span{display:none}
+.nox-settings-page-heading h1{margin:0;font-size:25px;letter-spacing:0}
+.nox-settings-page-heading p{margin-top:7px}
+.nox-settings-heading-account{display:none}
+.nox-settings-layout,.nox-settings-skeleton .nox-settings-layout{display:flex;flex-direction:column;gap:22px;padding-top:0}
+.nox-settings-nav{position:static;width:100%;padding:0;border:0;display:grid;gap:13px}
+.nox-settings-nav-group{margin:0;padding:7px 17px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#111d3b,#0d1731);overflow:hidden}
+.nox-settings-nav-group h2{margin:3px 0 5px;padding:8px 0 10px;color:var(--text);font-size:13px;font-weight:700}
+.nox-settings-nav-item{min-height:57px;gap:12px;padding:10px 0;border-radius:0;border-top:1px solid rgba(91,119,170,.19);background:transparent!important;color:var(--text)}
+.nox-settings-nav-item:hover{color:#fff}
+.nox-settings-nav-item.active{color:#fff}
+.nox-settings-nav-icon{width:30px;height:30px;border:0;border-radius:9px;background:#172b50;color:#83caff;font-size:15px}
+.nox-settings-nav-item>span:nth-child(2){flex:1}
+.nox-settings-nav-item strong{font-size:12px;font-weight:600}
+.nox-settings-nav-item small{display:none}
+.nox-settings-nav-item::after{content:"‹";margin-right:auto;color:#7f9bc6;font-size:22px;line-height:1}
+.nox-settings-nav-item>i{display:none}
+.nox-settings-nav-footer{display:none}
+.nox-settings-main{width:100%;padding:19px 20px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#111d3b,#0d1731)}
+.nox-settings-section-heading{padding:0 0 15px}
+.nox-settings-section-heading span{display:none}
+.nox-settings-section-heading h2{margin:0;font-size:17px}
+.nox-settings-block{padding:19px 0 22px}
+.nox-settings-block:first-child{padding-top:2px}
+.nox-settings-block:last-child{padding-bottom:2px;border-bottom:0}
+.nox-settings-value-row{min-height:60px}
+.nox-settings-pro .nox-settings-form-pro input{border-radius:9px}
+.nox-settings-pro .nox-settings-primary,.nox-settings-pro .nox-settings-quiet,.nox-settings-pro .nox-settings-danger{border-radius:9px}
+.nox-settings-pro .nox-settings-totp{border-radius:12px}
+.nox-settings-skeleton{max-width:760px}
+.nox-settings-skeleton-title{align-items:center;text-align:center;border:0}
+.nox-settings-skeleton-title i:first-child{display:none}
+.nox-settings-skeleton-title i:last-child{width:150px;height:23px}
+.nox-settings-skeleton .nox-settings-layout{gap:16px}
+.nox-settings-nav-skeleton{display:grid;grid-template-columns:1fr;gap:9px;padding:0;border:0}
+.nox-settings-nav-skeleton i{height:58px;border:1px solid var(--line);border-radius:15px}
+.nox-settings-skeleton-panel{min-height:230px;padding:20px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#111d3b,#0d1731)}
+@media(max-width:650px){
+ .nox-settings-pro{padding:0 0 30px}
+ .nox-settings-page-heading{padding:8px 0 18px}
+ .nox-settings-nav{display:grid;grid-template-columns:1fr;gap:11px;overflow:visible}
+ .nox-settings-nav-group{width:100%;padding:6px 15px;border-radius:17px}
+ .nox-settings-nav-group h2{display:block}
+ .nox-settings-nav-item{width:100%;min-height:54px;padding:9px 0;border:0;border-top:1px solid rgba(91,119,170,.19)}
+ .nox-settings-nav-item strong{font-size:11px}
+ .nox-settings-main{padding:17px 15px;border-radius:17px}
+ .nox-settings-section-heading{padding-bottom:13px}
+ .nox-settings-skeleton .nox-settings-nav-skeleton{display:grid;grid-template-columns:1fr;gap:9px;padding:0;border:0}
+ .nox-settings-skeleton-panel{padding:17px}
+}
