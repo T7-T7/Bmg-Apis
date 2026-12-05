@@ -26,13 +26,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
       <section className="login-main">
         <div className="login-top">
           <Link href="/" className="brand" aria-label="Nox الصفحة الرئيسية">
-            <span className="brand-symbol"><Image src="/brand/logo_nox.png" alt="NOX" width={40} height={40} priority /></span>
             <span className="brand-word"><strong>NOX</strong><small>NEXUS OF XPERIENCE</small></span>
+            <span className="brand-symbol"><Image src="/brand/logo_nox.png" alt="NOX" width={40} height={40} priority /></span>
           </Link>
-          <Link className="login-top-link" href="/">العودة إلى الرئيسية</Link>
+          <Link className="login-top-link button button-secondary" href="/">العودة إلى الرئيسية</Link>
         </div>
 
         <div className="login-content">
+          <div className="login-emblem"><Image src="/brand/logo_nox.png" alt="NOX" width={84} height={84} priority /></div>
           <div className="login-eyebrow"><i /> حساب Nox</div>
           <h1>مرحبًا بعودتك.</h1>
           <p className="login-description">سجّل الدخول للوصول إلى مساحة عملك وإدارة مفاتيح API واستخدام خدمات Nox.</p>
@@ -40,7 +41,6 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
           <LoginActions nextPath={nextPath} />
           <div className="login-divider"><span>تسجيل آمن عبر مزود الحساب</span></div>
           <p className="login-terms">بالمتابعة، أنت تستخدم حسابك لدى Google أو GitHub لتسجيل الدخول إلى Nox. لا يتم إنشاء كلمة مرور داخل Nox.</p>
-          <Link className="login-back" href="/"><span>←</span> العودة إلى موقع Nox</Link>
         </div>
 
         <div className="login-bottom"><span>© 2026 Bmg, Inc.</span><span>SECURE AUTHENTICATION</span></div>

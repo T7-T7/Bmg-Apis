@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import PublicSidebar from "@/components/public-sidebar";
 
 function Mark({ className = "", priority = false }: { className?: string; priority?: boolean }) {
   return <Image className={className} src="/brand/logo_nox.png" alt="NOX" width={40} height={40} sizes="54px" quality={65} preload={priority} />;
@@ -29,8 +30,8 @@ const steps = [
 ];
 function Brand({ footer = false }: { footer?: boolean }) {
   return <Link href="/" className={footer ? "brand footer-brand" : "brand"} aria-label="Nox الصفحة الرئيسية">
-    <span className="brand-symbol"><Mark priority={!footer} /></span>
     <span className="brand-word"><strong>NOX</strong><small>NEXUS OF XPERIENCE</small></span>
+    <span className="brand-symbol"><Mark priority={!footer} /></span>
   </Link>;
 }
 function Header() {
@@ -46,21 +47,6 @@ function Header() {
     </div>
   </div></header>;
 }
-function Sidebar() {
-  return <aside className="public-sidebar" aria-label="التنقل الجانبي">
-    <div className="sidebar-heading">استكشف Nox</div>
-    <nav className="sidebar-nav">
-      <a className="sidebar-link active" href="#top"><span className="sidebar-icon">⌂</span>الرئيسية</a>
-      <a className="sidebar-link" href="#problem"><span className="sidebar-icon">◇</span>لماذا Nox</a>
-      <a className="sidebar-link" href="#how"><span className="sidebar-icon">↗</span>كيف تعمل</a>
-      <a className="sidebar-link" href="#services"><span className="sidebar-icon">▦</span>الخدمات</a>
-      <a className="sidebar-link" href="#developers"><span className="sidebar-icon">⌘</span>للمطورين</a>
-    </nav>
-    <div className="sidebar-divider" /><div className="sidebar-heading">الموارد</div>
-    <nav className="sidebar-nav"><Link className="sidebar-link" href="/docs.md"><span className="sidebar-icon">≡</span>التوثيق</Link><Link className="sidebar-link" href="/api/openapi.json"><span className="sidebar-icon">⌁</span>مرجع API</Link><Link className="sidebar-link" href="/login"><span className="sidebar-icon">↪</span>تسجيل الدخول</Link></nav>
-    <a className="sidebar-support" href="https://chat.whatsapp.com/JvIsngFNWwIEvacsMqKUzX?s=cl&p=a&iam=2" target="_blank" rel="noreferrer"><span className="support-status" /><span><strong>تحتاج مساعدة؟</strong><small>تواصل مع فريق الدعم</small></span><Arrow diagonal /></a>
-  </aside>;
-}
 function Footer() {
   return <footer className="site-footer">
     <div className="footer-main">
@@ -74,7 +60,7 @@ function Footer() {
 }
 export default function HomePage() {
   return <div className="nox-site" dir="rtl" id="top">
-    <Header /><div className="site-layout"><Sidebar /><main className="nox-home">
+    <Header /><div className="site-layout"><PublicSidebar /><main className="nox-home">
       <section className="hero section-shell">
         <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-dot" /> بنية API للمطورين وصنّاع المنتجات</div><h1>خدماتك الذكية.<br /><span>من واجهة API واحدة.</span></h1><p className="hero-lead">Nox تجمع لك خدمات الذكاء الاصطناعي وأدوات الصور خلف واجهة موحّدة، عشان تركز على بناء منتجك بدل ما تضيع وقتك في ربط كل خدمة وإدارتها لوحدها.</p><div className="hero-actions"><Link href="/api/openapi.json" className="button button-primary">ابدأ بالتكامل <Arrow /></Link><a href="#how" className="button button-secondary">اكتشف كيف تعمل <span className="play-icon">↙</span></a></div><div className="hero-proofline"><span><CheckIcon /> واجهة موحّدة</span><i /><span><CheckIcon /> توثيق API واضح</span><i /><span><CheckIcon /> تحكم من Nox</span></div></div>
         <div className="hero-visual" aria-label="رسم توضيحي لمسار الطلب عبر Nox"><div className="visual-topline"><span>REQUEST FLOW</span><span className="visual-live"><i /> NOX GATEWAY</span></div><div className="flow-client"><span className="flow-icon client-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4" width="17" height="13" rx="2" stroke="currentColor" strokeWidth="1.5"/><path d="M8 21h8m-4-4v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></span><span><strong>تطبيقك</strong><small>Web · Mobile · Backend</small></span><code>POST</code></div><div className="flow-connector"><span /><small>طلب واحد</small><span /></div><div className="gateway-node"><div className="gateway-brand"><Mark /><span><strong>NOX</strong><small>UNIFIED API GATEWAY</small></span></div><div className="gateway-tags"><span>Auth</span><span>Usage</span><span>Routing</span></div></div><div className="flow-branches"><i /><i /><i /></div><div className="flow-services"><div><b className="service-glyph glyph-text">T</b><span>Text AI</span></div><div><b className="service-glyph glyph-image">▧</b><span>Image AI</span></div><div><b className="service-glyph glyph-vision">◉</b><span>Vision</span></div></div><div className="visual-bottomline"><span>ONE INTEGRATION</span><span>YOUR PRODUCT, YOUR FOCUS.</span></div></div>
