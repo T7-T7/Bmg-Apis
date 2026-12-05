@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Geist_Mono, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], variable: "--font-ibm-plex-arabic", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Nox — منصة واجهات برمجية موحّدة",
@@ -21,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" className={`${inter.variable} ${arabic.variable} ${geistMono.variable}`}>
       <body>{children}</body>
     </html>
   );
