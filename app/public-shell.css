@@ -121,8 +121,8 @@
 }
 
 /* Requested public navigation and brand refinements */
-.brand { direction: rtl; }
-.brand-word { text-align: right; }
+.brand { direction: ltr; }
+.brand-word { text-align: left; }
 .site-header { background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .public-sidebar { background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .sidebar-support > a { display: grid; place-items: center; margin-inline-start: auto; color: var(--muted); }
