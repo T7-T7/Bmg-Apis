@@ -1316,3 +1316,46 @@ a:focus-visible,.nav-link:focus-visible,.service-open:focus-visible,.card-action
  .settings-search{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:auto;min-height:54px}
  .settings-detail-view .settings-card{padding:17px}
 }
+
+
+/* Compact settings dimensions: fit the workspace instead of filling the viewport */
+.settings-screen{
+ width:100%;max-width:640px;min-width:0;min-height:0;
+ margin-inline:auto;padding:12px 12px 20px;gap:14px;box-sizing:border-box
+}
+.settings-screen *{box-sizing:border-box}
+.settings-screen-header{height:44px;grid-template-columns:38px minmax(0,1fr) 38px}
+.settings-screen-header h1{font-size:17px}
+.settings-header-spacer{width:34px;height:34px}
+.settings-back-button,.settings-info-button{width:34px;height:34px;font-size:19px}
+.settings-groups{gap:12px;padding-bottom:48px}
+.settings-group{border-radius:15px;box-shadow:none}
+.settings-list-row{min-height:60px;padding:9px 13px;gap:11px}
+.settings-row-icon{width:23px;height:23px;flex-basis:23px}
+.settings-row-icon svg{width:21px;height:21px}
+.settings-row-copy{gap:3px}
+.settings-row-copy strong{font-size:13px;line-height:1.35}
+.settings-row-copy small{font-size:9px;line-height:1.35}
+.settings-row-chevron{font-size:22px}
+.settings-search{min-height:45px;padding-inline:14px;gap:9px;border-radius:24px}
+.settings-search svg{width:19px;height:19px;flex-basis:19px}
+.settings-search input{font-size:12px}
+.settings-detail-view .settings-card{padding:15px;border-radius:14px}
+.settings-detail-view .settings-card-heading h2{font-size:14px}
+.settings-detail-view .settings-card-heading p{font-size:10px}
+.settings-detail-view .settings-field input{min-height:39px}
+@media(max-width:620px){
+ .settings-screen{width:100%;max-width:none;min-height:0;padding:8px 10px 14px;gap:11px}
+ .settings-screen-header{height:40px;grid-template-columns:34px minmax(0,1fr) 34px}
+ .settings-screen-header h1{font-size:16px}
+ .settings-back-button,.settings-info-button{width:32px;height:32px}
+ .settings-groups{gap:10px;padding-bottom:54px}
+ .settings-group{border-radius:14px}
+ .settings-list-row{min-height:56px;padding:8px 12px;gap:10px}
+ .settings-row-icon{width:22px;height:22px;flex-basis:22px}
+ .settings-row-icon svg{width:20px;height:20px}
+ .settings-row-copy strong{font-size:12px}
+ .settings-row-copy small{font-size:9px}
+ .settings-search{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));min-height:44px}
+ .settings-detail-view .settings-card{padding:13px}
+}
