@@ -10,7 +10,11 @@ export async function proxy(request: NextRequest) {
   const authRoute = path === "/login" || path === "/signup";
 
   if (!url || !key) {
-    if (protectedRoute) return NextResponse.redirect(new URL("/login", request.url));
+    if (protectedRoute) {
+      const destination = new URL("/login", request.url);
+      destination.searchParams.set("next", `${path}${request.nextUrl.search}`);
+      return NextResponse.redirect(destination);
+    }
     return NextResponse.next({ request });
   }
 
@@ -35,6 +39,7 @@ export async function proxy(request: NextRequest) {
 
   if (protectedRoute && !claims) {
     const destination = new URL("/login", request.url);
+    destination.searchParams.set("next", `${path}${request.nextUrl.search}`);
     return copyCookies(response, NextResponse.redirect(destination));
   }
 
