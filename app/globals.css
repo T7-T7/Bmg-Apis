@@ -1359,3 +1359,98 @@ a:focus-visible,.nav-link:focus-visible,.service-open:focus-visible,.card-action
  .settings-search{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));min-height:44px}
  .settings-detail-view .settings-card{padding:13px}
 }
+
+/* Nox Obsidian — account settings refresh */
+.nox-settings{--ns-bg:#0b0e0c;--ns-panel:#111612;--ns-panel2:#151c16;--ns-line:#273128;--ns-muted:#9ba79b;--ns-soft:#748174;--ns-accent:#c7f36a;max-width:1180px;margin:0 auto;padding:10px 0 42px;color:#eef3eb}
+.nox-settings-loading{min-height:320px;display:flex;align-items:center;justify-content:center;gap:12px;color:#aab5a8;font-size:13px}
+.nox-settings-spinner{width:18px;height:18px;border:2px solid #354135;border-top-color:#c7f36a;border-radius:50%;animation:nox-settings-spin .8s linear infinite}
+@keyframes nox-settings-spin{to{transform:rotate(360deg)}}
+.nox-settings-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:26px 28px;border:1px solid var(--ns-line);border-radius:15px;background:radial-gradient(ellipse at 12% 0%,rgba(190,239,94,.09),transparent 42%),linear-gradient(135deg,#151b15,#0e120f)}
+.nox-settings-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--ns-accent);font-size:10px;font-weight:700;letter-spacing:.08em}
+.nox-settings-kicker i,.nox-settings-online,.nox-settings-saved i,.nox-settings-session em i{width:6px;height:6px;border-radius:50%;background:var(--ns-accent);box-shadow:0 0 10px rgba(199,243,106,.35)}
+.nox-settings-intro h2{margin:12px 0 7px;font-size:clamp(23px,3vw,31px);letter-spacing:-.7px;font-weight:750}
+.nox-settings-intro p{margin:0;color:var(--ns-muted);font-size:12px;line-height:1.8}
+.nox-settings-account-chip{display:flex;align-items:center;gap:11px;min-width:220px;padding:10px 13px;border:1px solid #303b30;border-radius:10px;background:rgba(7,11,8,.45)}
+.nox-settings-avatar{width:37px;height:37px;display:grid;place-items:center;overflow:hidden;flex:0 0 auto;border-radius:10px;background:#293626;color:var(--ns-accent);font-weight:700;font-size:15px}
+.nox-settings-avatar img{width:100%;height:100%;object-fit:cover}
+.nox-settings-account-chip>span:nth-child(2),.nox-settings-profile-preview>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.nox-settings-account-chip strong{font-size:11px}.nox-settings-account-chip small{max-width:190px;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right;color:var(--ns-muted);font-size:9px}
+.nox-settings-online{margin-right:auto}
+.nox-settings-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0}
+.nox-settings-tab{min-width:0;min-height:75px;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--ns-line);border-radius:11px;background:#101511;color:#e9eee6;text-align:right;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.nox-settings-tab:hover{border-color:#65794a;background:#151c15;transform:translateY(-1px)}
+.nox-settings-tab.is-active{border-color:#8ba94c;background:linear-gradient(135deg,#1b2618,#121812);box-shadow:inset 0 0 0 1px rgba(199,243,106,.08)}
+.nox-settings-tab-number{width:29px;height:29px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #354032;border-radius:8px;color:#a9bd8c;font-size:9px;font-weight:700}
+.nox-settings-tab.is-active .nox-settings-tab-number{border-color:#607b3c;background:#293820;color:var(--ns-accent)}
+.nox-settings-tab>span:nth-child(2){min-width:0;display:flex;flex-direction:column;gap:5px}
+.nox-settings-tab strong{font-size:11px}.nox-settings-tab small{overflow:hidden;color:var(--ns-soft);font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.nox-settings-tab>b{margin-right:auto;color:#83917d;font-size:15px;font-weight:400}
+.nox-settings-content{overflow:hidden;border:1px solid var(--ns-line);border-radius:14px;background:linear-gradient(145deg,#121713,#0e120f)}
+.nox-settings-content-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 23px;border-bottom:1px solid var(--ns-line)}
+.nox-settings-content-head>div>span{color:#879487;font-size:9px}
+.nox-settings-content-head h3{margin:6px 0 0;font-size:18px}
+.nox-settings-saved{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #34412f;border-radius:20px;color:#b5c3ad;font-size:9px}
+.nox-settings-saved i{width:5px;height:5px}
+.nox-settings-card{padding:22px 23px}
+.nox-settings-card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px}
+.nox-settings-card-title h4{margin:0 0 6px;font-size:15px}
+.nox-settings-card-title p{margin:0;color:var(--ns-muted);font-size:11px;line-height:1.7}
+.nox-settings-card-title>span{padding:6px 8px;border:1px solid #303b30;border-radius:5px;color:#8e9b88;font-size:8px;letter-spacing:.12em}
+.nox-settings-profile-preview{display:flex;align-items:center;gap:13px;margin:4px 0 22px;padding:14px;border:1px solid #29342a;border-radius:10px;background:#0d120e}
+.nox-settings-avatar.large{width:52px;height:52px;border-radius:13px;font-size:19px}
+.nox-settings-profile-preview strong{font-size:13px}.nox-settings-profile-preview small{direction:ltr;text-align:right;color:var(--ns-muted);font-size:10px}
+.nox-settings-profile-preview em,.nox-settings-theme-preview em{width:max-content;margin-top:2px;color:var(--ns-accent);font-size:9px;font-style:normal}
+.nox-settings-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nox-settings-form label,.nox-settings-totp label{display:flex;flex-direction:column;gap:8px}
+.nox-settings-form label>span,.nox-settings-totp label>span{color:#dce4d8;font-size:10px;font-weight:700}
+.nox-settings-form input,.nox-settings-totp input{width:100%;height:42px;padding:0 12px;border:1px solid #354135;border-radius:8px;outline:none;background:#0a0f0b;color:#f1f5ed;font:inherit;font-size:11px;transition:border-color .18s,box-shadow .18s}
+.nox-settings-form input:focus,.nox-settings-totp input:focus{border-color:#9cbe5b;box-shadow:0 0 0 3px rgba(199,243,106,.1)}
+.nox-settings-form label>small{color:#819080;font-size:9px}
+.nox-settings-actions{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin-top:2px}
+.nox-settings-primary,.nox-settings-quiet,.nox-settings-danger{min-height:37px;padding:0 15px;border-radius:7px;font:inherit;font-size:10px;font-weight:700;cursor:pointer;transition:filter .15s,background .15s,border-color .15s}
+.nox-settings-primary{border:1px solid #c7f36a;background:#c7f36a;color:#151c10}
+.nox-settings-primary:hover{filter:brightness(1.06)}
+.nox-settings-primary:disabled,.nox-settings-danger:disabled{opacity:.55;cursor:not-allowed}
+.nox-settings-quiet{border:1px solid #394438;background:#151b15;color:#d4ded0}
+.nox-settings-quiet:hover{border-color:#647a4a}
+.nox-settings-readonly{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:20px;padding:14px;border:1px solid #29342a;border-radius:9px;background:#0d120e}
+.nox-settings-readonly>span{color:#aab5a6;font-size:10px}.nox-settings-readonly strong{direction:ltr;color:#e5ebe1;font-size:10px}
+.nox-settings-readonly small{width:100%;color:#7f8d7e;font-size:9px}
+.nox-settings-security-state{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #303d2d;border-radius:10px;background:#0d130e}
+.nox-settings-state-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #625c37;border-radius:9px;background:#282416;color:#e6c46b;font-weight:800}
+.nox-settings-state-icon.enabled{border-color:#4c6337;background:#1d2b18;color:var(--ns-accent)}
+.nox-settings-security-state>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.nox-settings-security-state strong{font-size:11px}.nox-settings-security-state small{color:var(--ns-muted);font-size:9px}
+.nox-settings-state-label{margin-right:auto;padding:6px 9px;border-radius:20px;background:#2b2616;color:#e6c46b;font-size:9px}
+.nox-settings-state-label.enabled{background:#1d2b18;color:var(--ns-accent)}
+.nox-settings-factor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 3px;border-bottom:1px solid #273128}
+.nox-settings-factor>span{display:flex;flex-direction:column;gap:5px}.nox-settings-factor b{font-size:10px}.nox-settings-factor small{color:var(--ns-muted);font-size:9px}
+.nox-settings-danger{border:1px solid #68413b;background:#211411;color:#e6a49a}
+.nox-settings-danger:hover{border-color:#a45c50;background:#2a1714}
+.nox-settings-totp{display:grid;justify-items:start;gap:11px;margin-top:18px;padding:17px;border:1px solid #34402f;border-radius:10px;background:#0c120d}
+.nox-settings-totp h5{margin:0;font-size:13px}.nox-settings-totp p{margin:0;color:var(--ns-muted);font-size:10px;line-height:1.7}
+.nox-settings-totp>img{width:172px;height:172px;padding:8px;border-radius:8px;background:#fff}
+.nox-settings-totp>code{padding:9px 12px;border:1px solid #394438;border-radius:7px;color:var(--ns-accent);font-size:11px}
+.nox-settings-totp form{width:min(100%,380px);display:grid;gap:12px}
+.nox-settings-totp input{text-align:center;letter-spacing:.35em;font-size:16px}
+.nox-settings-theme-preview{display:flex;align-items:center;gap:17px;padding:16px;border:1px solid #303b30;border-radius:10px;background:#0c110d}
+.nox-settings-theme-window{position:relative;width:132px;height:84px;display:grid;grid-template-columns:34px 1fr;grid-template-rows:14px 1fr;overflow:hidden;border:1px solid #3b4937;border-radius:7px;background:#111811}
+.nox-settings-theme-window>span{width:4px;height:4px;margin:5px 2px;border-radius:50%;background:#c7f36a}
+.nox-settings-theme-sidebar{grid-row:2;background:#0a0e0b;border-left:1px solid #273128}
+.nox-settings-theme-main{display:flex;flex-direction:column;gap:7px;padding:10px}
+.nox-settings-theme-main i{height:7px;border-radius:3px;background:#293529}.nox-settings-theme-main i:first-child{width:72%;background:#78934b}
+.nox-settings-theme-preview>div:nth-child(2){display:flex;flex-direction:column;gap:7px}
+.nox-settings-theme-preview strong{font-size:12px}.nox-settings-theme-preview small{color:var(--ns-muted);font-size:10px}
+.nox-settings-theme-preview>b{margin-right:auto;padding:6px 9px;border-radius:20px;background:#1d2b18;color:var(--ns-accent);font-size:9px}
+.nox-settings-hint{margin:15px 0 0;color:#829080;font-size:10px;line-height:1.8}
+.nox-settings-session{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #303b30;border-radius:10px;background:#0c110d}
+.nox-settings-session-icon{width:37px;height:37px;display:grid;place-items:center;border:1px solid #3a4934;border-radius:9px;color:var(--ns-accent);font-size:19px}
+.nox-settings-session>div{display:flex;flex-direction:column;gap:5px}.nox-settings-session strong{font-size:11px}.nox-settings-session small{color:var(--ns-muted);font-size:9px}
+.nox-settings-session em{display:flex;align-items:center;gap:6px;color:var(--ns-accent);font-size:9px;font-style:normal}.nox-settings-session em i{width:5px;height:5px}
+.nox-settings-current{margin-right:auto;padding:6px 9px;border:1px solid #3b4738;border-radius:6px;color:#c5d0bf;font-size:9px}
+.nox-settings-danger.signout{margin-top:18px}
+.nox-settings-message{margin:12px 0 0;padding:11px 13px;border:1px solid #34402f;border-radius:8px;font-size:10px}
+.nox-settings-message.success{background:#142014;color:#c7f36a}.nox-settings-message.error{border-color:#633b35;background:#211411;color:#efaaa0}
+.nox-settings button:focus-visible{outline:2px solid #c7f36a;outline-offset:3px}
+@media(max-width:760px){.nox-settings{padding-top:2px}.nox-settings-intro{align-items:flex-start;flex-direction:column;padding:19px;gap:15px}.nox-settings-account-chip{width:100%;min-width:0}.nox-settings-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.nox-settings-tab{min-height:68px;padding:9px}.nox-settings-tab small{font-size:8px}.nox-settings-content-head,.nox-settings-card{padding:17px}.nox-settings-form{grid-template-columns:1fr}.nox-settings-actions{flex-wrap:wrap}.nox-settings-theme-preview{align-items:flex-start;flex-wrap:wrap}.nox-settings-current{font-size:8px}}
+@media(max-width:390px){.nox-settings-tab{gap:7px}.nox-settings-tab-number{width:25px;height:25px}.nox-settings-tab strong{font-size:10px}.nox-settings-tab small{max-width:118px}}
