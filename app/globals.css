@@ -1516,3 +1516,90 @@ a:focus-visible,.nav-link:focus-visible,.service-open:focus-visible,.card-action
 @keyframes nox-settings-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
 @media(max-width:760px){.nox-settings-skeleton{padding-top:2px}.nox-settings-skeleton-intro{align-items:flex-start;flex-direction:column;padding:19px}.nox-settings-skeleton-user{width:100%}.nox-settings-skeleton-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.nox-settings-skeleton-panel{padding:17px}.nox-settings-skeleton-fields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.nox-settings-skeleton i,.nox-settings-skeleton-button{animation:none}}
+
+
+/* Platform-style settings layout */
+.nox-settings-pro{width:min(100%,1180px);margin:0 auto;padding:4px 0 42px;color:var(--text)}
+.nox-settings-page-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:4px 0 25px;border-bottom:1px solid var(--line-soft)}
+.nox-settings-page-heading>div:first-child>span{color:var(--muted2);font-size:10px}
+.nox-settings-page-heading h1{margin:8px 0 5px;font-size:26px;font-weight:650;letter-spacing:-.04em}
+.nox-settings-page-heading p{margin:0;color:var(--muted);font-size:11px}
+.nox-settings-heading-account{display:flex;align-items:center;gap:10px;min-width:0}
+.nox-settings-heading-account>span:last-child{display:flex;flex-direction:column;gap:5px;min-width:0}
+.nox-settings-heading-account strong{font-size:11px}
+.nox-settings-heading-account small{max-width:210px;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right;color:var(--muted2);font-size:9px}
+.nox-settings-pro .nox-settings-avatar{background:#172d5c;color:#8ecaff}
+.nox-settings-layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:38px;align-items:start;padding-top:25px}
+.nox-settings-nav{position:sticky;top:18px;padding-left:17px;border-left:1px solid var(--line-soft)}
+.nox-settings-nav-group{margin-bottom:24px}
+.nox-settings-nav-group h2{margin:0 10px 9px;color:#8193bb;font-size:10px;font-weight:700}
+.nox-settings-nav-item{position:relative;width:100%;min-height:48px;display:flex;align-items:center;gap:10px;padding:7px 10px;border:0;border-radius:6px;background:transparent;color:#aab8d5;text-align:right;cursor:pointer;transition:background .16s,color .16s}
+.nox-settings-nav-item:hover{background:#101d3c;color:var(--text)}
+.nox-settings-nav-item.active{background:#142954;color:#fff}
+.nox-settings-nav-icon{width:25px;height:25px;display:grid;place-items:center;flex:0 0 auto;border:1px solid #293d6a;border-radius:6px;color:#73c9ff;font-size:14px}
+.nox-settings-nav-item>span:nth-child(2){min-width:0;display:flex;flex-direction:column;gap:4px}
+.nox-settings-nav-item strong{font-size:10px;font-weight:600}
+.nox-settings-nav-item small{color:#8193b8;font-size:9px}
+.nox-settings-nav-item.active small{color:#a7c7ec}
+.nox-settings-nav-item>i{width:5px;height:5px;margin-right:auto;border-radius:50%;background:#48baff;box-shadow:0 0 9px rgba(46,155,255,.55)}
+.nox-settings-nav-footer{display:flex;align-items:center;gap:8px;margin:9px 10px 0;padding-top:15px;border-top:1px solid var(--line-soft);color:var(--muted2);font-size:9px}
+.nox-settings-main{min-width:0}
+.nox-settings-section-heading{display:flex;align-items:flex-end;justify-content:space-between;padding:1px 0 19px;border-bottom:1px solid var(--line-soft)}
+.nox-settings-section-heading span{color:var(--muted2);font-size:9px}
+.nox-settings-section-heading span b{padding:0 5px;color:#53658d;font-weight:400}
+.nox-settings-section-heading h2{margin:7px 0 0;font-size:19px;font-weight:650}
+.nox-settings-section-body{min-width:0}
+.nox-settings-block{padding:24px 0 27px;border-bottom:1px solid var(--line-soft)}
+.nox-settings-block-heading{margin-bottom:17px}
+.nox-settings-block-heading h3{margin:0 0 6px;font-size:13px;font-weight:650}
+.nox-settings-block-heading p{margin:0;color:var(--muted);font-size:10px;line-height:1.7}
+.nox-settings-profile-line{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+.nox-settings-profile-line>span:last-child{display:flex;flex-direction:column;gap:5px}
+.nox-settings-profile-line strong{font-size:11px}
+.nox-settings-profile-line small{color:var(--muted2);font-size:9px}
+.nox-settings-pro .nox-settings-avatar.large{width:45px;height:45px;border-radius:50%;font-size:16px}
+.nox-settings-form-pro{max-width:620px;grid-template-columns:1fr;gap:15px}
+.nox-settings-form-pro label{gap:7px}
+.nox-settings-form-pro label>span{font-size:10px;color:#dce7ff}
+.nox-settings-form-pro input{height:39px;border:1px solid #2a3d68;border-radius:5px;background:#0a1430;font-size:10px}
+.nox-settings-form-pro input:focus{border-color:var(--blue2);box-shadow:0 0 0 2px rgba(46,155,255,.12)}
+.nox-settings-pro .nox-settings-actions{margin-top:5px}
+.nox-settings-pro .nox-settings-primary{min-height:34px;border:1px solid #1685f8;border-radius:5px;background:linear-gradient(110deg,#0865e9,#168fe9);color:white;font-size:9px}
+.nox-settings-pro .nox-settings-quiet{min-height:34px;border:1px solid #2a3d68;border-radius:5px;background:transparent;color:#b9c9e6;font-size:9px}
+.nox-settings-value-row{min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.nox-settings-value-row>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.nox-settings-value-row strong{font-size:10px;font-weight:600}
+.nox-settings-value-row small{color:var(--muted2);font-size:9px;line-height:1.6}
+.nox-settings-value-row>span{flex:0 0 auto;color:var(--muted2);font-size:9px}
+.nox-settings-current-choice{padding:5px 8px;border:1px solid #244c7d;border-radius:4px;color:#83caff!important;background:#10264a}
+.nox-settings-status-row{display:flex;align-items:center;gap:11px;padding:14px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.nox-settings-status-row>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.nox-settings-status-row>div strong{font-size:10px}
+.nox-settings-status-row>div small{color:var(--muted2);font-size:9px}
+.nox-settings-status-row>.nox-settings-state-label{margin-right:auto}
+.nox-settings-pro .nox-settings-state-icon{width:30px;height:30px;border:1px solid #31436b;border-radius:7px;background:#1a2746;color:#b8c8e5}
+.nox-settings-pro .nox-settings-state-icon.enabled{border-color:#1d6eaa;background:#102d52;color:#77c7ff}
+.nox-settings-pro .nox-settings-state-label{padding:5px 8px;background:#29233a;color:#c5b2ff;font-size:9px}
+.nox-settings-pro .nox-settings-state-label.enabled{background:#102d52;color:#8ecaff}
+.nox-settings-pro .nox-settings-danger{min-height:31px;padding:0 11px;border:1px solid #69414d;border-radius:5px;background:transparent;color:#eaa6b2;font-size:9px}
+.nox-settings-pro .nox-settings-danger:hover{border-color:#a85c70;background:#281a2a}
+.nox-settings-action-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:17px}
+.nox-settings-action-row p{margin:0;color:var(--muted);font-size:9px;line-height:1.7}
+.nox-settings-pro .nox-settings-totp{max-width:440px;margin-top:18px;border:1px solid var(--line);border-radius:7px;background:#0b1530}
+.nox-settings-pro .nox-settings-totp>code{color:#8ecaff}
+.nox-settings-pro .nox-settings-hint{margin-top:14px}
+.nox-settings-pro .nox-settings-message{border-radius:5px}
+.nox-settings-pro button:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.nox-settings-skeleton{padding-top:5px}
+.nox-settings-skeleton-title{display:flex;flex-direction:column;gap:9px;padding-bottom:24px;border-bottom:1px solid var(--line-soft)}
+.nox-settings-skeleton-title i,.nox-settings-nav-skeleton i,.nox-settings-skeleton-panel i{display:block;border-radius:5px;background:linear-gradient(90deg,#17264a 25%,#223862 45%,#17264a 65%);background-size:220% 100%;animation:nox-settings-shimmer 1.35s ease-in-out infinite}
+.nox-settings-skeleton-title i:first-child{width:85px;height:9px}.nox-settings-skeleton-title i:last-child{width:175px;height:23px}
+.nox-settings-skeleton .nox-settings-layout{grid-template-columns:235px minmax(0,1fr)}
+.nox-settings-nav-skeleton{display:flex;flex-direction:column;gap:12px;padding-left:17px;border-left:1px solid var(--line-soft)}
+.nox-settings-nav-skeleton i{height:42px}
+.nox-settings-skeleton-panel{display:grid;gap:17px;padding:20px 0}
+.nox-settings-skeleton-panel i{height:38px}
+.nox-settings-skeleton-panel i:first-child{width:35%;height:17px}.nox-settings-skeleton-panel i:nth-child(2){width:60%;height:9px;margin-bottom:8px}.nox-settings-skeleton-panel i:nth-child(5){width:48%;height:9px}
+@media(max-width:850px){.nox-settings-layout,.nox-settings-skeleton .nox-settings-layout{grid-template-columns:190px minmax(0,1fr);gap:22px}}
+@media(max-width:650px){.nox-settings-pro{padding-top:0}.nox-settings-page-heading{align-items:flex-start;flex-direction:column;padding-bottom:18px}.nox-settings-heading-account{width:100%;padding-top:12px;border-top:1px solid var(--line-soft)}.nox-settings-layout,.nox-settings-skeleton .nox-settings-layout{grid-template-columns:minmax(0,1fr);gap:15px;padding-top:15px}.nox-settings-nav{position:static;display:flex;gap:8px;overflow-x:auto;padding:0 0 9px;border:0;border-bottom:1px solid var(--line-soft)}.nox-settings-nav-group{display:flex;flex:0 0 auto;gap:5px;align-items:center;margin:0}.nox-settings-nav-group h2{display:none}.nox-settings-nav-item{width:auto;min-height:37px;gap:7px;padding:6px 9px;border:1px solid var(--line-soft);white-space:nowrap}.nox-settings-nav-item>span:nth-child(2) small,.nox-settings-nav-footer,.nox-settings-nav-item>i{display:none}.nox-settings-nav-item strong{font-size:9px}.nox-settings-nav-icon{width:21px;height:21px;border:0;background:transparent}.nox-settings-section-heading{padding-bottom:14px}.nox-settings-block{padding:19px 0 22px}.nox-settings-skeleton .nox-settings-nav-skeleton{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 0 12px;border:0;border-bottom:1px solid var(--line-soft)}.nox-settings-action-row{align-items:flex-start;flex-direction:column}.nox-settings-action-row button{width:100%}}
+@media(prefers-reduced-motion:reduce){.nox-settings-skeleton-title i,.nox-settings-nav-skeleton i,.nox-settings-skeleton-panel i{animation:none}}
